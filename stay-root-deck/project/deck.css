@@ -1,0 +1,104 @@
+section {
+  --paper: #ECE7DF;
+  --clay: #DDD4C6;
+  --basalt: #2A2622;
+  --ink: #2A2622;
+  --body: #5A5148;
+  --oak: #7A5A3C;
+  --moss: #5E6B45;
+  --mist: #C9BFB1;
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', Arial, sans-serif;
+  font-size: 28px;
+  line-height: 1.6;
+}
+section.clay { background: var(--clay); }
+section.dark { background: var(--basalt); color: var(--paper); }
+
+.latin { font-family: 'Cormorant Garamond', Georgia, serif; }
+h1, h2, h3 { font-family: 'Noto Serif KR', Georgia, serif; font-weight: 600; margin: 0; color: var(--ink); }
+h2 { font-size: 64px; line-height: 1.3; letter-spacing: -0.01em; }
+h3 { font-size: 32px; line-height: 1.4; }
+p { margin: 0; color: var(--body); font-size: 28px; }
+.eyebrow { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--oak); font-weight: 600; margin-bottom: 24px; }
+.dark h2, .dark h3 { color: var(--paper); }
+.dark p { color: #CFC6B8; }
+.dark .eyebrow { color: #C9A27A; }
+
+/* cover */
+.cover { padding: 0; display: flex; }
+.cover .left { width: 860px; padding: 128px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; }
+.cover .brand { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 140px; line-height: 1; letter-spacing: 0.08em; color: var(--ink); margin: 0; }
+.cover .sub { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; letter-spacing: 0.22em; color: var(--oak); margin-top: 32px; font-weight: 600; }
+.cover .tag { font-family: 'Noto Serif KR', Georgia, serif; font-size: 40px; line-height: 1.5; color: var(--ink); }
+.cover .meta { font-size: 24px; color: var(--body); }
+.cover img { width: 1060px; height: 1080px; object-fit: cover; }
+
+/* split photo slide */
+.split { padding: 0; display: flex; }
+.split img { width: 960px; height: 1080px; object-fit: cover; }
+.split .text { width: 960px; padding: 128px 112px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+.split .points { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--mist); }
+.split .pt { display: flex; gap: 32px; padding: 22px 0; border-bottom: 1px solid var(--mist); }
+.split .pt .k { width: 150px; flex: none; font-size: 24px; color: var(--oak); font-weight: 500; padding-top: 3px; }
+.split .pt .v { font-size: 28px; color: var(--ink); }
+
+/* statement */
+.statement { display: flex; flex-direction: column; justify-content: center; }
+.statement .big { font-family: 'Noto Serif KR', Georgia, serif; font-size: 72px; line-height: 1.45; color: var(--paper); font-weight: 400; max-width: 1500px; }
+.statement .big b { font-weight: 600; color: #E3C9A6; }
+.statement .note { margin-top: 56px; max-width: 1100px; }
+
+/* cards */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 72px; }
+.pillar { border-top: 2px solid var(--ink); padding-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+.pillar .num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; line-height: 1; color: var(--oak); }
+.pillar .en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; letter-spacing: 0.18em; color: var(--body); text-transform: uppercase; }
+
+/* materials */
+.mats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; margin-top: 64px; }
+.mat { display: flex; flex-direction: column; gap: 16px; }
+.mat img { width: 100%; height: 300px; object-fit: cover; border-radius: 4px; }
+.mat h3 { font-size: 28px; }
+.mat .en { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: var(--oak); font-weight: 600; letter-spacing: 0.04em; }
+.mat p { font-size: 24px; line-height: 1.5; }
+
+/* palette */
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-top: 64px; }
+.sw { height: 420px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+.sw .n { font-family: 'Noto Serif KR', Georgia, serif; font-size: 28px; font-weight: 600; }
+.sw .h { font-size: 24px; font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.06em; }
+.sw.lt .n, .sw.lt .h { color: #2A2622; }
+.sw.dk .n, .sw.dk .h { color: #ECE7DF; }
+.ratio { margin-top: 40px; }
+
+/* senses */
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 72px; }
+.sense { background: var(--paper); padding: 40px 36px; display: flex; flex-direction: column; gap: 16px; }
+.sense x-icon { width: 48px; height: 48px; color: var(--oak); }
+.sense p { font-size: 24px; }
+
+/* next steps */
+.steps { margin-top: 64px; display: flex; flex-direction: column; border-top: 1px solid var(--mist); }
+.step { display: flex; gap: 48px; padding: 28px 0; border-bottom: 1px solid var(--mist); align-items: baseline; }
+.step .no { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; color: var(--oak); width: 80px; flex: none; }
+.step h3 { width: 480px; flex: none; }
+.step p { flex: 1; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes fadein { from { opacity: 0; } }
+.cover img, .split img { animation: fadein 0.9s ease both; }
+.cover .left > div, .split .text > * { animation: rise 0.7s ease both; }
+.split .text > *:nth-child(2) { animation-delay: 0.12s; }
+.split .text > *:nth-child(3) { animation-delay: 0.24s; }
+.split .text > *:nth-child(4) { animation-delay: 0.36s; }
+.pillar, .mat, .sense, .step { animation: rise 0.6s ease both; }
+.pillar:nth-child(2), .mat:nth-child(2), .sense:nth-child(2), .step:nth-child(2) { animation-delay: 0.1s; }
+.pillar:nth-child(3), .mat:nth-child(3), .sense:nth-child(3), .step:nth-child(3) { animation-delay: 0.2s; }
+.mat:nth-child(4), .sense:nth-child(4), .step:nth-child(4) { animation-delay: 0.3s; }
+.mat:nth-child(5) { animation-delay: 0.4s; }
+.mat:nth-child(6) { animation-delay: 0.5s; }
+.statement .big { animation: fadein 1s ease both; }

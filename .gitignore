@@ -1,0 +1,5 @@
+# PowerPoint 임시 잠금 파일
+~$*.pptx
+
+# 슬라이드 확인용 PNG (스크립트로 다시 만들 수 있음)
+renders/

@@ -366,10 +366,10 @@ $s = New-Slide $BG
 Add-Header $s '07 · AI 이미지·영상 프롬프트' '공통 스타일을 고정해 모든 컷의 톤을 맞춥니다'
 $null = Add-Box $s 5 48 122 500 224 $CHAR
 $null = Add-Text $s '7.1 공통 스타일 · 모든 프롬프트 끝에 붙이기' 72 140 452 20 13 $AMBER $true
-$null = Add-Text $s 'Jeju Island, black volcanic basalt stone, earth plaster walls, raw oak wood, natural linen, earthy muted palette of charcoal, clay brown and linen beige with warm sunset amber accents, low-key warm lighting, quiet and minimal, wabi-sabi, architectural interior photography, 35mm lens, soft natural light, photorealistic, high detail' 72 172 452 164 13 'E6DCCD'
+$null = Add-Text $s 'Jeju Island stay, black porous volcanic basalt, aged reclaimed oak, hand-troweled clay plaster walls, raw unbleached linen, earthy muted palette of charcoal, clay brown and linen beige with warm amber accents, low-key warm lighting, quiet and minimal, wabi-sabi, architectural interior photography, 35mm lens, photorealistic, high detail' 72 172 452 164 13 'E6DCCD'
 $null = Add-Box $s 5 48 360 500 110 $WHITE
 $null = Add-Text $s '7.2 네거티브 프롬프트' 72 376 452 20 13 $AMBER $true
-$null = Add-Text $s 'text, logo, watermark, white glossy hotel interior, neon, plastic, clutter, oversaturated colors, cartoon, distorted architecture' 72 402 452 60 12 $INK
+$null = Add-Text $s 'text, letters, labels, logo, watermark, white glossy hotel interior, neon, plastic, chrome, clutter, oversaturated colors, cartoon, distorted architecture, visible faces' 72 402 452 60 12 $INK
 $ratio = @(@('4:5','인스타그램 피드 · 카드뉴스'),@('9:16','숏폼 · 릴스'),@('3:2','매거진 펼침면'))
 for ($i = 0; $i -lt 3; $i++) {
   $y = 122 + $i*76
@@ -379,23 +379,23 @@ for ($i = 0; $i -lt 3; $i++) {
 }
 $null = Add-Box $s 5 580 360 332 110 $SOFT
 $null = Add-Text $s '7.10 생성 팁' 600 374 292 20 13 $BROWN $true
-$tips = Add-Text $s "첫 이미지를 스타일 참조로 지정해 톤 맞추기`n노을이 너무 강하면 ‘muted, film-like color grading’ 추가`n글자와 로고는 편집 도구에서 따로 넣기" 600 398 300 66 12 $INK $false 1 1 3
+$tips = Add-Text $s "기준 컷부터 확정하고 노을 컷 만들기`n무드보드 사진을 스타일 참조로 지정하기`n글자·로고·자재 이름은 편집 도구에서 넣기" 600 398 300 66 12 $INK $false 1 1 3
 $tips.TextFrame2.TextRange.ParagraphFormat.Bullet.Visible = -1
 $tips.TextFrame2.TextRange.ParagraphFormat.Bullet.Type = 1
 $tips.TextFrame2.TextRange.ParagraphFormat.Bullet.Character = 8226
 $tips.TextFrame2.TextRange.ParagraphFormat.LeftIndent = 12
 $tips.TextFrame2.TextRange.ParagraphFormat.FirstLineIndent = -12
-Set-Notes $s '모든 프롬프트는 장면 설명 뒤에 공통 스타일을 붙여 씁니다. 영어로 쓰면 대부분의 이미지 생성 AI에서 결과가 더 안정적입니다.'
+Set-Notes $s '모든 프롬프트는 장면 프롬프트 뒤에 공통 스타일을 붙이고, 무드보드 사진을 이미지 레퍼런스로 함께 넣습니다. 구역마다 무드보드와 같은 낮의 기준 컷을 먼저 만들고, 같은 공간에 바다와 노을빛을 더한 노을 컷을 최종 컷으로 씁니다.'
 
 # 12. Scene prompts
 $s = New-Slide $BG
-Add-Header $s '07 · AI 이미지·영상 프롬프트' '구역마다 한 장면, 한 감정을 담습니다'
+Add-Header $s '07 · AI 이미지·영상 프롬프트' '기준 컷으로 공간을 잡고, 노을 컷으로 완성합니다'
 $scenes = @(
-  @('7.3 외관 · 마당','C9B8A3',$INK,'골든아워, 낮은 현무암 돌담과 팽나무, 담 너머로 보이는 바다와 비양도'),
-  @('7.4 거실 · 주방','9C8066',$WHITE,'좌식 원목 테이블과 다기, 서쪽 통창으로 벽과 바닥에 번지는 노을빛'),
-  @('7.5 침실','2A2826',$LINEN,'곡선 흙벽의 동굴형 침실, 바닥 가까이 숨긴 간접 조명과 깊은 그림자'),
-  @('7.6 욕실 · 스파','4E5F66',$WHITE,'김이 오르는 현무암 조적 욕조, 정면으로 펼쳐진 바다와 주황빛 하늘'),
-  @('7.7 노을 테라스','D9822B',$CHAR,'담요와 랜턴, 비양도 뒤로 지는 해, 얼굴이 보이지 않는 커플 뒷모습 컷'),
+  @('7.3 외관 · 마당','C9B8A3',$INK,'돌담과 이끼 정원, 팽나무 → 담 너머 비양도 노을의 골든아워'),
+  @('7.4 거실 · 주방','9C8066',$WHITE,'흙미장 벽과 통원목 좌탁 → 서쪽 통창으로 번지는 노을빛'),
+  @('7.5 침실','2A2826',$LINEN,'리넨 침구와 저상형 침대 → 헤드보드 불빛만 남은 밤 컷'),
+  @('7.6 욕실 · 스파','4E5F66',$WHITE,'현무암 조적 욕조와 정원 → 바다를 향한 김 오르는 욕조'),
+  @('7.7 노을 테라스','D9822B',$CHAR,'벤치·담요·랜턴 풍경, 커플과 혼자 여행자의 뒷모습 컷'),
   @('7.8 경험 디테일','7A5A43',$WHITE,'뿌리 웰컴 티 플랫레이, 디지털 디톡스 키트, 문 앞의 조식 바구니'))
 for ($i = 0; $i -lt 6; $i++) {
   $y = 120 + $i*58; $c = $scenes[$i]

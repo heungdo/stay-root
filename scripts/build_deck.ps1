@@ -142,9 +142,9 @@ Set-Notes $s '제주 서쪽 바다 앞에 뿌리내린 가상의 독채 숙소 S
 # 2. Contents
 $s = New-Slide $BG
 Add-Header $s 'CONTENTS' '목차'
-$toc = @('프로젝트 개요','브랜드 아이덴티티','타깃 페르소나','공간 구성 및 조닝','시그니처 경험','AI 홍보 콘텐츠 구성','AI 이미지·영상 프롬프트','카드뉴스 구성','제작 단계','기대 효과와 발표 포인트')
-$sub = @('배경 · 목표','기본 정보 · 컨셉 결합 · 톤앤매너 · 무드보드','주요 타깃 · 페르소나 비교','구역별 조닝 · 원안 대비 변경점','STAY ROOT의 하루 · 기념일 옵션','결과물 구성 · 제작 원칙','공통 스타일 · 장면별 프롬프트 · 숏폼','장별 구성 · 디자인 규칙','단계별 진행 · 열린 질문','핵심 메시지 · 발표 포인트')
-for ($i = 0; $i -lt 10; $i++) {
+$toc = @('프로젝트 개요','브랜드 아이덴티티','타깃 페르소나','공간 구성 및 조닝','시그니처 경험','AI 홍보 콘텐츠 구성','AI 이미지·영상 프롬프트','제작 단계','기대 효과와 발표 포인트')
+$sub = @('배경 · 목표','기본 정보 · 컨셉 결합 · 톤앤매너 · 무드보드','주요 타깃 · 페르소나 비교','구역별 조닝 · 원안 대비 변경점','STAY ROOT의 하루 · 기념일 옵션','결과물 구성 · 제작 원칙 · 숏폼','마당 · 거실 · 침실 · 욕실 생성 이미지','단계별 진행 · 열린 질문','핵심 메시지 · 발표 포인트')
+for ($i = 0; $i -lt 9; $i++) {
   $col = [math]::Floor($i / 5); $row = $i % 5
   $x = 48 + $col*444; $y = 124 + $row*74
   $null = Add-Box $s 5 $x $y 420 62 $WHITE
@@ -171,7 +171,7 @@ for ($i = 0; $i -lt 3; $i++) {
 }
 $null = Add-Box $s 5 580 122 332 322 $CHAR
 $null = Add-Text $s '1.2 목표' 604 142 284 24 15 $AMBER $true 1 3
-$goals = @('뿌리(ROOT)와 노을을 결합한 감성숙소 브랜드를 완성합니다.','AI로 공간 이미지, 노을 숏폼, 카드뉴스, 매거진을 제작합니다.','기획부터 콘텐츠까지 하나의 브랜드 스토리로 발표합니다.')
+$goals = @('뿌리(ROOT)와 노을을 결합한 감성숙소 브랜드를 완성합니다.','AI로 공간 이미지, 노을 숏폼 영상, 매거진을 제작합니다.','기획부터 콘텐츠까지 하나의 브랜드 스토리로 발표합니다.')
 for ($i = 0; $i -lt 3; $i++) {
   $y = 188 + $i*84
   $null = Add-Label $s 9 604 $y 30 30 $AMBER ([string]($i+1)) 13 $CHAR
@@ -336,20 +336,19 @@ Set-Notes $s '뿌리를 내리는 오후와 노을로 마무리하는 저녁이 
 
 # 10. Deliverables
 $s = New-Slide $BG
-Add-Header $s '06 · AI 홍보 콘텐츠 구성' '하나의 무드보드에서 다섯 가지 결과물'
+Add-Header $s '06 · AI 홍보 콘텐츠 구성' '하나의 무드보드에서 네 가지 결과물'
 $del = @(
   @('1식','브랜드 키트','로고, 컬러 팔레트, 폰트, 어메니티 패키지 시안','이미지 생성 AI'),
   @('10~15장','공간 이미지','다섯 구역별 2~3장','이미지 생성 AI'),
   @('15~30초','노을 숏폼 영상','뿌리에서 노을까지 숙소의 하루를 담은 세로 영상','영상 AI + 편집'),
-  @('7장','카드뉴스','인스타그램용 숙소 소개','이미지 + 텍스트 AI'),
   @('8~12쪽','감성 매거진 1호','숙소 이야기, 공간 화보, 서쪽 노을 명소 가이드','텍스트 AI + 편집'))
-for ($i = 0; $i -lt 5; $i++) {
-  $x = 48 + $i*175.5; $d = $del[$i]
-  $null = Add-Box $s 5 $x 122 162 232 $WHITE
-  $null = Add-Text $s $d[0] ($x+16) 138 132 38 26 $AMBER $true
-  $null = Add-Text $s $d[1] ($x+16) 184 132 26 16 $INK $true
-  $null = Add-Text $s $d[2] ($x+16) 214 132 90 13 $INK
-  $null = Add-Label $s 5 ($x+16) 310 130 28 $SOFT $d[3] 11 $BROWN
+for ($i = 0; $i -lt 4; $i++) {
+  $x = 48 + $i*219; $d = $del[$i]
+  $null = Add-Box $s 5 $x 122 207 232 $WHITE
+  $null = Add-Text $s $d[0] ($x+18) 138 170 38 26 $AMBER $true
+  $null = Add-Text $s $d[1] ($x+18) 184 170 26 16 $INK $true
+  $null = Add-Text $s $d[2] ($x+18) 214 170 90 13 $INK
+  $null = Add-Label $s 5 ($x+18) 310 170 28 $SOFT $d[3] 11 $BROWN
 }
 $null = Add-Text $s '6.2 제작 원칙' 48 372 300 24 15 $BROWN $true 1 3
 $pr = @('모든 이미지는 같은 프롬프트 스타일(자재, 컬러, 조명, 렌즈 감)로 일관성 유지','가상 숙소임을 발표와 콘텐츠에 밝혀 실제 숙소로 오해되지 않게 함','사용할 AI 도구는 부트캠프 제공 목록을 보고 확정')
@@ -361,59 +360,9 @@ for ($i = 0; $i -lt 3; $i++) {
 }
 Set-Notes $s '모든 결과물은 같은 무드보드와 컬러에서 출발해 하나의 브랜드처럼 보이게 만듭니다.'
 
-# 11. Prompt style
-$s = New-Slide $BG
-Add-Header $s '07 · AI 이미지·영상 프롬프트' '공통 스타일을 고정해 모든 컷의 톤을 맞춥니다'
-$null = Add-Box $s 5 48 122 500 224 $CHAR
-$null = Add-Text $s '7.1 공통 스타일 · 모든 프롬프트 끝에 붙이기' 72 140 452 20 13 $AMBER $true
-$null = Add-Text $s 'Jeju Island stay, black porous volcanic basalt, aged reclaimed oak, hand-troweled clay plaster walls, raw unbleached linen, earthy muted palette of charcoal, clay brown and linen beige with warm amber accents, low-key warm lighting, quiet and minimal, wabi-sabi, architectural interior photography, 35mm lens, photorealistic, high detail' 72 172 452 164 13 'E6DCCD'
-$null = Add-Box $s 5 48 360 500 110 $WHITE
-$null = Add-Text $s '7.2 네거티브 프롬프트' 72 376 452 20 13 $AMBER $true
-$null = Add-Text $s 'text, letters, labels, logo, watermark, white glossy hotel interior, neon, plastic, chrome, clutter, oversaturated colors, cartoon, distorted architecture, visible faces' 72 402 452 60 12 $INK
-$ratio = @(@('4:5','인스타그램 피드 · 카드뉴스'),@('9:16','숏폼 · 릴스'),@('3:2','매거진 펼침면'))
-for ($i = 0; $i -lt 3; $i++) {
-  $y = 122 + $i*76
-  $null = Add-Box $s 5 580 $y 332 66 $WHITE
-  $null = Add-Text $s $ratio[$i][0] 600 $y 90 66 24 $AMBER $true 1 3
-  $null = Add-Text $s $ratio[$i][1] 696 $y 200 66 14 $INK $false 1 3
-}
-$null = Add-Box $s 5 580 360 332 110 $SOFT
-$null = Add-Text $s '7.10 생성 팁' 600 374 292 20 13 $BROWN $true
-$tips = Add-Text $s "기준 컷부터 확정하고 노을 컷 만들기`n무드보드 사진을 스타일 참조로 지정하기`n글자·로고·자재 이름은 편집 도구에서 넣기" 600 398 300 66 12 $INK $false 1 1 3
-$tips.TextFrame2.TextRange.ParagraphFormat.Bullet.Visible = -1
-$tips.TextFrame2.TextRange.ParagraphFormat.Bullet.Type = 1
-$tips.TextFrame2.TextRange.ParagraphFormat.Bullet.Character = 8226
-$tips.TextFrame2.TextRange.ParagraphFormat.LeftIndent = 12
-$tips.TextFrame2.TextRange.ParagraphFormat.FirstLineIndent = -12
-Set-Notes $s '모든 프롬프트는 장면 프롬프트 뒤에 공통 스타일을 붙이고, 무드보드 사진을 이미지 레퍼런스로 함께 넣습니다. 구역마다 무드보드와 같은 낮의 기준 컷을 먼저 만들고, 같은 공간에 바다와 노을빛을 더한 노을 컷을 최종 컷으로 씁니다.'
-
-# 12. Scene prompts
-$s = New-Slide $BG
-Add-Header $s '07 · AI 이미지·영상 프롬프트' '기준 컷으로 공간을 잡고, 노을 컷으로 완성합니다'
-$scenes = @(
-  @('7.3 외관 · 마당','C9B8A3',$INK,'돌담과 이끼 정원, 팽나무 → 담 너머 비양도 노을의 골든아워'),
-  @('7.4 거실 · 주방','9C8066',$WHITE,'흙미장 벽과 통원목 좌탁 → 서쪽 통창으로 번지는 노을빛'),
-  @('7.5 침실','2A2826',$LINEN,'리넨 침구와 저상형 침대 → 헤드보드 불빛만 남은 밤 컷'),
-  @('7.6 욕실 · 스파','4E5F66',$WHITE,'현무암 조적 욕조와 정원 → 바다를 향한 김 오르는 욕조'),
-  @('7.7 노을 테라스','D9822B',$CHAR,'벤치·담요·랜턴 풍경, 커플과 혼자 여행자의 뒷모습 컷'),
-  @('7.8 경험 디테일','7A5A43',$WHITE,'뿌리 웰컴 티 플랫레이, 디지털 디톡스 키트, 문 앞의 조식 바구니'))
-for ($i = 0; $i -lt 6; $i++) {
-  $y = 120 + $i*58; $c = $scenes[$i]
-  $null = Add-Label $s 5 48 $y 160 50 $c[1] $c[0] 14 $c[2]
-  $null = Add-Box $s 5 220 $y 692 50 $WHITE
-  $tx = 240
-  if ($ImgDir -and $i -lt 4) {
-    $null = $s.Shapes.AddPicture((Join-Path $ImgDir ($photos[$i] + '.jpg')), 0, -1, 220, $y, 60, 50)
-    $tx = 296
-  }
-  $null = Add-Text $s $c[3] $tx $y (900 - $tx) 50 14 $INK $false 1 3
-}
-$null = Add-Text $s '영문 프롬프트 전문은 기획서 7장에 있습니다. 각 장면 프롬프트 뒤에 공통 스타일을 붙입니다.' 48 472 864 20 11 $MUTED
-Set-Notes $s '다섯 구역과 시그니처 경험 디테일을 각각 한 장면으로 정의했습니다. 장면마다 하나의 감정만 담도록 설계했습니다.'
-
 # 13. Short-form storyboard
 $s = New-Slide $BG
-Add-Header $s '07 · AI 이미지·영상 프롬프트' '15초 숏폼: 뿌리에서 노을까지'
+Add-Header $s '06 · AI 홍보 콘텐츠 구성' '15초 숏폼: 뿌리에서 노을까지'
 $cuts = @(
   @('0~3초','뿌리','4A3A2E',$LINEN,'고목 뿌리에서 가지로 천천히 틸트 업'),
   @('3~7초','머무름','7A5A43',$LINEN,'찻잔 옆으로 피어오르는 인센스 연기, 흙벽 위를 지나는 빛'),
@@ -445,43 +394,34 @@ for ($i = 0; $i -lt 4; $i++) {
 $null = Add-Text $s '네 컷을 각각 영상 생성 AI로 만든 뒤 편집 도구에서 잇습니다. 9:16 세로, 총 15초.' 48 474 864 20 11 $MUTED
 Set-Notes $s '고목의 뿌리에서 시작해 찻잔과 인센스로 머무르고, 욕조 너머 노을로 클라이맥스를 만든 뒤 랜턴과 로고로 마무리합니다.'
 
-# 14. Card news
+# 7. Generated space images
 $s = New-Slide $BG
-Add-Header $s '08 · 카드뉴스 구성' '넘길수록 밝아지는 7장의 카드뉴스'
-$cn = @(
-  @('표지','하루의 끝에, 뿌리를 내리는 곳','2A2826',$LINEN),
-  @('공감','알림이 멈추지 않는 날들','3A3330',$LINEN),
-  @('흙','돌담 안, 낡은 팽나무 한 그루','4A3D33',$LINEN),
-  @('머무름','휴대폰은 상자에, 마음은 찻잔에','5A4636',$LINEN),
-  @('노을','해가 지는 방향으로 난 욕조','B8692A',$LINEN),
-  @('심연','빛이 사라지면, 깊은 잠','D9822B',$CHAR),
-  @('마무리','혼자여도, 둘이어도','E39A4E',$CHAR))
-for ($i = 0; $i -lt 7; $i++) {
-  $x = 48 + $i*125.33; $c = $cn[$i]
-  $null = Add-Box $s 5 $x 120 112 140 $c[2]
-  $null = Add-Text $s ([string]($i+1)) ($x+12) 130 40 26 20 $c[3] $true
-  $null = Add-Text $s $c[0] ($x+12) 226 90 24 13 $c[3] $true
-  $null = Add-Text $s $c[1] $x 270 112 60 12 $INK $true
-}
-$null = Add-Text $s '8.2 디자인 규칙' 48 344 300 24 15 $BROWN $true 1 3
-$rules = @('글자는 하단 3분의 1 안에, 메인 카피 1줄 + 서브 카피 1~2줄','글자색은 리넨 베이지, 강조 단어만 노을 앰버','1~4장은 어둡고 차분하게, 5장부터 노을빛이 들어옴',"마지막 장에 ‘AI로 기획한 가상 숙소’ 표기")
+Add-Header $s '07 · AI 이미지·영상 프롬프트' 'AI로 생성한 공간 이미지'
+$gen = @(
+  @('외관 · 마당 (흙)','현무암 돌담과 이끼 정원, 디딤돌, 상징 고목'),
+  @('거실 · 주방 (줄기)','흙미장 벽, 통원목 좌탁, 좌식 다도 세트'),
+  @('침실 (심연)','저상형 원목 침대와 리넨 침구, 간접 조명'),
+  @('욕실 · 스파 (샘)','현무암으로 쌓은 반노천 욕조와 작은 정원'))
 for ($i = 0; $i -lt 4; $i++) {
-  $x = 48 + $i*219
-  $null = Add-Box $s 5 $x 376 207 92 $WHITE
-  $null = Add-Text $s ([string]($i+1)) ($x+14) 388 20 24 16 $AMBER $true
-  $null = Add-Text $s $rules[$i] ($x+14) 414 180 48 12 $INK
+  $col = $i % 2; $row = [math]::Floor($i / 2)
+  $x = 48 + $col*438; $y = 120 + $row*186
+  $null = Add-Box $s 5 $x $y 426 174 $WHITE
+  if ($ImgDir) { $null = $s.Shapes.AddPicture((Join-Path $ImgDir ($photos[$i] + '.jpg')), 0, -1, $x, $y, 209, 174) }
+  $null = Add-Text $s $gen[$i][0] ($x+228) ($y+22) 184 24 16 $AMBER $true
+  $null = Add-Text $s $gen[$i][1] ($x+228) ($y+56) 180 100 13 $INK
 }
-Set-Notes $s '카드뉴스는 숙소의 하루를 따라 뿌리에서 노을로 넘어가는 순서입니다. 넘길수록 화면이 밝아지도록 배치합니다. 캡션과 해시태그는 기획서 8.3에 있습니다.'
+$null = Add-Text $s '이미지 생성 AI로 만든 무드보드 컷입니다. 노을 테라스와 경험 디테일 컷은 이어서 생성합니다.' 48 490 864 18 11 $MUTED
+Set-Notes $s '무드보드에서 나온 네 공간의 이미지입니다. 현무암, 흙미장, 원목, 리넨으로 ROOT의 물성을 먼저 확정했고, 노을 장면은 다음 단계에서 더합니다.'
 
 # 15. Production steps
 $s = New-Slide $BG
-Add-Header $s '09 · 제작 단계' '무드보드가 모든 콘텐츠의 기준이 되는 7단계'
+Add-Header $s '08 · 제작 단계' '무드보드가 모든 콘텐츠의 기준이 되는 7단계'
 $steps = @(
   @('기획 확정','컨셉, 타깃, 공간, 결과물 목록 확정','C9B8A3',$INK),
   @('무드보드','레퍼런스 수집, 공통 프롬프트 작성','B39C83',$INK),
   @('브랜드 키트','로고, 컬러, 폰트, 어메니티 시안','9C8066',$WHITE),
   @('공간 이미지','다섯 구역 이미지 생성과 선별','7A5A43',$WHITE),
-  @('카드뉴스 · 숏폼','고른 이미지로 카드뉴스와 영상 제작','5A4636',$WHITE),
+  @('노을 숏폼','고른 이미지로 하루를 담은 영상 제작','5A4636',$WHITE),
   @('감성 매거진','숙소 이야기와 노을 명소 가이드','B8692A',$WHITE),
   @('발표 자료','배경부터 결과물까지 한 흐름으로','D9822B',$CHAR))
 for ($i = 0; $i -lt 7; $i++) {
@@ -494,16 +434,16 @@ for ($i = 0; $i -lt 7; $i++) {
 }
 $null = Add-Box $s 5 48 316 864 112 $WHITE
 $null = Add-Label $s 9 72 344 48 48 $AMBER '?' 22 $WHITE
-$null = Add-Text $s '9.2 열린 질문' 140 334 600 24 15 $INK $true 1 3
+$null = Add-Text $s '8.2 열린 질문' 140 334 600 24 15 $INK $true 1 3
 $null = Add-Text $s "부트캠프 발표일과 단계별 마감일을 정하면 일정표를 더합니다.`n개인 프로젝트인지 팀 프로젝트인지에 따라 역할 분담을 정합니다." 140 362 740 56 14 $INK $false 1 1 4
 Set-Notes $s '제작은 기획에서 발표까지 일곱 단계입니다. 앞 단계의 무드보드와 프롬프트가 뒤 단계 모든 콘텐츠의 기준이 됩니다.'
 
 # 16. Expected effects
 $s = New-Slide $BG
-Add-Header $s '10 · 기대 효과와 발표 포인트' 'AI로 건물 없이, 기획부터 홍보까지 완성한 숙소 브랜드'
+Add-Header $s '09 · 기대 효과와 발표 포인트' 'AI로 건물 없이, 기획부터 홍보까지 완성한 숙소 브랜드'
 $fx = @(
   @('차별화된 컨셉','흔한 오션뷰 숙소가 아니라, 뿌리의 고요함과 노을의 해방감을 하루 안에 담은 스토리'),
-  @('일관된 브랜딩','같은 무드보드와 프롬프트 스타일에서 이미지, 영상, 카드뉴스, 매거진이 모두 나옵니다'),
+  @('일관된 브랜딩','같은 무드보드와 프롬프트 스타일에서 이미지, 영상, 매거진이 모두 나옵니다'),
   @('재사용 가능한 방법','같은 과정을 실제 제주 숙소의 브랜딩이나 리뉴얼 기획에도 적용할 수 있습니다'),
   @('발표 연출','노을 숏폼 영상으로 시작하고, 매거진 표지와 슬로건으로 마무리합니다'))
 for ($i = 0; $i -lt 4; $i++) {

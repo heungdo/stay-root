@@ -107,7 +107,7 @@ Add (New-Heading 1 '인사이트 5가지')
 Add (New-Text $J.insightsDesc @{} @{ color = $MUTED })
 foreach ($ins in $J.insights) {
   Add (New-Heading 2 "$($ins.no). $($ins.title)")
-  Add (Table $null @(@('근거', $ins.evidence), @('앱 반영', $ins.app)) @(1, 6) @{ boldFirst = $true; firstFill = $HEADFILL })
+  Add (Table $null @(@('근거', $ins.evidence), @('기획 반영', $ins.app)) @(1, 6) @{ boldFirst = $true; firstFill = $HEADFILL })
 }
 
 # 응답자 그룹
@@ -117,7 +117,7 @@ Add (Table @('그룹', '인원', '비율') @($J.segments | ForEach-Object { , @(
 foreach ($g in $J.segments) {
   Add (New-Heading 2 "$($g.name) · $($g.share) ($($g.n)명)")
   Add (New-Text $g.lead @{ keepNext = $true })
-  $rows = @($g.rows | ForEach-Object { , @($_[0], $_[1]) }) + , @('앱 기능 제안', ($g.feature -replace '^앱 기능 제안 · ', ''))
+  $rows = @($g.rows | ForEach-Object { , @($_[0], $_[1]) }) + , @('기획 제안', ($g.feature -replace '^기획 제안 · ', ''))
   Add (Table @('항목', '내용') $rows @(1, 4) @{ boldFirst = $true; firstFill = $HEADFILL })
   if ($g.small) { Add (New-Text "응답자가 $($g.n)명뿐이라 비율은 참고용입니다." @{} @{ color = $ACCENT; sz = 18 }) }
 }

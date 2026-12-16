@@ -18,7 +18,7 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #1c1916; }
-  body { font-family: var(--sans); color: var(--ink); }
+  body { font-family: var(--sans); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 
   /* 슬라이드 기본: 16:9, 글자 크기는 슬라이드 너비(cqw)에 맞춰 커지고 작아짐 */
   .slide {
@@ -55,6 +55,17 @@
   .card.hl { border: .2cqw solid var(--sun); }
   .num { font-family: var(--serif); font-size: 3.6cqw; line-height: 1.1; color: var(--clay); }
   .tag { display: inline-block; font-size: .95cqw; font-weight: 700; padding: .15cqw .7cqw; border-radius: 99px; color: #fff; background: var(--clay); margin-right: .3cqw; vertical-align: .1cqw; }
+  .sharebar { display: flex; height: 2.6cqw; border-radius: 99px; overflow: hidden; font-size: 1cqw; font-weight: 700; color: #fff; }
+  .sharebar div { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .grp h3 { display: flex; align-items: center; gap: .6cqw; }
+  .dot { display: inline-block; width: 1cqw; height: 1cqw; border-radius: 50%; flex: none; }
+  .grp .big { font-family: var(--serif); font-size: 2.6cqw; line-height: 1.1; color: var(--clay); margin: .2cqw 0 .5cqw; }
+  .grp .big small { font-family: var(--sans); font-size: 1.05cqw; color: var(--muted); }
+  .grp .quote { font-family: var(--serif); font-size: 1.25cqw; color: var(--clay); margin: .2cqw 0 .5cqw; }
+  .grp dl { margin: 0; font-size: 1.05cqw; line-height: 1.5; }
+  .grp dt { font-size: .95cqw; color: var(--muted); margin-top: .45cqw; }
+  .grp dd { margin: 0; }
+  .prop { margin: .9cqw 0 0; padding-top: .7cqw; border-top: 1px dashed var(--line); font-size: 1.05cqw; line-height: 1.5; }
   .tag.teal { background: var(--teal); } .tag.sun { background: var(--sun); } .tag.gray { background: #8f857b; } .tag.red { background: var(--red); } .tag.sea { background: var(--sea); }
   .pill { display: inline-block; font-size: 1cqw; padding: .2cqw .8cqw; border-radius: 99px; background: #efe6d8; color: var(--ink); margin: 0 .3cqw .3cqw 0; }
   img.cover { width: 100%; height: 100%; object-fit: cover; border-radius: 1cqw; display: block; }
@@ -115,7 +126,7 @@
   <div class="inner" style="justify-content:center;">
     <p class="kicker rise">제주 AI 부트캠프 3기 · 제주 스테이 기획</p>
     <h1 class="rise">STAY ROOT<br>노을이 머무는 집</h1>
-    <p class="lead rise" style="margin-top:2cqw;max-width:52cqw;">숙소 컨셉 → 공간과 소재 → 설문과 리포트 → 인사이트 → Git으로 기록하고 공유하기</p>
+    <p class="lead rise" style="margin-top:2cqw;max-width:52cqw;">숙소 컨셉 → 설문과 리포트 → 기획 반영 → Git으로 기록하고 공유하기</p>
     <p class="rise" style="margin-top:3cqw;font-size:1.3cqw;">양승조 · 2026. 12</p>
   </div>
 </section>
@@ -125,10 +136,11 @@
   <div class="inner">
     <p class="kicker">Contents</p>
     <h2>이번 발표에서 보여 드릴 것</h2>
-    <div class="grid3 grow" style="align-content:center;">
+    <div class="grid4 grow" style="align-content:center;">
       <div class="card rise"><div class="num">01</div><h3>STAY ROOT</h3><p class="muted">땅에서 온 재료로 짓는 제주 스테이 컨셉, 세 가지 원칙과 네 공간, 여섯 가지 색</p></div>
-      <div class="card rise"><div class="num">02</div><h3>설문과 리포트</h3><p class="muted">22문항 설문, 가상 응답 50건, 핵심 숫자와 인사이트 5가지</p></div>
-      <div class="card rise"><div class="num">03</div><h3>Git · GitHub</h3><p class="muted">모든 과정을 커밋으로 남기고 웹으로 공유</p></div>
+      <div class="card rise"><div class="num">02</div><h3>설문과 리포트</h3><p class="muted">22문항 설문, 가상 응답 50건, 인사이트 5가지, 손님 그룹과 페르소나</p></div>
+      <div class="card rise"><div class="num">03</div><h3>기획 반영</h3><p class="muted">설문 결과로 이름·공간 안내·예약 정보·홍보를 고치기</p></div>
+      <div class="card rise"><div class="num">04</div><h3>Git · GitHub</h3><p class="muted">모든 과정을 커밋으로 남기고 웹으로 공유</p></div>
     </div>
     <div class="foot"><span>STAY ROOT · 노을이 머무는 집</span><span>2</span></div>
   </div>
@@ -250,31 +262,136 @@
       <div class="card rise hl"><div class="num" style="color:var(--sun);">④</div><h3>막는 건 정보 부족</h3><p class="muted small">위치·주변 39%, 가격·후기 26%, 아이 동반 22%</p></div>
       <div class="card rise"><div class="num">⑤</div><h3>숏폼과 로컬 정보</h3><p class="muted small">숏폼 4.18점, 릴스 46%, 로컬 생활 정보 59%</p></div>
     </div>
-    <p class="lead" style="text-align:center;">④번이 다음 보완의 출발점입니다 — <b style="color:var(--ink);">예약을 막는 건 숙소가 아니라 정보</b></p>
+    <p class="lead" style="text-align:center;">이 다섯 가지를 <b style="color:var(--ink);">누가 오는지</b>와 함께 보면, 무엇부터 고칠지가 보입니다</p>
     <div class="foot"><span>02 설문과 리포트</span><span>8</span></div>
   </div>
 </section>
 
-<!-- 9. 기획 기록 -->
+<!-- 9. 응답자 그룹 -->
+<section class="slide" aria-label="응답자 그룹 4개">
+  <div class="inner">
+    <p class="kicker">02 · Guests</p>
+    <h2>누가 오는가 — 함께 오는 사람으로 나눈 손님 그룹 4개</h2>
+    <div class="sharebar rise" role="img" aria-label="노을 커플 54%, 함께 가는 가족 22%, 혼자 쉬러 오는 여행자 18%, 친구 여행 6%">
+      <div style="width:54%;background:var(--sun);">노을 커플 54%</div>
+      <div style="width:22%;background:var(--moss);">가족 22%</div>
+      <div style="width:18%;background:var(--teal);">혼자 18%</div>
+      <div style="width:6%;background:#8f857b;">6%</div>
+    </div>
+    <div class="grid4 grow" style="align-content:center;">
+      <div class="card grp rise">
+        <h3><span class="dot" style="background:var(--sun);"></span>노을 커플</h3>
+        <p class="big">54% <small>27명</small></p>
+        <dl><dt>누구</dt><dd>연인·배우자와 오는 30~40대, 제주 3번 이상 59%</dd>
+          <dt>가장 원하는 것</dt><dd>바다를 보며 하는 반신욕 56%</dd>
+          <dt>가장 큰 불편</dt><dd>위치·주변 정보 부족</dd></dl>
+        <p class="prop"><b>기획 제안</b> 노을 시간 욕조 예약 + 기념일 패키지</p>
+      </div>
+      <div class="card grp rise">
+        <h3><span class="dot" style="background:var(--moss);"></span>함께 가는 가족</h3>
+        <p class="big">22% <small>11명</small></p>
+        <dl><dt>누구</dt><dd>부모님(64%)·아이와 함께, 1박 25만 원 이상</dd>
+          <dt>가장 원하는 것</dt><dd>노을 시간에 맞춘 체크인 64%</dd>
+          <dt>가장 큰 불편</dt><dd>아이 동반·주변 정보 부족</dd></dl>
+        <p class="prop"><b>기획 제안</b> 동반자 맞춤 안내 + 노을 시간 도착 안내</p>
+      </div>
+      <div class="card grp rise">
+        <h3><span class="dot" style="background:var(--teal);"></span>혼자 쉬러 오는 여행자</h3>
+        <p class="big">18% <small>9명</small></p>
+        <dl><dt>누구</dt><dd>혼자 오는 20~30대, 풍경을 가장 먼저 본다</dd>
+          <dt>가장 원하는 것</dt><dd>바다를 보며 하는 반신욕 56%</dd>
+          <dt>가장 큰 불편</dt><dd>주변 정보, 1인 가격·신뢰</dd></dl>
+        <p class="prop"><b>기획 제안</b> 1인 요금 + 조용한 시간대 반신욕 예약</p>
+      </div>
+      <div class="card grp rise">
+        <h3><span class="dot" style="background:#8f857b;"></span>친구 여행</h3>
+        <p class="big">6% <small>3명</small></p>
+        <dl><dt>누구</dt><dd>친구와 함께 오는 그룹 (응답 3명뿐, 참고용)</dd>
+          <dt>가장 원하는 것</dt><dd>깊은 잠을 위한 조용한 침실 67%</dd>
+          <dt>가장 큰 불편</dt><dd>응답 없음</dd></dl>
+        <p class="prop"><b>기획 제안</b> 침실·침구 구성 안내</p>
+      </div>
+    </div>
+    <div class="foot"><span>02 설문과 리포트 · 함께 오는 사람(Q12) 기준 · 연습용 가상 응답 50건</span><span>9</span></div>
+  </div>
+</section>
+
+<!-- 10. 페르소나 -->
+<section class="slide" aria-label="페르소나 3명">
+  <div class="inner">
+    <p class="kicker">02 · Personas</p>
+    <h2>그룹마다 한 사람씩 — 페르소나 3명</h2>
+    <div class="grid3 grow" style="align-content:center;">
+      <div class="card grp rise">
+        <p class="small muted" style="margin:0 0 .4cqw;"><span class="tag teal">A</span>혼자 쉬러 오는 여행자 · 18%</p>
+        <h3>혼자 사색하는 1인</h3>
+        <p class="quote">“아무것도 하지 않아도 괜찮은 곳”</p>
+        <dl><dt>인물</dt><dd>29세 직장인, 번아웃 직전</dd>
+          <dt>원하는 순간</dt><dd>바다를 보며 반신욕을 하고, 혼자 노을을 바라보는 저녁</dd>
+          <dt>망설이는 점</dt><dd>숙소 주변에 뭐가 있는지, 혼자 묵기에 가격이 괜찮은지</dd></dl>
+        <p class="prop"><b>숙소에 바라는 것</b> 1인 요금 표시, 조용한 시간대 반신욕 예약</p>
+      </div>
+      <div class="card grp rise">
+        <p class="small muted" style="margin:0 0 .4cqw;"><span class="tag sun">B</span>노을 커플 · 54%</p>
+        <h3>노을을 함께 보는 커플</h3>
+        <p class="quote">“우리의 하루가 노을로 끝나는 곳”</p>
+        <dl><dt>인물</dt><dd>31세·30세 커플, 연애 3주년. 제주는 이미 여러 번 가 봤다</dd>
+          <dt>원하는 순간</dt><dd>욕조에 몸을 담그고 함께 노을을 보는 저녁</dd>
+          <dt>망설이는 점</dt><dd>공항에서 얼마나 걸리는지, 근처에 저녁 먹을 곳이 있는지</dd></dl>
+        <p class="prop"><b>숙소에 바라는 것</b> 노을 시간 욕조 예약, 기념일 패키지, 주변 식당 지도</p>
+      </div>
+      <div class="card grp rise">
+        <p class="small muted" style="margin:0 0 .4cqw;"><span class="tag" style="background:var(--moss);">C</span>함께 가는 가족 · 22%</p>
+        <h3>부모님과 함께 가는 가족</h3>
+        <p class="quote">“가족 모두의 하루가 노을로 머무는 곳”</p>
+        <dl><dt>인물</dt><dd>34세 직장인, 부모님 환갑을 맞아 처음 함께 가는 제주 여행</dd>
+          <dt>원하는 순간</dt><dd>노을 시간에 맞춰 도착해 다 함께 마당에서 노을을 보는 순간</dd>
+          <dt>망설이는 점</dt><dd>어르신·아이와 함께 묵어도 되는지, 공항과 주변 정보</dd></dl>
+        <p class="prop"><b>숙소에 바라는 것</b> 동반자별 이용 안내, 노을 시간 도착 안내, 넓은 객실</p>
+      </div>
+    </div>
+    <p class="muted small" style="margin:0;">인물 설정은 가상입니다. 그룹 비율과 특징은 연습용 가상 응답에서 나왔습니다.</p>
+    <div class="foot"><span>02 설문과 리포트</span><span>10</span></div>
+  </div>
+</section>
+
+<!-- 11. 기획 반영 -->
+<section class="slide" aria-label="인사이트를 기획에 반영">
+  <div class="inner">
+    <p class="kicker">03 · Plan Update</p>
+    <h2>설문이 바꾼 것 — 인사이트 5가지를 기획에 반영합니다</h2>
+    <div class="grid5 grow" style="align-content:center;">
+      <div class="card rise"><div class="num">①</div><h3>노을 장면을 대표로</h3><p class="muted small">예약 페이지·SNS 대표 이미지를 노을 지는 욕조 장면으로. '노을 시간 체크인' 운영</p><span class="pill">노을 테라스 62%</span></div>
+      <div class="card rise"><div class="num">②</div><h3>이름에 지명과 부제</h3><p class="muted small">'STAY ROOT · 노을이 머무는 집, 제주'로 표기하고, 소개 첫 줄에 ROOT(뿌리)의 뜻</p><span class="pill">부제 4.28 vs 이름 3.16</span></div>
+      <div class="card rise"><div class="num">③</div><h3>공간 안내 카드</h3><p class="muted small">흙·줄기·심연·샘의 뜻을 공간 소개마다 한 줄로 붙이고, 객실에 같은 카드를</p><span class="pill">설명 들으면 이해 58%</span></div>
+      <div class="card rise hl"><div class="num" style="color:var(--sun);">④</div><h3>예약 정보를 한곳에</h3><p class="muted small">공항 거리·주변 식당·동반 안내·1박 가격과 포함 내역을 예약 페이지 한곳에</p><span class="pill">주변 정보 부족 39%</span></div>
+      <div class="card rise"><div class="num">⑤</div><h3>숏폼과 로컬 가이드</h3><p class="muted small">15초 세로 노을 숏폼을 릴스에 꾸준히, 매거진은 조식 레시피·산책 코스 같은 로컬 가이드로</p><span class="pill">릴스 46% · 로컬 59%</span></div>
+    </div>
+    <p class="lead" style="text-align:center;">그룹별로는 커플에 <b style="color:var(--ink);">기념일 패키지</b>, 가족에 <b style="color:var(--ink);">동반 안내</b>, 혼자 오는 손님에 <b style="color:var(--ink);">1인 요금</b>을 더합니다</p>
+    <div class="foot"><span>03 기획 반영</span><span>11</span></div>
+  </div>
+</section>
+
+<!-- 12. 기획 기록 -->
 <section class="slide" aria-label="기획 저장소의 기록">
   <div class="inner">
-    <p class="kicker">03 · History</p>
+    <p class="kicker">04 · History</p>
     <h2>기획의 모든 단계가 커밋으로 남아 있습니다</h2>
     <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:.9cqw;">
       <div class="row" style="align-items:center;"><span class="tag" style="min-width:9cqw;text-align:center;">STAY ROOT</span><p style="margin:0;">공간·소재 컨셉 덱 → PPTX 생성 스크립트 → 로고</p></div>
       <div class="row" style="align-items:center;"><span class="tag" style="min-width:9cqw;text-align:center;">설문</span><p style="margin:0;">구글폼 앱스 스크립트 → 가상 응답 CSV → 리포트(HTML·Word·Excel) → 웹 공개</p></div>
-      <div class="row" style="align-items:center;"><span class="tag teal" style="min-width:9cqw;text-align:center;">분석</span><p style="margin:0;">인사이트 5가지 → 응답자 그룹 4개 → 페르소나 3명 → PDF·Word·Excel 내보내기</p></div>
+      <div class="row" style="align-items:center;"><span class="tag teal" style="min-width:9cqw;text-align:center;">분석</span><p style="margin:0;">인사이트 5가지 → 손님 그룹 4개 → 페르소나 3명 → 기획 반영안</p></div>
       <div class="row" style="align-items:center;"><span class="tag sea" style="min-width:9cqw;text-align:center;">발표</span><p style="margin:0;">이 HTML 발표자료 — 템플릿을 스크립트로 빌드해 웹에 공개</p></div>
     </div>
     <p class="muted small">작업을 마칠 때마다 한국어 제목으로 바로 커밋하고, GitHub에 푸시해 공유했습니다.</p>
-    <div class="foot"><span>03 Git · GitHub · github.com/heungdo/stay-root</span><span>9</span></div>
+    <div class="foot"><span>04 Git · GitHub · github.com/heungdo/stay-root</span><span>12</span></div>
   </div>
 </section>
 
-<!-- 10. 링크 -->
+<!-- 13. 링크 -->
 <section class="slide" aria-label="웹으로 보는 결과물">
   <div class="inner">
-    <p class="kicker">03 · Links</p>
+    <p class="kicker">04 · Links</p>
     <h2>웹에서 바로 볼 수 있는 결과물</h2>
     <div class="grid2 grow" style="align-content:center;">
       <div class="card"><h3>발표자료 (이 페이지)</h3><p class="small"><a href="https://heungdo.github.io/stay-root/presentation.html">heungdo.github.io/stay-root/presentation.html</a></p></div>
@@ -282,20 +399,19 @@
       <div class="card"><h3>공간·소재 컨셉 덱 (PowerPoint)</h3><p class="small"><a href="https://github.com/heungdo/stay-root/blob/main/STAY_ROOT_%EA%B8%B0%ED%9A%8D%EB%B0%9C%ED%91%9C.pptx">github.com/heungdo/stay-root · STAY_ROOT_기획발표.pptx</a></p></div>
       <div class="card"><h3>기획 저장소 전체</h3><p class="small"><a href="https://github.com/heungdo/stay-root">github.com/heungdo/stay-root</a></p></div>
     </div>
-    <div class="foot"><span>03 Git · GitHub</span><span>10</span></div>
+    <div class="foot"><span>04 Git · GitHub</span><span>13</span></div>
   </div>
 </section>
 
-<!-- 11. 다음 단계 -->
+<!-- 14. 다음 단계 -->
 <section class="slide dark" aria-label="다음 단계와 마무리">
   <div class="inner" style="justify-content:center;">
     <p class="kicker">Next</p>
     <h2 style="font-size:3.4cqw;">다음 단계</h2>
-    <div class="grid4" style="margin:1cqw 0 3.4cqw;">
-      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>이름과 부제</h3><p class="small" style="color:#c9d3d6;">'STAY ROOT · 노을이 머무는 집, 제주'처럼 지명과 부제를 함께 쓰기</p></div>
-      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>노을 장면 이미지</h3><p class="small" style="color:#c9d3d6;">가장 보고 싶은 장면(노을 테라스 62%)을 다음 제작 1순위로</p></div>
-      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>예약 정보 보강</h3><p class="small" style="color:#c9d3d6;">공항 거리·주변 식당·동반 가능 여부를 예약 페이지에</p></div>
-      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>실제 설문</h3><p class="small" style="color:#c9d3d6;">가상 응답 대신 진짜 응답으로 같은 리포트 다시 만들기</p></div>
+    <div class="grid3" style="margin:1cqw 0 3.4cqw;">
+      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>노을 장면부터 만들기</h3><p class="small" style="color:#c9d3d6;">가장 보고 싶은 장면 1위(노을 테라스 62%)의 이미지와 15초 숏폼을 먼저</p></div>
+      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>컨셉 덱에 반영하기</h3><p class="small" style="color:#c9d3d6;">이름 표기·공간 안내 카드·예약 정보를 공간·소재 덱(PPTX)에 넣기</p></div>
+      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>실제 설문으로 확인하기</h3><p class="small" style="color:#c9d3d6;">가상 응답 대신 진짜 응답을 모아 같은 리포트로 다시 확인</p></div>
     </div>
     <h1 class="rise" style="font-size:4cqw;">감사합니다</h1>
     <p class="muted" style="margin-top:.8cqw;">← → 키 또는 화면 좌우 클릭으로 넘길 수 있습니다</p>

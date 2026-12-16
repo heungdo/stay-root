@@ -207,7 +207,7 @@
 
   <!-- 1. 첫 실행 · 동반자 선택 -->
   <section class="screen sky-morning" id="s-start" aria-label="첫 실행">
-    <div class="status"><span>14:10</span><span>● ● ●</span></div>
+    <div class="status"><span id="startClock">08:00</span><span>● ● ●</span></div>
     <div class="scroll">
       <div class="olle" style="margin:6px 0 0;"><div class="av">올레</div><div class="bubble">제주에 사는 친구처럼 <b>지금 가기 좋은 곳</b>을 하나씩 알려 드릴게요.</div></div>
       <h1 class="hello">반가워요, 저는 올레예요</h1>
@@ -328,6 +328,16 @@
     </div>
   </div>
 
+  <!-- 노을 볼 곳 고르기 -->
+  <div class="overlay" id="sunSheet" role="dialog" aria-modal="true" aria-labelledby="sunTitle">
+    <div class="picker">
+      <h3 id="sunTitle">어디서 노을 볼까요?</h3>
+      <p class="empty" id="sunIntro"></p>
+      <div class="list" id="sunList" style="margin:12px 0"></div>
+      <button class="btn secondary block" id="sunCancel">다음에 정할래요</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 </div>
@@ -441,7 +451,8 @@
   };
   const PALETTE = ['#17808a', '#2f9aa0', '#5b8f6a', '#c8687a', '#6b7fb0', '#d07a45'];
 
-  const state = { companion: null, days: '2박 3일', scene: 'rain', visited: new Set(), plan: [], current: null, history: [], filter: 'all', mapSel: null };
+  // sunset: null(아직 안 물음) | 'yes' | 'no' — 일정에 넣은 뒤 "오후에 노을 보러?"에 대한 답
+  const state = { companion: null, days: '2박 3일', scene: 'rain', visited: new Set(), plan: [], current: null, history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false };
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -454,20 +465,32 @@
   const has = (o, word) => o.seasons.some(s => s.includes(word));
   const art = (o, h) => `background: linear-gradient(180deg, ${state.scene === 'sunset' ? '#f7b27c, #e9785a 58%' : '#bfe3f2, #9fd0e6 58%'}, ${color(o)} 59%, #1d3550);` + (h ? `height:${h}px;` : '');
 
-  // 지금 장면에 맞는 추천: 큰 카드 1 + 다른 곳 2
+  // 숙소에서 얼마나 먼지: 데이터에 이동 시간이 없어서, 지도 위 대략 위치로 세 단계만 말합니다 (분은 지어내지 않음)
+  function far(o) {
+    if (dist(o) < 80) return { level: 0, text: '숙소 근처', long: '숙소 근처예요' };
+    if (POS[o.id][0] > 200) return { level: 2, text: '섬 동쪽 · 멀어요', long: '섬 동쪽이라 숙소에서 멀어요' };
+    return { level: 1, text: '조금 멀어요', long: '숙소에서 조금 멀어요' };
+  }
+  // 실내 장소: 데이터에 indoor: true인 곳이 생기면 "실내 장소 보기"가 나타납니다
+  const INDOOR = OREUMS.filter(o => o.indoor === true);
+  const isIndoor = o => o.indoor === true;
+  const io = o => isIndoor(o) ? '🏠 실내' : '🌿 야외';
+
+  // 지금 장면에 맞는 추천: 큰 카드 1 + 다른 곳 2 (일정에 넣은 곳·가 본 곳은 뺌)
   function recommend() {
     const planned = new Set(state.plan.map(p => p.id));
     const list = OREUMS.filter(o => !state.visited.has(o.id) && !planned.has(o.id));
     const shortFirst = state.scene === 'rain' || state.companion === 'kids' || state.companion === 'parents';
     list.sort(state.scene === 'sunset'
       ? (a, b) => dist(a) - dist(b)
-      : (a, b) => (shortFirst ? a.summitMinutes.max - b.summitMinutes.max : 0) || dist(a) - dist(b));
+      : (a, b) => (far(a).level - far(b).level) || (shortFirst ? a.summitMinutes.max - b.summitMinutes.max : 0) || dist(a) - dist(b));
     return list.slice(0, 3);
   }
   function reason(o) {
-    const c = COMP[state.companion || 'couple'];
-    if (state.scene === 'sunset') return `숙소에서 가장 가까운 오름이에요. 정상까지 ${range(o)}, 지금 나서면 노을에 맞아요.`;
-    return `비 그치는 4시 뒤에 가요. 정상까지 ${range(o)}이라 젖은 길도 짧아요. ${c.fit}.`;
+    const c = COMP[state.companion || 'couple'], f = far(o);
+    if (state.scene === 'sunset') return `${f.long}. 정상까지 ${range(o)}, 지금 나서면 노을에 맞아요.`;
+    if (f.level === 0) return `숙소 근처라 비 그치는 4시에 바로 갈 수 있어요. 정상까지 ${range(o)}. ${c.fit}.`;
+    return `${f.long}. 비 그치는 4시 뒤에 정상까지 ${range(o)}이에요.`;
   }
 
   // ---------- 화면 이동 ----------
@@ -476,7 +499,7 @@
     if (now && !(opts && opts.replace)) state.history.push({ name: now.id.slice(2), id: state.current });
     if (id) state.current = id;
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
-    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: () => {} })[name]();
+    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart })[name]();
     const sc = $('#s-' + name + ' .scroll'); if (sc) sc.scrollTop = 0;
   }
   function back() {
@@ -496,6 +519,7 @@
   }
 
   // ---------- 1. 첫 실행 ----------
+  function renderStart() { $('#startClock').textContent = SCENES[state.scene].clock; }
   $('#companions').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     state.companion = b.dataset.c;
@@ -522,34 +546,73 @@
     home.className = 'screen on ' + sc.sky;
     $('#drops').style.display = state.scene === 'rain' ? 'block' : 'none';
     $('#clock').textContent = sc.clock;
-    $('#whoBtn').textContent = `${c.label} · 둘째 날`;
+    $('#whoBtn').textContent = `${c.label} · ${state.days} 중 둘째 날`;
     $('#weather').textContent = sc.weather;
     $('#whenLabel').textContent = sc.when;
     $('#bigTitle').textContent = sc.title;
 
-    const [main, ...alts] = recommend();
-    $('#homeSay').innerHTML = state.scene === 'rain'
-      ? `걱정 마요, <b>오후 4시엔 그쳐요.</b> 오름 길이 젖어 있으니 ${c.who} 짧은 곳부터 골랐어요.`
-      : `지금 출발하면 <b>노을에 딱 맞아요.</b> ${main ? esc(main.name) + '은 숙소에서 제일 가까워요.' : ''}`;
+    const rain = state.scene === 'rain';
+    const hasSunset = state.plan.some(p => p.slot === '노을');
+    const recs = recommend();
+    const main = recs[0];
+    // 큰 카드 자리에 질문·확정 카드가 나올 때는 추천 1순위도 "다른 곳"에 보여 줍니다
+    const asking = state.confirmed || (rain && state.plan.length);
+    const alts = asking ? recs.slice(0, 2) : recs.slice(1);
 
-    $('#mainSlot').innerHTML = main ? `
+    // 올레의 말: 지금 상황(일정을 정했는지, 노을을 정했는지)에 따라
+    let say;
+    if (state.confirmed) say = `좋아요, 오늘은 이렇게 가요. <b>비 그치는 4시</b>에 다시 알려 드릴게요.`;
+    else if (rain && state.plan.length && !hasSunset && state.sunset === null) say = `일정 하나 정했어요. <b>4시부터 갠대요.</b> 노을도 보러 갈까요?`;
+    else if (rain && state.plan.length) say = state.sunset === 'yes' ? `노을 볼 곳까지 골랐어요. <b>4시에 그치면</b> 출발해요.` : `알겠어요, 오늘은 여유 있게 가요.`;
+    else if (rain) say = INDOOR.length
+      ? `걱정 마요, <b>오후 4시엔 그쳐요.</b> 오전엔 실내에서 보내요.`
+      : `오전엔 비가 와요. <b>숙소에서 쉬다가</b> 4시에 그치면 나가요. ${c.who} 가기 좋은 곳을 골라 뒀어요.`;
+    else say = `지금 출발하면 <b>노을에 딱 맞아요.</b> ${main && far(main).level === 0 ? esc(main.name) + '은 숙소 근처예요.' : ''}`;
+    $('#homeSay').innerHTML = say;
+
+    // 큰 카드: 추천 → (일정을 넣으면) 노을 질문 → 일정 확정
+    if (state.confirmed) {
+      $('#mainSlot').innerHTML = `<div class="main-card"><div class="body">
+        <div class="eyebrow" style="color:var(--sea)">오늘 일정 확정 ✓</div><h3>오늘은 이렇게 가요</h3>
+        <p class="reason">${state.plan.length}곳을 정했어요. 바꾸고 싶으면 아래 일정에서 빼거나 다른 곳을 넣으면 돼요.</p></div></div>`;
+    } else if (rain && state.plan.length && !hasSunset && state.sunset === null) {
+      $('#mainSlot').innerHTML = `<div class="main-card"><div class="body">
+        <div class="eyebrow">오늘 노을 18:40 · 4시부터 갬</div><h3>오후에 노을 보러 갈까요?</h3>
+        <p class="reason">볼 수 있을 가능성은 보통이에요. 숙소에서 가까운 곳부터 골라 드릴게요.</p>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" style="flex:1.4" id="sunYes">노을 볼 곳 고를래요</button><button class="btn secondary" style="flex:1" id="sunNo">오늘은 쉴래요</button></div>
+      </div></div>`;
+      $('#sunYes').onclick = openSunset;
+      $('#sunNo').onclick = () => { state.sunset = 'no'; renderHome(); toast('알겠어요, 노을은 내일 다시 알려 드릴게요.'); };
+    } else if (rain && state.plan.length) {
+      $('#mainSlot').innerHTML = `<div class="main-card"><div class="body">
+        <div class="eyebrow">거의 다 됐어요</div><h3>오늘 일정, 이대로 할까요?</h3>
+        <p class="reason">아래 "내 오늘 일정"을 보고 괜찮으면 정해 주세요.</p>
+        <button class="btn primary block" style="margin-top:10px" id="confirmBtn">이대로 정할래요</button></div></div>`;
+      $('#confirmBtn').onclick = () => { state.confirmed = true; renderHome(); toast('오늘 일정을 정했어요. 4시에 다시 알려 드릴게요.'); };
+    } else if (main) {
+      $('#mainSlot').innerHTML = `
       <button class="main-card" data-open="${main.id}">
         <div class="img" style="${art(main)}"></div>
         <div class="body">
-          <div class="eyebrow">지금은 여기요</div>
+          <div class="eyebrow">${rain && !isIndoor(main) ? '비 그치면 여기요' : '지금은 여기요'}</div>
           <h3>${esc(main.name)}</h3>
-          <div class="meta"><span>정상까지 <b>${range(main)}</b></span>·<span>${esc(main.roundTrip)}</span>·<span>🌿 야외</span></div>
+          <div class="meta"><span>🚗 <b>${far(main).text}</b></span>·<span>정상까지 <b>${range(main)}</b></span>·<span>${io(main)}</span></div>
           <p class="reason">${esc(reason(main))}</p>
         </div>
-      </button>` : `<div class="main-card"><div class="body"><p class="reason">오름은 다 일정에 넣었거나 가 봤네요! 발견에서 "다시 볼래요"를 누르면 돌아와요.</p></div></div>`;
+      </button>`;
+    } else {
+      $('#mainSlot').innerHTML = `<div class="main-card"><div class="body"><p class="reason">오름은 다 일정에 넣었거나 가 봤네요! 발견에서 "다시 볼래요"를 누르면 돌아와요.</p></div></div>`;
+    }
 
-    $('#rainSlot').innerHTML = state.scene === 'rain'
+    // 실내 장소가 데이터에 있을 때만 버튼을 보여 줍니다 (없으면 막다른 길이 되므로)
+    $('#rainSlot').innerHTML = rain && INDOOR.length && !state.plan.length
       ? `<button class="btn rain block rain-btn" id="indoorBtn">☔ 실내 장소 보기</button>` : '';
     const ib = $('#indoorBtn'); if (ib) ib.onclick = () => { state.filter = 'indoor'; go('discover'); };
 
     $('#alts').innerHTML = alts.map(o => `
-      <button class="alt" data-open="${o.id}"><b>${esc(o.name)}</b>정상까지 ${range(o)} · ${esc(town(o))}</button>`).join('')
+      <button class="alt" data-open="${o.id}"><b>${esc(o.name)}</b>🚗 ${far(o).text} · 정상까지 ${range(o)}</button>`).join('')
       || `<p class="empty" style="color:inherit">더 보여 드릴 곳이 없어요.</p>`;
+    $('.alts-h').textContent = state.plan.length ? '다른 곳도 있어요' : '이런 곳도 있어요';
     $('.alts-h').style.display = alts.length ? '' : 'none';
     renderPlan();
   }
@@ -557,12 +620,40 @@
     const order = ['아침', '낮', '노을', '밤'];
     const items = state.plan.slice().sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot));
     $('#plan').innerHTML = items.length ? items.map((p, i) => `
-      <li><span class="slot">${p.slot}</span><button class="link" data-open="${p.id}">${esc(byId[p.id].name)}</button>
+      <li><span class="slot">${p.slot}</span><button class="link" data-open="${p.id}">${esc(byId[p.id].name)} <span class="tag dim">${far(byId[p.id]).text}</span></button>
       <button class="x" data-del="${p.id}" aria-label="${esc(byId[p.id].name)} 일정에서 빼기">빼기</button></li>`).join('')
       : `<li><p class="empty">아직 정한 곳이 없어요. 하나만 골라 볼까요?</p></li>`;
     document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
-      state.plan = state.plan.filter(p => p.id !== b.dataset.del); renderPlan(); toast('일정에서 뺐어요.');
+      const gone = state.plan.find(p => p.id === b.dataset.del);
+      state.plan = state.plan.filter(p => p.id !== b.dataset.del);
+      state.confirmed = false;
+      if (gone && gone.slot === '노을') state.sunset = null;
+      renderHome(); toast('일정에서 뺐어요.');
     });
+  }
+
+  // 노을 볼 곳 고르기: 숙소에서 가까운 순으로 3곳 (데이터에 노을 정보가 없어서 거리로 고름)
+  function openSunset() {
+    // 이미 낮 일정에 넣은 곳도 후보에 넣습니다 (고르면 노을 시간으로 옮김)
+    const picks = OREUMS.filter(o => !state.visited.has(o.id)).sort((a, b) => dist(a) - dist(b)).slice(0, 3);
+    const inPlan = id => state.plan.find(p => p.id === id);
+    $('#sunIntro').textContent = picks.length && far(picks[0]).level === 0
+      ? '숙소가 서쪽이라 가까운 곳부터 골랐어요. 오늘 노을은 18:40이에요.'
+      : '숙소 근처엔 고를 곳이 없어서, 가까운 순서로 골랐어요. 오늘 노을은 18:40이에요.';
+    $('#sunList').innerHTML = picks.map((o, i) => `
+      <button class="row" data-sun="${o.id}">
+        <span class="rank">${i + 1}</span><span class="thumb" style="${art(o)}"></span>
+        <span class="t"><b>${esc(o.name)}${inPlan(o.id) ? ` <span class="tag">${inPlan(o.id).slot} 일정 → 노을로 옮기기</span>` : ''}</b><span>🚗 ${far(o).text} · 정상까지 ${range(o)}</span></span><span class="go">+</span>
+      </button>`).join('') || `<p class="empty">더 고를 곳이 없어요.</p>`;
+    document.querySelectorAll('[data-sun]').forEach(b => b.onclick = () => {
+      const o = byId[b.dataset.sun];
+      state.plan = state.plan.filter(p => p.slot !== '노을' && p.id !== o.id).concat({ id: o.id, slot: '노을' });
+      state.sunset = 'yes';
+      $('#sunSheet').classList.remove('on');
+      renderHome();
+      toast(`${o.name}, 노을 보러 가는 걸로 넣었어요.`);
+    });
+    $('#sunSheet').classList.add('on');
   }
 
   // ---------- 3. 주변 지도 ----------
@@ -592,14 +683,14 @@
       <button class="main-card" data-open="${s.id}" style="box-shadow:0 4px 14px rgba(0,0,0,.08)">
         <div class="body">
           <div class="eyebrow">고른 곳</div><h3>${esc(s.name)}</h3>
-          <div class="meta"><span>${esc(s.location)}</span>·<span>정상까지 <b>${range(s)}</b></span>·<span>${height(s)}</span></div>
+          <div class="meta"><span>🚗 <b>${far(s).text}</b></span>·<span>${esc(s.location)}</span>·<span>정상까지 <b>${range(s)}</b></span></div>
         </div>
       </button>`;
     $('#mapList').innerHTML = sorted.map((o, i) => `
       <button class="row" data-open="${o.id}">
         <span class="rank">${i + 1}</span>
         <span class="thumb" style="${art(o)}"></span>
-        <span class="t"><b>${esc(o.name)}${state.visited.has(o.id) ? ' <span class="tag dim">가 봤어요</span>' : ''}</b><span>${esc(town(o))} · 정상까지 ${range(o)}</span></span>
+        <span class="t"><b>${esc(o.name)}${state.visited.has(o.id) ? ' <span class="tag dim">가 봤어요</span>' : ''}</b><span>🚗 ${far(o).text} · ${esc(town(o))} · 정상까지 ${range(o)}</span></span>
         <span class="go">›</span>
       </button>`).join('');
   }
@@ -610,8 +701,10 @@
     short: o => o.summitMinutes.max <= 15,
     reed: o => has(o, '억새'),
     sunrise: o => has(o, '일출'),
-    indoor: () => false
+    indoor: isIndoor
   };
+  // 실내 장소가 데이터에 없으면 "실내만" 칩을 숨깁니다 (눌러도 빈 화면뿐이라서)
+  if (!INDOOR.length) document.querySelector('#filters [data-f="indoor"]').remove();
   $('#filters').addEventListener('click', e => {
     const b = e.target.closest('[data-f]'); if (!b) return;
     state.filter = b.dataset.f; renderDiscover();
@@ -619,30 +712,22 @@
   function renderDiscover() {
     document.querySelectorAll('.clk').forEach(x => x.textContent = SCENES[state.scene].clock);
     document.querySelectorAll('#filters .chip').forEach(b => b.classList.toggle('off', b.dataset.f !== state.filter));
+    if (!FILTERS[state.filter]) state.filter = 'all';
     $('#discSay').textContent = state.scene === 'rain'
-      ? '지금 앱에는 오름만 있어서, 비 그친 뒤에 가기 좋은 순서로 골랐어요.'
+      ? '비 그친 뒤에 가기 좋은 순서예요. 숙소 근처부터 골랐어요.'
       : '노을 뒤에도 갈 곳이 남았어요. 처음 가 볼 만한 곳으로 골랐어요.';
     const list = OREUMS.filter(FILTERS[state.filter]);
-    list.sort((a, b) => (state.visited.has(a.id) - state.visited.has(b.id)) || (state.scene === 'rain' ? a.summitMinutes.max - b.summitMinutes.max : 0));
+    list.sort((a, b) => (state.visited.has(a.id) - state.visited.has(b.id))
+      || (state.scene === 'rain' ? (isIndoor(b) - isIndoor(a)) || (far(a).level - far(b).level) || a.summitMinutes.max - b.summitMinutes.max : 0));
 
-    if (state.filter === 'indoor') {
-      const s = OREUMS.slice().sort((a, b) => a.summitMinutes.max - b.summitMinutes.max)[0];
-      $('#discList').innerHTML = `<div class="nodata">
-        <p><b>아직 실내 장소가 없어요.</b></p>
-        <p class="empty">지금 앱에 담긴 곳은 오름 ${OREUMS.length}곳뿐이에요. 비가 그치는 4시에 정상까지 ${range(s)}인 ${esc(s.name)} 어때요?</p>
-        <div style="display:flex;gap:8px;"><button class="btn primary" data-open="${s.id}">${esc(s.name)} 볼래요</button><button class="btn secondary" id="allBtn">전체 볼래요</button></div>
-      </div>`;
-      $('#allBtn').onclick = () => { state.filter = 'all'; renderDiscover(); };
-      return;
-    }
     $('#discList').innerHTML = `<div class="cards">${list.map(o => {
       const v = state.visited.has(o.id);
       const label = has(o, '억새') ? '가을 억새' : has(o, '일출') ? '해돋이' : '처음 가 보는 곳';
       return `<article class="card${v ? ' visited' : ''}">
-        <button class="ph" style="${art(o)}" data-open="${o.id}"><span>${label}</span><span class="io">🌿 야외</span></button>
+        <button class="ph" style="${art(o)}" data-open="${o.id}"><span>${label}</span><span class="io">${io(o)}</span></button>
         <div class="bd">
           <h4>${esc(o.name)}</h4>
-          <p>${esc(town(o))} · 정상까지 ${range(o)} · ${esc(o.roundTrip)}</p>
+          <p>🚗 ${far(o).text} · ${esc(town(o))} · 정상까지 ${range(o)}</p>
           <div class="acts">
             <button class="btn secondary" data-open="${o.id}">자세히 볼래요</button>
             <button class="btn ${v ? 'secondary' : 'rain'}" style="${v ? '' : 'border-color:var(--line)'}" data-visit="${o.id}">${v ? '다시 볼래요' : '가 봤어요'}</button>
@@ -662,13 +747,15 @@
     const o = byId[state.current], c = COMP[state.companion || 'couple'];
     $('#hero').setAttribute('style', art(o, 190));
     $('#dName').textContent = o.name;
-    $('#dTags').innerHTML = `<span class="tag">🌿 야외</span><span class="tag">${esc(town(o))}</span><span class="tag">${height(o)}</span>`;
-    const say = state.scene === 'rain'
-      ? `비 그치고 가요. 정상까지 ${range(o)}이에요. ${c.fit}.`
-      : `${dist(o) === Math.min(...OREUMS.map(dist)) ? '숙소에서 제일 가까워요. ' : ''}정상까지 ${range(o)}이에요. ${c.fit}.`;
+    $('#dTags').innerHTML = `<span class="tag">${io(o)}</span><span class="tag">${esc(town(o))}</span><span class="tag">${height(o)}</span>`;
+    const f = far(o);
+    const say = state.scene === 'rain' && !isIndoor(o)
+      ? `${f.long}. 비 그치는 4시 뒤에 가요. 정상까지 ${range(o)}이에요.`
+      : `${f.long}. 정상까지 ${range(o)}이에요. ${c.fit}.`;
     $('#dBody').innerHTML = `
       <div class="olle"><div class="av">올레</div><div class="bubble" style="background:#fff7f2;border:1px solid #f8d6c3;box-shadow:none">${esc(say)}</div></div>
       <div class="facts">
+        <div class="fact wide"><span>숙소에서 (지도 위 대략 위치 기준, 이동 시간 정보는 아직 없어요)</span><b>🚗 ${f.long}</b></div>
         <div class="fact"><span>정상까지</span><b>${range(o)}</b></div>
         <div class="fact"><span>높이</span><b>${height(o)}</b></div>
         <div class="fact wide"><span>다녀오는 시간</span><b>${esc(o.roundTrip)}</b></div>
@@ -698,16 +785,24 @@
   });
   $('#slots').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    const o = byId[state.current];
-    state.plan = state.plan.filter(p => p.id !== o.id).concat({ id: o.id, slot: b.dataset.s });
+    const o = byId[state.current], slot = b.dataset.s;
+    // 한 시간대에는 한 곳만: 이미 있으면 바꾸고 그렇다고 알려 줍니다
+    const taken = state.plan.find(p => p.slot === slot && p.id !== o.id);
+    state.plan = state.plan.filter(p => p.id !== o.id && p.slot !== slot).concat({ id: o.id, slot });
+    if (slot === '노을') state.sunset = 'yes';
+    else if (state.sunset === 'yes' && !state.plan.some(p => p.slot === '노을')) state.sunset = null;
+    state.confirmed = false;
     $('#slotSheet').classList.remove('on');
     state.history = [];
     go('home', null, { replace: true });
-    toast(b.dataset.s === '노을' ? `${o.name}, 노을 보러 가는 걸로 넣었어요.` : `${o.name}, ${b.dataset.s}에 넣었어요. 하루가 바뀌었어요.`);
+    toast(taken ? `${slot} 일정을 ${byId[taken.id].name}에서 ${o.name}(으)로 바꿨어요.`
+      : slot === '노을' ? `${o.name}, 노을 보러 가는 걸로 넣었어요.` : `${o.name}, ${slot}에 넣었어요. 하루가 바뀌었어요.`);
   });
   $('#slotCancel').addEventListener('click', () => $('#slotSheet').classList.remove('on'));
   $('#slotSheet').addEventListener('click', e => { if (e.target.id === 'slotSheet') $('#slotSheet').classList.remove('on'); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#slotSheet').classList.remove('on'); });
+  $('#sunCancel').addEventListener('click', () => $('#sunSheet').classList.remove('on'));
+  $('#sunSheet').addEventListener('click', e => { if (e.target.id === 'sunSheet') $('#sunSheet').classList.remove('on'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#slotSheet').classList.remove('on'); $('#sunSheet').classList.remove('on'); } });
 
   // ---------- 이야기 장면 바꾸기 ----------
   document.querySelectorAll('[data-scene]').forEach(b => b.addEventListener('click', () => {
@@ -718,7 +813,7 @@
     go('home', null, { replace: true });
   }));
   $('#restart').addEventListener('click', () => {
-    Object.assign(state, { companion: null, scene: 'rain', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null });
+    Object.assign(state, { companion: null, scene: 'rain', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false });
     document.querySelectorAll('#companions button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x.dataset.scene === 'rain'));
     $('#startBtn').disabled = true;

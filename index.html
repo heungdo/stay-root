@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAY ROOT 기획서 보완 설문 리포트</title>
+<style>
+  :root {
+    --bg: #f6f1e8; --panel: #fffdf9; --ink: #2f2925; --muted: #7a6e64; --line: #e4d9c8;
+    --c1: #b5633a; --c2: #d99a6c; --c3: #8a7a66; --c4: #c9b79c; --c5: #5f6f5e; --c6: #e8d8bf;
+    --s1: #b5633a; --s2: #dca684; --s3: #e7ddd0; --s4: #9fb0a0; --s5: #4f6b57;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.65 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
+  header.top { display: flex; gap: 20px; align-items: center; margin-bottom: 8px; }
+  header.top img { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex: none; }
+  h1 { font: 400 30px/1.3 "Noto Serif KR", "Batang", serif; margin: 0; }
+  .sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+  .notice { margin: 20px 0 28px; padding: 12px 16px; border-radius: 10px; background: #fbeee3;
+    border: 1px solid #efcfb6; font-size: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .kpi .v { font: 400 32px/1.2 "Noto Serif KR", "Batang", serif; font-variant-numeric: tabular-nums; }
+  .kpi .l { color: var(--muted); font-size: 13px; }
+  .summary { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin-bottom: 36px; }
+  .summary h2 { margin: 0 0 8px; font-size: 18px; }
+  .summary ol { margin: 0; padding-left: 20px; }
+  .summary li { margin: 4px 0; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+  nav.toc a { font-size: 13px; color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line); }
+  section.part { margin-top: 40px; }
+  section.part > h2 { font: 400 22px/1.3 "Noto Serif KR", "Batang", serif; margin: 0 0 4px; }
+  section.part > p.desc { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .q { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; }
+  .q h3 { margin: 0; font-size: 16px; }
+  .q .meta { color: var(--muted); font-size: 12.5px; margin: 2px 0 14px; }
+  .q .analysis { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14.5px; }
+  .q .analysis b { color: var(--c1); }
+  /* 가로 막대 */
+  .hbar { display: grid; grid-template-columns: minmax(110px, 34%) 1fr auto; gap: 6px 12px; align-items: center; }
+  .hbar .lab { font-size: 14px; }
+  .hbar .track { height: 18px; background: #f1e9de; border-radius: 4px; overflow: hidden; }
+  .hbar .fill { height: 100%; background: var(--c3); border-radius: 4px; }
+  .hbar .fill.top { background: var(--c1); }
+  .hbar .val { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* 세로 막대 */
+  .vbar { display: flex; align-items: flex-end; gap: 14px; height: 210px; padding-top: 24px; }
+  .vbar .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .vbar .bar { width: 100%; max-width: 88px; background: var(--c3); border-radius: 6px 6px 0 0; position: relative; }
+  .vbar .bar.top { background: var(--c1); }
+  .vbar .num { font-size: 13px; color: var(--ink); margin-bottom: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .vbar .lab { font-size: 13px; margin-top: 6px; text-align: center; }
+  .vbar-axis { border-top: 1px solid var(--line); }
+  /* 원형 */
+  .donut { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+  .donut svg { width: 190px; height: 190px; flex: none; }
+  .legend { display: grid; gap: 6px; font-size: 14px; }
+  .legend .it { display: flex; gap: 8px; align-items: center; }
+  .legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .legend .n { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 4px; }
+  /* 점수(1~5) 누적 막대 */
+  .likert-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  .likert-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .likert { display: grid; grid-template-columns: minmax(120px, 32%) 1fr 54px; gap: 8px 12px; align-items: center; }
+  .likert .lab { font-size: 14px; }
+  .likert .stack { display: flex; height: 24px; border-radius: 4px; overflow: hidden; }
+  .likert .seg { display: flex; align-items: center; justify-content: center; font-size: 11.5px; color: #fff;
+    font-variant-numeric: tabular-nums; overflow: hidden; white-space: nowrap; }
+  .likert .seg.light { color: var(--ink); }
+  .likert .mean { font: 400 18px/1 "Noto Serif KR", "Batang", serif; text-align: right; font-variant-numeric: tabular-nums; }
+  .likert .mean.low { color: var(--c1); }
+  /* 한 줄 100% 막대 */
+  .stack1 { display: flex; height: 34px; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+  .stack1 .seg { display: flex; align-items: center; justify-content: center; font-size: 12.5px; color: #fff; white-space: nowrap; overflow: hidden; }
+  .stack1 .seg.light { color: var(--ink); }
+  /* 주관식 묶음 */
+  .groups { display: grid; gap: 14px; }
+  .group .head { display: grid; grid-template-columns: minmax(140px, 38%) 1fr auto; gap: 12px; align-items: center; }
+  .group .name { font-weight: 600; font-size: 14.5px; }
+  .group ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+  .group ul li { margin: 2px 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { font-size: 12.5px; padding: 2px 9px; border-radius: 999px; background: #f1e9de; color: var(--ink); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12.5px; }
+  /* 인사이트 */
+  .insights { margin: 0 0 36px; }
+  .insights > h2 { font: 400 22px/1.3 "Noto Serif KR", "Batang", serif; margin: 0 0 4px; }
+  .insights > p.desc { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .ins { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+  .ins .no { grid-row: span 3; width: 40px; height: 40px; border-radius: 50%; background: var(--c1); color: #fff;
+    display: flex; align-items: center; justify-content: center; font: 400 18px/1 "Noto Serif KR", "Batang", serif; }
+  .ins h3 { margin: 0; font-size: 16.5px; line-height: 1.45; }
+  .ins .line { margin: 0; font-size: 14px; display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; }
+  .ins .tag { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .ins .tag.ev { background: #f1e9de; color: var(--c3); }
+  .ins .tag.app { background: #fbeee3; color: var(--c1); }
+  .ins .num { font-weight: 600; font-variant-numeric: tabular-nums; }
+  /* 응답자 그룹 */
+  .segments { margin: 0 0 36px; }
+  .segments > h2 { font: 400 22px/1.3 "Noto Serif KR", "Batang", serif; margin: 0 0 4px; }
+  .segments > p.desc { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+  .seg-share { display: flex; height: 36px; border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
+  .seg-share div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+  .seg-share div.light { color: var(--ink); }
+  .seg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+  .grp { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .grp .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .grp h3 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .grp h3 .dot { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .grp .share { font: 400 28px/1 "Noto Serif KR", "Batang", serif; font-variant-numeric: tabular-nums; }
+  .grp .share small { font: 13px "Pretendard", "Malgun Gothic", sans-serif; color: var(--muted); margin-left: 4px; }
+  .grp .lead { color: var(--muted); font-size: 13.5px; margin: 6px 0 10px; }
+  .grp dl { margin: 0; display: grid; grid-template-columns: 92px 1fr; gap: 6px 10px; font-size: 14px; }
+  .grp dt { color: var(--muted); font-size: 13px; }
+  .grp dd { margin: 0; }
+  .grp dd.na { color: var(--muted); font-style: italic; }
+  .grp .feature { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #fbeee3; font-size: 14px; }
+  .grp .feature b { color: var(--c1); }
+  .grp .small-n { margin-top: 8px; font-size: 12.5px; color: var(--c1); }
+  .seg-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  @media (max-width: 560px) {
+    .ins { grid-template-columns: 1fr; }
+    .ins .no { grid-row: auto; width: 32px; height: 32px; font-size: 15px; }
+  }
+  @media (max-width: 560px) {
+    .hbar, .likert, .group .head { grid-template-columns: 1fr auto; }
+    .hbar .lab, .likert .lab, .group .name { grid-column: 1 / -1; }
+    .likert .mean { text-align: left; }
+  }
+  /* PDF 저장 버튼 */
+  .header-text { flex: 1; min-width: 0; }
+  .actions { flex: none; align-self: flex-start; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 330px; }
+  .pdf-btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    padding: 9px 16px; border-radius: 999px; border: 1px solid var(--c1); background: var(--c1); color: #fff;
+    font: 600 14px "Pretendard", "Malgun Gothic", sans-serif; cursor: pointer; }
+  .pdf-btn:hover { background: #9c5230; }
+  .pdf-btn.ghost { background: #fff; color: var(--c1); }
+  .pdf-btn.ghost:hover { background: #fbeee3; }
+  .pdf-btn:focus-visible { outline: 3px solid #efcfb6; outline-offset: 2px; }
+  @media (max-width: 760px) {
+    header.top { flex-wrap: wrap; }
+    .header-text { flex: 1 1 200px; }
+    .actions { order: 3; flex-basis: 100%; max-width: none; justify-content: flex-start; padding-left: 104px; }
+  }
+  @media (max-width: 480px) { .actions { padding-left: 0; } }
+  /* 페르소나 */
+  .personas { margin: 0 0 36px; }
+  .personas > h2 { font: 400 22px/1.3 "Noto Serif KR", "Batang", serif; margin: 0 0 4px; }
+  .personas > p.desc { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+  .per-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .per { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .per .who { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+  .per .badge { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 600 17px "Noto Serif KR", serif; flex: none; }
+  .per h3 { margin: 0; font-size: 17px; }
+  .per .from { font-size: 12.5px; color: var(--muted); }
+  .per dl { margin: 0; display: grid; grid-template-columns: 112px 1fr; gap: 6px 10px; font-size: 14px; }
+  .per dt { color: var(--muted); font-size: 13px; }
+  .per dd { margin: 0; }
+  .per .msg { margin-top: 12px; font: 400 16px/1.5 "Noto Serif KR", "Batang", serif; color: var(--c1); }
+  .per .evidence { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: #f6f0e7; font-size: 12.5px; color: var(--muted); }
+
+  /* A4 인쇄 · PDF */
+  @page { size: A4 portrait; margin: 14mm 12mm; }
+  @media print {
+    html, body { background: #fff; }
+    body { font-size: 12.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .wrap { max-width: none; padding: 0; }
+    .no-print, .pdf-btn, nav.toc { display: none !important; }
+    /* 카드·그래프가 페이지 중간에서 잘리지 않게 */
+    .q, .kpi, .summary, .ins, .grp, .notice, header.top,
+    .hbar, .vbar, .likert, .likert-legend, .donut, .stack1, .seg-share, .group, .legend { break-inside: avoid; page-break-inside: avoid; }
+    .hbar > *, .likert > * { break-inside: avoid; }
+    h2, h3, .q .meta { break-after: avoid; page-break-after: avoid; }
+    .q .analysis { break-before: avoid; }
+    section.part { margin-top: 18px; }
+    section.part > h2 { break-before: auto; }
+    .insights, .segments { break-before: page; }
+    .seg-grid { display: block; }
+    .grp { margin-bottom: 10px; }
+    .q { margin-bottom: 10px; padding: 14px 16px; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="images/stay-root-logo.jpg" alt="STAY ROOT 로고">
+    <div class="header-text">
+      <h1>STAY ROOT 기획서 보완 설문 리포트</h1>
+      <p class="sub">노을이 머무는 집 · 응답 <span id="n-total"></span>건 · 원본: docs/설문결과.xlsx</p>
+    </div>
+    <div class="actions no-print">
+      <a class="pdf-btn ghost" href="report.docx" download="STAY ROOT 설문 리포트.docx" aria-label="리포트를 Word 파일로 받기 (report.docx)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Word로 받기
+      </a>
+      <a class="pdf-btn ghost" href="report.xlsx" download="STAY ROOT 설문 집계.xlsx" aria-label="문항별 집계를 Excel 파일로 받기 (report.xlsx)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Excel로 받기
+      </a>
+      <button type="button" class="pdf-btn" id="pdf-btn" aria-label="리포트를 PDF로 저장 (인쇄 화면 열기)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+        PDF로 저장
+      </button>
+    </div>
+  </header>
+
+  <p class="notice"><b>연습용 가상 데이터입니다.</b> 이 리포트의 응답은 실제 사람이 낸 것이 아니라, 앱스 스크립트로 만든 가상 응답입니다. 발표나 기획서에 인용할 때는 가상 데이터라고 밝혀 주세요.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v" id="k-n"></div><div class="l">응답자 수</div></div>
+    <div class="kpi"><div class="v" id="k-rec"></div><div class="l">지인에게 추천하겠다 (꼭 + 하는 편)</div></div>
+    <div class="kpi"><div class="v" id="k-best"></div><div class="l">가장 높은 점수: 욕실·스파 이미지 (5점 만점)</div></div>
+    <div class="kpi"><div class="v" id="k-jeju"></div><div class="l">가장 낮은 이름 점수: 이름만 듣고 제주가 떠오른다</div></div>
+  </div>
+
+  <div class="summary">
+    <h2>핵심 정리</h2>
+    <ol>
+      <li><b>노을과 욕실이 가장 강한 장면입니다.</b> 욕실·스파 이미지가 평균 4.48점으로 최고이고, 가장 머물고 싶은 공간(40%)과 가장 기대되는 경험(반신욕 50%)도 욕실 쪽입니다.</li>
+      <li><b>이름만으로는 제주가 떠오르지 않습니다.</b> '제주가 떠오른다'는 3.16점인 반면 '노을이 머무는 집'은 4.28점이라, 부제를 함께 쓰는 편이 좋습니다.</li>
+      <li><b>컨셉은 설명이 있어야 통합니다.</b> 흙·줄기·심연·샘 컨셉을 바로 이해한 사람은 16%, 설명을 듣고 이해한 사람은 58%입니다.</li>
+      <li><b>추천 의향은 74%로 높지만 보강할 곳이 있습니다.</b> 실현 가능성(3.36)과 차별화(3.44) 점수가 가장 낮고, 예약을 망설이는 이유 1위는 위치·주변 정보 부족(39%)입니다.</li>
+    </ol>
+  </div>
+
+  <section class="insights" id="insights">
+    <h2>인사이트 5가지</h2>
+    <p class="desc">설문 결과에서 기획을 바꿀 만한 점을 다섯 가지로 정리했습니다. 각 인사이트에 근거 숫자와 앱(예약·소개 화면)에 반영할 방법을 붙였습니다.</p>
+
+    <div class="ins">
+      <div class="no">1</div>
+      <h3>손님이 가장 기대하는 장면은 '노을을 보며 하는 반신욕'입니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>욕실·스파 이미지 평균 <span class="num">4.48점</span>(5점 56%), 가장 머물고 싶은 공간 1위 욕실·스파 <span class="num">40%</span>, 기대 경험 1위 반신욕 <span class="num">50%</span>, 더 보고 싶은 장면 1위 노을 테라스 <span class="num">62%</span></span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>앱 첫 화면의 대표 이미지와 영상을 노을 지는 욕조 장면으로 쓰고, 예약 단계에 '노을 시간 맞춤 체크인' 옵션을 넣습니다.</span></p>
+    </div>
+
+    <div class="ins">
+      <div class="no">2</div>
+      <h3>'STAY ROOT'라는 이름만으로는 제주도, 뿌리도 떠오르지 않습니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>'이름만 듣고 제주가 떠오른다' <span class="num">3.16점</span>(4점 이상 38%)인 반면 '노을이 머무는 집'은 <span class="num">4.28점</span>(4점 이상 92%), 세 단어 표현에서 뿌리를 떠올린 응답 <span class="num">10%</span></span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>앱 이름과 스토어 표기를 'STAY ROOT · 노을이 머무는 집, 제주'처럼 부제와 지명을 함께 쓰고, 첫 실행 화면에 ROOT의 뜻을 한 줄로 보여 줍니다.</span></p>
+    </div>
+
+    <div class="ins">
+      <div class="no">3</div>
+      <h3>흙·줄기·심연·샘 컨셉은 설명이 붙어야 이해됩니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>바로 이해한다 <span class="num">16%</span>, 설명을 들으면 이해된다 <span class="num">58%</span>, 조금 어렵거나 모르겠다 <span class="num">26%</span></span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>공간 소개 화면마다 흙(마당)·줄기(거실)·심연(침실)·샘(욕실)의 뜻을 한 줄 설명과 아이콘으로 붙인 '공간 가이드'를 둡니다.</span></p>
+    </div>
+
+    <div class="ins">
+      <div class="no">4</div>
+      <h3>예약을 막는 것은 숙소가 아니라 '정보 부족'입니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>망설이는 이유 중 위치·주변 정보 부족 <span class="num">39%</span>, 가격·후기 걱정 <span class="num">26%</span>, 아이 동반 정보 없음 <span class="num">22%</span>, 기획서 실현 가능성 점수 <span class="num">3.36점</span>(4개 항목 중 최저)</span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>예약 화면에 공항 거리·주변 식당 지도, 동반 유형별 이용 안내(아이 동반 가능 여부), 1박 가격과 포함 내역을 한 화면에 보여 줍니다.</span></p>
+    </div>
+
+    <div class="ins">
+      <div class="no">5</div>
+      <h3>홍보는 공간 이미지와 릴스용 숏폼에 집중해야 합니다</h3>
+      <p class="line"><span class="tag ev">근거</span><span>공간 이미지·노을 숏폼 <span class="num">4.18점</span> vs 브랜드 키트 <span class="num">3.06점</span>·매거진 <span class="num">3.10점</span>, 숏폼 시청 플랫폼 인스타그램 릴스 <span class="num">46%</span>, 매거진에 원하는 이야기 1위 로컬 생활 정보 <span class="num">59%</span></span></p>
+      <p class="line"><span class="tag app">앱 반영</span><span>앱 홈에 15초 세로 숏폼 피드를 두고 릴스로 바로 공유되게 하며, 매거진은 조식 레시피·산책 코스 같은 '로컬 가이드' 탭으로 바꿉니다.</span></p>
+    </div>
+  </section>
+
+  <section class="segments" id="segments">
+    <h2>응답자 그룹 4개</h2>
+    <p class="desc">함께 가는 사람(Q12)을 기준으로 응답자를 네 그룹으로 나눴습니다. 동행이 연령·예산·기대 경험의 차이를 가장 잘 갈랐기 때문입니다. 가장 큰 불편은 Q15(예약을 망설이게 하는 점)를, 가장 원하는 것은 Q13(가장 기대되는 경험)을 그룹별로 셌습니다.</p>
+    <div class="seg-share" id="seg-share" role="img" aria-label="응답자 그룹별 비율"></div>
+    <div class="seg-grid" id="seg-grid"></div>
+    <p class="seg-note">이동 수단은 이번 설문에 문항이 없어 그룹별로 나눌 수 없었습니다. 다음 설문에 '제주에서 주로 이용하는 이동 수단(렌터카 / 대중교통 / 택시 / 기타)' 문항을 추가하면 공항 거리·주변 정보 같은 불편을 더 정확히 풀 수 있습니다.</p>
+  </section>
+
+  <section class="personas" id="personas">
+    <h2>페르소나 3명</h2>
+    <p class="desc">응답자 그룹 중 큰 세 그룹을 한 사람의 모습으로 그렸습니다. A·B는 기획서의 페르소나를 설문 결과로 보강했고, C는 설문에서 새로 보인 가족 그룹입니다. 인물 설정은 가상이고, 아래 '설문 근거'의 숫자만 응답에서 나왔습니다.</p>
+    <div class="per-grid" id="per-grid"></div>
+  </section>
+
+  <nav class="toc">
+    <a href="#insights">인사이트 5가지</a><a href="#segments">응답자 그룹</a><a href="#personas">페르소나</a><a href="#part-a">A. 응답자 정보</a><a href="#part-b">B. 브랜드·컨셉</a><a href="#part-c">C. 공간 이미지</a>
+    <a href="#part-d">D. 타깃·숙박 경험</a><a href="#part-e">E. 결과물</a><a href="#part-f">F. 종합 평가</a>
+  </nav>
+
+  <div id="report"></div>
+
+  <footer>
+    그래프는 docs/설문결과.xlsx의 응답으로 그렸습니다. 복수 선택 문항의 비율은 응답자 수 대비이므로 합이 100%를 넘습니다.
+    주관식 답변은 비슷한 내용끼리 묶어 많이 나온 순서로 정리했습니다.
+  </footer>
+</div>
+
+<script>
+const DATA = [["타임스탬프","Q1. 연령대를 골라 주세요.","Q2. 제주에서 숙박한 경험이 있나요?","Q3. 숙소를 고를 때 가장 중요하게 보는 것은 무엇인가요? (최대 2개)","Q4. 이름과 메시지에 대한 인상을 점수로 매겨 주세요. [\u0027STAY ROOT\u0027라는 이름이 기억에 남는다]","Q4. 이름과 메시지에 대한 인상을 점수로 매겨 주세요. [\u0027노을이 머무는 집\u0027이 숙소의 분위기를 잘 전한다]","Q4. 이름과 메시지에 대한 인상을 점수로 매겨 주세요. [이름만 듣고 제주 숙소라는 것이 떠오른다]","Q5. 흙·줄기·심연·샘으로 공간을 나눈 컨셉이 이해되나요?","Q6. 숙소의 상징 나무로 어떤 것이 더 어울리나요?","Q7. STAY ROOT를 세 단어로 표현한다면?","Q8. 공간별 이미지가 \u0027머물고 싶다\u0027는 느낌을 주나요? [외관·마당 (흙)]","Q8. 공간별 이미지가 \u0027머물고 싶다\u0027는 느낌을 주나요? [거실·주방 (줄기)]","Q8. 공간별 이미지가 \u0027머물고 싶다\u0027는 느낌을 주나요? [침실 (심연)]","Q8. 공간별 이미지가 \u0027머물고 싶다\u0027는 느낌을 주나요? [욕실·스파 (샘)]","Q9. 가장 머물고 싶은 공간은 어디인가요?","Q10. 이미지로 더 보고 싶은 장면을 골라 주세요. (여러 개 선택)","Q11. 색감, 소재, 조명 가운데 바꾸면 좋을 점이 있다면 적어 주세요.","Q12. STAY ROOT에 간다면 누구와 함께 가고 싶나요?","Q13. 가장 기대되는 경험을 골라 주세요. (최대 2개)","Q14. 이런 숙소라면 1박에 어느 정도까지 낼 수 있나요? (2인 기준)","Q15. 예약을 망설이게 만들 만한 점이 있다면 무엇인가요?","Q16. 결과물마다 예약 결정에 얼마나 도움이 될지 점수를 매겨 주세요. [브랜드 키트 (로고·컬러·서체)]","Q16. 결과물마다 예약 결정에 얼마나 도움이 될지 점수를 매겨 주세요. [공간 이미지]","Q16. 결과물마다 예약 결정에 얼마나 도움이 될지 점수를 매겨 주세요. [노을 숏폼 영상 (15초)]","Q16. 결과물마다 예약 결정에 얼마나 도움이 될지 점수를 매겨 주세요. [감성 매거진 1호]","Q17. 숏폼 영상을 주로 어디서 보나요?","Q18. 감성 매거진 1호에서 읽고 싶은 이야기가 있다면 적어 주세요.","Q19. 기획서를 항목별로 평가해 주세요. [컨셉이 명확하다]","Q19. 기획서를 항목별로 평가해 주세요. [다른 제주 숙소와 차별화된다]","Q19. 기획서를 항목별로 평가해 주세요. [실제로 만들 수 있을 것 같다]","Q19. 기획서를 항목별로 평가해 주세요. [발표 자료만 보고도 이해된다]","Q20. 기획서에서 가장 좋았던 점은 무엇인가요?","Q21. 가장 먼저 고쳤으면 하는 점은 무엇인가요?","Q22. STAY ROOT가 실제로 문을 연다면 지인에게 추천하겠습니까?"],["46371.72677181713","30대","3번 이상","풍경·전망","4.0","5.0","4.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","따뜻함, 느림, 제주","4.0","4.0","3.0","4.0","욕실·스파","바다를 향한 욕조의 노을, 노을이 지는 테라스",null,"연인·배우자","마당에서 보내는 저녁","25~35만 원","후기가 없는 신규 숙소라 망설여져요.","3.0","4.0","5.0","4.0","인스타그램 릴스",null,"5.0","3.0","3.0","3.0",null,"노을 장면 이미지가 아직 없어요.","추천하는 편이다"],["46371.726797048614","30대","1~2번","가격, 욕조·스파 같은 부대시설","3.0","5.0","3.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"3.0","5.0","3.0","5.0","외관·마당","노을이 지는 테라스, 밤의 조명과 별",null,"부모님과 함께","마당에서 보내는 저녁, 노을 시간에 맞춘 체크인","15만 원 미만","아이와 함께 가기 좋은지 정보가 없어요.","3.0","4.0","3.0","3.0","거의 보지 않는다","근처 동네 산책 코스","3.0","3.0","4.0","5.0","노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.",null,"추천하지 않는다"],["46371.72682325232","20대","1~2번","풍경·전망, 인테리어·분위기","2.0","4.0","4.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","고요, 돌담, 석양","3.0","5.0","4.0","5.0","욕실·스파","바다를 향한 욕조의 노을, 아침 식사와 소품 디테일","마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.","혼자","바다를 보며 하는 반신욕","15만 원 미만",null,"3.0","3.0","3.0","3.0","틱톡",null,"4.0","4.0","3.0","3.0","이미지가 고급스럽고 분위기가 잘 느껴져요.","다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.","잘 모르겠다"],["46371.72684832176","30대","3번 이상","풍경·전망","4.0","5.0","2.0","설명을 들으면 이해된다","소나무 (무드보드 이미지에 나온 나무)",null,"4.0","4.0","3.0","4.0","욕실·스파","노을이 지는 테라스, 바다를 향한 욕조의 노을","밤 장면이 없어서 저녁 분위기가 궁금해요.","혼자","노을 시간에 맞춘 체크인, 바다를 보며 하는 반신욕","25~35만 원","공항에서 거리가 멀면 망설일 것 같아요.","3.0","5.0","4.0","3.0","유튜브 쇼츠",null,"3.0","3.0","4.0","5.0","노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.",null,"잘 모르겠다"],["46371.72687399306","50대 이상","1~2번","욕조·스파 같은 부대시설, 가격","3.0","2.0","3.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","편안함, 자연, 여유","3.0","4.0","3.0","3.0","거실·주방","아침 식사와 소품 디테일",null,"친구","깊은 잠을 위한 조용한 침실, 노을 시간에 맞춘 체크인","25~35만 원",null,"3.0","5.0","5.0","3.0","인스타그램 릴스",null,"3.0","4.0","4.0","3.0","공간마다 흙·줄기·심연·샘으로 이름을 붙인 점이 신선했어요.","위치 정보가 구체적이지 않아요.","추천하는 편이다"],["46371.72690226852","30대","1~2번","가격, 풍경·전망","3.0","4.0","2.0","바로 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","고요, 돌담, 석양","4.0","4.0","4.0","4.0","침실","밤의 조명과 별, 노을이 지는 테라스, 바다를 향한 욕조의 노을","전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.","친구","아침 산책과 조식, 바다를 보며 하는 반신욕","25~35만 원",null,"4.0","4.0","4.0","3.0","유튜브 쇼츠","제주 재료로 만든 조식 레시피","3.0","5.0","4.0","5.0","숏폼까지 생각한 실행 계획이 좋아요.","가격대와 수익 구조가 빠져 있어요.","잘 모르겠다"],["46371.72692853009","30대","3번 이상","인테리어·분위기","4.0","5.0","3.0","조금 어렵다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"4.0","4.0","3.0","5.0","침실","밤의 조명과 별",null,"연인·배우자","바다를 보며 하는 반신욕, 마당에서 보내는 저녁","15~25만 원","공항에서 거리가 멀면 망설일 것 같아요.","4.0","4.0","5.0","4.0","유튜브 쇼츠","노을이 예쁜 시간과 계절 정보","2.0","4.0","3.0","5.0","노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.","노을 장면 이미지가 아직 없어요.","추천하는 편이다"],["46371.72695614584","40대","1~2번","인테리어·분위기, 가격","5.0","4.0","1.0","설명을 들으면 이해된다","둘 다 괜찮다",null,"5.0","4.0","4.0","5.0","침실","아침 식사와 소품 디테일, 바다를 향한 욕조의 노을","욕실 이미지가 바다와 연결되는 느낌이 약해요.","연인·배우자","바다를 보며 하는 반신욕, 깊은 잠을 위한 조용한 침실","35만 원 이상",null,"3.0","3.0","4.0","4.0","인스타그램 릴스","근처 동네 산책 코스","3.0","2.0","4.0","5.0",null,"위치 정보가 구체적이지 않아요.","추천하는 편이다"],["46371.72699231481","40대","1~2번","풍경·전망, 위치·교통","3.0","4.0","2.0","설명을 들으면 이해된다","소나무 (무드보드 이미지에 나온 나무)",null,"4.0","3.0","3.0","4.0","외관·마당","밤의 조명과 별, 노을이 지는 테라스",null,"가족 (아이 동반)","마당에서 보내는 저녁","25~35만 원","아이와 함께 가기 좋은지 정보가 없어요.","2.0","5.0","4.0","3.0","틱톡","숙소를 지은 사람들의 이야기","4.0","3.0","3.0","3.0","페르소나와 하루 타임라인이 구체적이에요.","위치 정보가 구체적이지 않아요.","추천하는 편이다"],["46371.727019618054","30대","3번 이상","인테리어·분위기, 가격","4.0","4.0","3.0","설명을 들으면 이해된다","소나무 (무드보드 이미지에 나온 나무)","따뜻함, 느림, 제주","5.0","3.0","5.0","4.0","외관·마당","아침 식사와 소품 디테일, 바다를 향한 욕조의 노을, 밤의 조명과 별","현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.","연인·배우자","바다를 보며 하는 반신욕","15만 원 미만","주변에 식당이나 편의시설이 있는지 궁금해요.","4.0","5.0","3.0","4.0","틱톡","노을이 예쁜 시간과 계절 정보","3.0","4.0","3.0","4.0","공간마다 흙·줄기·심연·샘으로 이름을 붙인 점이 신선했어요.","가격대와 수익 구조가 빠져 있어요.","추천하는 편이다"],["46371.72704540509","40대","3번 이상","욕조·스파 같은 부대시설, 풍경·전망","5.0","4.0","4.0","설명을 들으면 이해된다","소나무 (무드보드 이미지에 나온 나무)","노을, 쉼, 온기","5.0","3.0","4.0","5.0","거실·주방","노을이 지는 테라스, 숙소 주변 동네와 길","마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.","연인·배우자","바다를 보며 하는 반신욕","15~25만 원",null,"2.0","3.0","5.0","2.0","거의 보지 않는다",null,"4.0","3.0","3.0","4.0",null,"가격대와 수익 구조가 빠져 있어요.","추천하지 않는다"],["46371.72707153935","20대","3번 이상","후기·평점","3.0","5.0","4.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","노을, 쉼, 온기","3.0","3.0","4.0","5.0","외관·마당","바다를 향한 욕조의 노을",null,"혼자","노을 시간에 맞춘 체크인, 깊은 잠을 위한 조용한 침실","25~35만 원","가격이 너무 비쌀까 봐 걱정돼요.","3.0","5.0","5.0","4.0","유튜브 쇼츠",null,"4.0","3.0","3.0","4.0","이미지가 고급스럽고 분위기가 잘 느껴져요.","상징 나무를 하나로 정했으면 해요.","추천하는 편이다"],["46371.72709561343","30대","3번 이상","위치·교통, 후기·평점","4.0","4.0","2.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"4.0","3.0","4.0","5.0","거실·주방","밤의 조명과 별, 아침 식사와 소품 디테일, 바다를 향한 욕조의 노을",null,"연인·배우자","깊은 잠을 위한 조용한 침실, 바다를 보며 하는 반신욕","15~25만 원","주변에 식당이나 편의시설이 있는지 궁금해요.","3.0","4.0","5.0","4.0","유튜브 쇼츠","근처 동네 산책 코스","3.0","4.0","4.0","4.0",null,null,"추천하는 편이다"],["46371.72712009259","30대","1~2번","풍경·전망, 후기·평점","4.0","4.0","3.0","설명을 들으면 이해된다","소나무 (무드보드 이미지에 나온 나무)","뿌리, 머묾, 저녁","4.0","4.0","4.0","5.0","욕실·스파","노을이 지는 테라스, 밤의 조명과 별, 아침 식사와 소품 디테일",null,"혼자","바다를 보며 하는 반신욕, 아침 산책과 조식","15~25만 원",null,"3.0","4.0","5.0","3.0","인스타그램 릴스",null,"4.0","3.0","4.0","2.0","공간마다 흙·줄기·심연·샘으로 이름을 붙인 점이 신선했어요.",null,"추천하는 편이다"],["46371.72714662037","30대","제주에 살고 있다","가격","3.0","4.0","4.0","설명을 들으면 이해된다","둘 다 괜찮다","고요, 돌담, 석양","3.0","4.0","3.0","5.0","욕실·스파","노을이 지는 테라스","밤 장면이 없어서 저녁 분위기가 궁금해요.","연인·배우자","노을 시간에 맞춘 체크인","15~25만 원","흐린 날에는 노을을 못 볼 수 있다는 점.","4.0","4.0","4.0","4.0","유튜브 쇼츠",null,"4.0","3.0","2.0","4.0",null,"상징 나무를 하나로 정했으면 해요.","추천하는 편이다"],["46371.72717121527","50대 이상","없다","가격","5.0","4.0","4.0","조금 어렵다","소나무 (무드보드 이미지에 나온 나무)","노을, 쉼, 온기","3.0","5.0","4.0","3.0","외관·마당","바다를 향한 욕조의 노을, 노을이 지는 테라스",null,"혼자","아침 산책과 조식, 마당에서 보내는 저녁","15~25만 원","아이와 함께 가기 좋은지 정보가 없어요.","4.0","4.0","5.0","2.0","거의 보지 않는다",null,"4.0","5.0","3.0","3.0","페르소나와 하루 타임라인이 구체적이에요.",null,"잘 모르겠다"],["46371.727194374995","30대","1~2번","위치·교통, 후기·평점","4.0","4.0","3.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","노을, 쉼, 온기","3.0","5.0","3.0","5.0","침실","노을이 지는 테라스, 아침 식사와 소품 디테일, 바다를 향한 욕조의 노을",null,"연인·배우자","노을 시간에 맞춘 체크인","15~25만 원",null,"3.0","3.0","5.0","3.0","유튜브 쇼츠",null,"4.0","4.0","3.0","2.0","페르소나와 하루 타임라인이 구체적이에요.",null,"잘 모르겠다"],["46371.72721686342","30대","없다","풍경·전망, 위치·교통","3.0","4.0","4.0","설명을 들으면 이해된다","둘 다 괜찮다","따뜻함, 느림, 제주","4.0","4.0","4.0","5.0","욕실·스파","노을이 지는 테라스, 밤의 조명과 별",null,"혼자","바다를 보며 하는 반신욕, 마당에서 보내는 저녁","15만 원 미만",null,"3.0","4.0","4.0","4.0","인스타그램 릴스",null,"3.0","3.0","5.0","4.0",null,null,"꼭 추천한다"],["46371.72723993055","30대","1~2번","인테리어·분위기, 욕조·스파 같은 부대시설","4.0","5.0","4.0","조금 어렵다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","고요, 돌담, 석양","5.0","4.0","3.0","5.0","욕실·스파","노을이 지는 테라스, 바다를 향한 욕조의 노을, 밤의 조명과 별",null,"연인·배우자","바다를 보며 하는 반신욕, 아침 산책과 조식","15만 원 미만",null,"2.0","5.0","4.0","5.0","유튜브 쇼츠","머물다 간 손님들의 하루 기록","5.0","4.0","4.0","3.0",null,null,"꼭 추천한다"],["46371.72726332176","20대","3번 이상","욕조·스파 같은 부대시설, 인테리어·분위기","4.0","5.0","3.0","설명을 들으면 이해된다","둘 다 괜찮다",null,"5.0","5.0","4.0","5.0","침실","노을이 지는 테라스, 아침 식사와 소품 디테일",null,"연인·배우자","바다를 보며 하는 반신욕","15만 원 미만","가격이 너무 비쌀까 봐 걱정돼요.","3.0","4.0","3.0","3.0","인스타그램 릴스","근처 동네 산책 코스","5.0","3.0","3.0","3.0",null,null,"추천하는 편이다"],["46371.727286608795","20대","제주에 살고 있다","인테리어·분위기, 위치·교통","4.0","4.0","2.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"3.0","4.0","4.0","5.0","욕실·스파","노을이 지는 테라스, 바다를 향한 욕조의 노을, 숙소 주변 동네와 길",null,"가족 (아이 동반)","바다를 보며 하는 반신욕, 노을 시간에 맞춘 체크인","15~25만 원","흐린 날에는 노을을 못 볼 수 있다는 점.","3.0","5.0","5.0","2.0","거의 보지 않는다",null,"4.0","3.0","4.0","3.0","노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.",null,"추천하는 편이다"],["46371.72731217592","30대","3번 이상","후기·평점","4.0","5.0","4.0","바로 이해된다","소나무 (무드보드 이미지에 나온 나무)","고요, 돌담, 석양","3.0","3.0","3.0","5.0","욕실·스파","숙소 주변 동네와 길","욕실 이미지가 바다와 연결되는 느낌이 약해요.","연인·배우자","바다를 보며 하는 반신욕, 노을 시간에 맞춘 체크인","15~25만 원","주변에 식당이나 편의시설이 있는지 궁금해요.","3.0","4.0","4.0","3.0","유튜브 쇼츠",null,"4.0","4.0","3.0","4.0","페르소나와 하루 타임라인이 구체적이에요.",null,"추천하는 편이다"],["46371.72733751158","30대","1~2번","인테리어·분위기, 풍경·전망","3.0","4.0","3.0","조금 어렵다","둘 다 괜찮다","감성, 힐링, 노을","4.0","3.0","5.0","5.0","침실","숙소 주변 동네와 길, 노을이 지는 테라스","전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.","혼자","마당에서 보내는 저녁, 노을 시간에 맞춘 체크인","25~35만 원","공항에서 거리가 멀면 망설일 것 같아요.","3.0","4.0","5.0","2.0","유튜브 쇼츠",null,"4.0","3.0","4.0","3.0","페르소나와 하루 타임라인이 구체적이에요.",null,"꼭 추천한다"],["46371.727361921294","40대","3번 이상","인테리어·분위기, 풍경·전망","4.0","4.0","2.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","노을, 쉼, 온기","3.0","3.0","3.0","5.0","외관·마당","바다를 향한 욕조의 노을, 밤의 조명과 별, 숙소 주변 동네와 길",null,"연인·배우자","마당에서 보내는 저녁","15~25만 원",null,"2.0","4.0","4.0","4.0","인스타그램 릴스",null,"4.0","5.0","3.0","4.0","숏폼까지 생각한 실행 계획이 좋아요.",null,"꼭 추천한다"],["46371.727386805556","50대 이상","3번 이상","가격, 욕조·스파 같은 부대시설","4.0","5.0","4.0","잘 모르겠다","소나무 (무드보드 이미지에 나온 나무)","감성, 힐링, 노을","4.0","5.0","4.0","4.0","침실","밤의 조명과 별, 바다를 향한 욕조의 노을","욕실 이미지가 바다와 연결되는 느낌이 약해요.","연인·배우자","바다를 보며 하는 반신욕, 깊은 잠을 위한 조용한 침실","25~35만 원",null,"4.0","5.0","4.0","3.0","인스타그램 릴스",null,"5.0","3.0","2.0","4.0",null,"다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.","추천하는 편이다"],["46371.72741104166","30대","1~2번","욕조·스파 같은 부대시설","3.0","5.0","2.0","설명을 들으면 이해된다","소나무 (무드보드 이미지에 나온 나무)",null,"3.0","3.0","5.0","5.0","욕실·스파","바다를 향한 욕조의 노을","현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.","연인·배우자","노을 시간에 맞춘 체크인, 바다를 보며 하는 반신욕","35만 원 이상","아이와 함께 가기 좋은지 정보가 없어요.","3.0","4.0","4.0","3.0","인스타그램 릴스",null,"4.0","3.0","4.0","3.0",null,null,"잘 모르겠다"],["46371.72743650463","40대","1~2번","후기·평점, 위치·교통","4.0","4.0","3.0","설명을 들으면 이해된다","둘 다 괜찮다","조용함, 바다, 흙냄새","5.0","4.0","4.0","4.0","욕실·스파","아침 식사와 소품 디테일","전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.","연인·배우자","마당에서 보내는 저녁, 깊은 잠을 위한 조용한 침실","15~25만 원",null,"3.0","4.0","4.0","2.0","인스타그램 릴스",null,"3.0","3.0","4.0","3.0","숏폼까지 생각한 실행 계획이 좋아요.","다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.","추천하는 편이다"],["46371.72746403935","50대 이상","3번 이상","가격, 인테리어·분위기","4.0","4.0","3.0","조금 어렵다","소나무 (무드보드 이미지에 나온 나무)","고요, 돌담, 석양","3.0","4.0","4.0","4.0","외관·마당","노을이 지는 테라스",null,"연인·배우자","바다를 보며 하는 반신욕","25~35만 원","공항에서 거리가 멀면 망설일 것 같아요.","3.0","4.0","5.0","2.0","인스타그램 릴스","팽나무에 얽힌 마을 이야기","3.0","4.0","2.0","4.0","이미지가 고급스럽고 분위기가 잘 느껴져요.","컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.","추천하는 편이다"],["46371.72749001157","30대","1~2번","위치·교통, 풍경·전망","3.0","4.0","4.0","바로 이해된다","소나무 (무드보드 이미지에 나온 나무)","노을, 쉼, 온기","5.0","5.0","5.0","4.0","욕실·스파","아침 식사와 소품 디테일, 노을이 지는 테라스","마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.","연인·배우자","노을 시간에 맞춘 체크인","15만 원 미만",null,"2.0","5.0","4.0","4.0","틱톡",null,"4.0","4.0","3.0","3.0","숏폼까지 생각한 실행 계획이 좋아요.","노을 장면 이미지가 아직 없어요.","추천하는 편이다"],["46371.72751420139","30대","3번 이상","풍경·전망","3.0","4.0","3.0","바로 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","편안함, 자연, 여유","4.0","4.0","4.0","5.0","거실·주방","아침 식사와 소품 디테일, 노을이 지는 테라스",null,"부모님과 함께","노을 시간에 맞춘 체크인, 바다를 보며 하는 반신욕","35만 원 이상",null,"2.0","5.0","4.0","2.0","틱톡",null,"4.0","4.0","4.0","3.0",null,"컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.","꼭 추천한다"],["46371.72753886574","40대","1~2번","풍경·전망, 후기·평점","4.0","5.0","4.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"3.0","5.0","3.0","4.0","침실","노을이 지는 테라스",null,"부모님과 함께","바다를 보며 하는 반신욕, 깊은 잠을 위한 조용한 침실","25~35만 원","주변에 식당이나 편의시설이 있는지 궁금해요.","3.0","3.0","5.0","3.0","인스타그램 릴스","제주 재료로 만든 조식 레시피","3.0","3.0","3.0","4.0",null,null,"꼭 추천한다"],["46371.72756234954","30대","3번 이상","인테리어·분위기","3.0","4.0","2.0","설명을 들으면 이해된다","소나무 (무드보드 이미지에 나온 나무)","조용함, 바다, 흙냄새","4.0","4.0","3.0","3.0","욕실·스파","바다를 향한 욕조의 노을, 노을이 지는 테라스",null,"부모님과 함께","노을 시간에 맞춘 체크인","25~35만 원",null,"4.0","4.0","3.0","2.0","거의 보지 않는다",null,"4.0","3.0","2.0","4.0",null,null,"추천하는 편이다"],["46371.72759091435","40대","3번 이상","인테리어·분위기","3.0","3.0","4.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","편안함, 자연, 여유","5.0","5.0","4.0","4.0","욕실·스파","밤의 조명과 별, 바다를 향한 욕조의 노을","욕실 이미지가 바다와 연결되는 느낌이 약해요.","혼자","바다를 보며 하는 반신욕, 마당에서 보내는 저녁","15~25만 원","아이와 함께 가기 좋은지 정보가 없어요.","3.0","5.0","4.0","3.0","인스타그램 릴스","팽나무에 얽힌 마을 이야기","3.0","3.0","4.0","5.0","노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.","노을 장면 이미지가 아직 없어요.","추천하는 편이다"],["46371.72761636574","30대","1~2번","풍경·전망, 인테리어·분위기","4.0","5.0","2.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"3.0","4.0","2.0","4.0","욕실·스파","바다를 향한 욕조의 노을, 아침 식사와 소품 디테일",null,"부모님과 함께","바다를 보며 하는 반신욕, 깊은 잠을 위한 조용한 침실","15~25만 원",null,"3.0","5.0","5.0","2.0","인스타그램 릴스","제주 재료로 만든 조식 레시피","3.0","4.0","4.0","4.0","이미지가 고급스럽고 분위기가 잘 느껴져요.",null,"추천하는 편이다"],["46371.72764359954","20대","3번 이상","풍경·전망, 인테리어·분위기","3.0","5.0","4.0","조금 어렵다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"4.0","5.0","3.0","4.0","욕실·스파","노을이 지는 테라스, 숙소 주변 동네와 길, 아침 식사와 소품 디테일","전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.","부모님과 함께","깊은 잠을 위한 조용한 침실","35만 원 이상","후기가 없는 신규 숙소라 망설여져요.","3.0","3.0","4.0","4.0","인스타그램 릴스","제주 재료로 만든 조식 레시피","4.0","3.0","3.0","3.0","공간마다 흙·줄기·심연·샘으로 이름을 붙인 점이 신선했어요.","위치 정보가 구체적이지 않아요.","잘 모르겠다"],["46371.72766979167","40대","3번 이상","인테리어·분위기","4.0","5.0","3.0","조금 어렵다","소나무 (무드보드 이미지에 나온 나무)","뿌리, 머묾, 저녁","5.0","3.0","3.0","5.0","침실","노을이 지는 테라스","현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.","친구","깊은 잠을 위한 조용한 침실, 마당에서 보내는 저녁","15~25만 원",null,"3.0","3.0","4.0","3.0","인스타그램 릴스",null,"4.0","4.0","4.0","3.0","노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.","상징 나무를 하나로 정했으면 해요.","꼭 추천한다"],["46371.72769436342","30대","1~2번","인테리어·분위기","4.0","4.0","3.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","편안함, 자연, 여유","4.0","4.0","3.0","5.0","거실·주방","바다를 향한 욕조의 노을",null,"연인·배우자","바다를 보며 하는 반신욕","15~25만 원",null,"3.0","4.0","4.0","3.0","인스타그램 릴스",null,"2.0","4.0","3.0","4.0","숏폼까지 생각한 실행 계획이 좋아요.","노을 장면 이미지가 아직 없어요.","추천하는 편이다"],["46371.72771850694","20대","없다","가격, 풍경·전망","3.0","5.0","5.0","조금 어렵다","둘 다 괜찮다","고요, 돌담, 석양","5.0","3.0","3.0","5.0","침실","아침 식사와 소품 디테일, 노을이 지는 테라스, 밤의 조명과 별",null,"가족 (아이 동반)","노을 시간에 맞춘 체크인","25~35만 원",null,"3.0","3.0","4.0","3.0","인스타그램 릴스",null,"4.0","3.0","3.0","4.0","페르소나와 하루 타임라인이 구체적이에요.",null,"추천하는 편이다"],["46371.72774444445","40대","3번 이상","풍경·전망, 가격","3.0","4.0","3.0","바로 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"3.0","4.0","4.0","5.0","욕실·스파","노을이 지는 테라스, 숙소 주변 동네와 길","밤 장면이 없어서 저녁 분위기가 궁금해요.","연인·배우자","노을 시간에 맞춘 체크인, 바다를 보며 하는 반신욕","15만 원 미만",null,"3.0","5.0","4.0","4.0","인스타그램 릴스","근처 동네 산책 코스","4.0","3.0","4.0","3.0","숏폼까지 생각한 실행 계획이 좋아요.","컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.","추천하지 않는다"],["46371.72776958333","50대 이상","1~2번","가격, 풍경·전망","3.0","5.0","2.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","뿌리, 머묾, 저녁","4.0","4.0","3.0","5.0","욕실·스파","노을이 지는 테라스, 바다를 향한 욕조의 노을, 아침 식사와 소품 디테일","침실 조명이 조금 더 따뜻했으면 좋겠어요.","혼자","아침 산책과 조식","15~25만 원","가격이 너무 비쌀까 봐 걱정돼요.","4.0","4.0","4.0","2.0","인스타그램 릴스",null,"3.0","3.0","3.0","3.0",null,null,"추천하는 편이다"],["46371.72779554398","30대","1~2번","가격, 풍경·전망","3.0","4.0","3.0","조금 어렵다","둘 다 괜찮다","따뜻함, 느림, 제주","4.0","3.0","5.0","5.0","침실","노을이 지는 테라스, 숙소 주변 동네와 길, 바다를 향한 욕조의 노을",null,"연인·배우자","바다를 보며 하는 반신욕","15~25만 원",null,"3.0","4.0","4.0","2.0","거의 보지 않는다",null,"4.0","3.0","4.0","4.0","페르소나와 하루 타임라인이 구체적이에요.","노을 장면 이미지가 아직 없어요.","추천하는 편이다"],["46371.727820775464","40대","3번 이상","가격, 후기·평점","4.0","4.0","5.0","잘 모르겠다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"3.0","5.0","4.0","4.0","거실·주방","숙소 주변 동네와 길, 밤의 조명과 별",null,"연인·배우자","노을 시간에 맞춘 체크인","25~35만 원","흐린 날에는 노을을 못 볼 수 있다는 점.","2.0","4.0","5.0","3.0","인스타그램 릴스",null,"3.0","3.0","2.0","4.0","페르소나와 하루 타임라인이 구체적이에요.","컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.","추천하는 편이다"],["46371.72784440972","20대","제주에 살고 있다","풍경·전망, 인테리어·분위기","5.0","3.0","3.0","바로 이해된다","소나무 (무드보드 이미지에 나온 나무)",null,"4.0","5.0","4.0","4.0","욕실·스파","밤의 조명과 별, 숙소 주변 동네와 길, 바다를 향한 욕조의 노을","전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.","가족 (아이 동반)","깊은 잠을 위한 조용한 침실, 노을 시간에 맞춘 체크인","35만 원 이상",null,"3.0","5.0","4.0","4.0","틱톡",null,"3.0","4.0","4.0","3.0",null,null,"추천하는 편이다"],["46371.727869814815","40대","3번 이상","위치·교통","4.0","3.0","4.0","조금 어렵다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"4.0","4.0","3.0","5.0","외관·마당","노을이 지는 테라스, 아침 식사와 소품 디테일","마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.","연인·배우자","아침 산책과 조식","15~25만 원",null,"3.0","4.0","4.0","3.0","거의 보지 않는다",null,"4.0","4.0","3.0","4.0","페르소나와 하루 타임라인이 구체적이에요.",null,"잘 모르겠다"],["46371.7278950926","30대","1~2번","인테리어·분위기","5.0","5.0","3.0","바로 이해된다","둘 다 괜찮다",null,"3.0","4.0","4.0","4.0","침실","노을이 지는 테라스, 아침 식사와 소품 디테일, 바다를 향한 욕조의 노을","전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.","부모님과 함께","마당에서 보내는 저녁, 노을 시간에 맞춘 체크인","35만 원 이상","공항에서 거리가 멀면 망설일 것 같아요.","3.0","4.0","4.0","3.0","인스타그램 릴스","팽나무에 얽힌 마을 이야기","4.0","2.0","4.0","3.0",null,null,"잘 모르겠다"],["46371.727918993056","40대","3번 이상","인테리어·분위기","3.0","5.0","2.0","설명을 들으면 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)","감성, 힐링, 노을","4.0","5.0","4.0","4.0","거실·주방","노을이 지는 테라스, 바다를 향한 욕조의 노을, 밤의 조명과 별",null,"연인·배우자","아침 산책과 조식","25~35만 원",null,"4.0","5.0","4.0","4.0","유튜브 쇼츠",null,"4.0","4.0","3.0","4.0",null,null,"꼭 추천한다"],["46371.72794285879","50대 이상","3번 이상","가격, 풍경·전망","3.0","4.0","4.0","잘 모르겠다","소나무 (무드보드 이미지에 나온 나무)",null,"4.0","4.0","4.0","5.0","외관·마당","밤의 조명과 별, 노을이 지는 테라스","밤 장면이 없어서 저녁 분위기가 궁금해요.","연인·배우자","노을 시간에 맞춘 체크인","25~35만 원",null,"3.0","4.0","4.0","3.0","틱톡","제주 재료로 만든 조식 레시피","3.0","4.0","3.0","4.0",null,null,"꼭 추천한다"],["46371.72796662037","20대","1~2번","가격, 인테리어·분위기","3.0","4.0","3.0","설명을 들으면 이해된다","둘 다 괜찮다","따뜻함, 느림, 제주","3.0","4.0","4.0","3.0","욕실·스파","노을이 지는 테라스, 숙소 주변 동네와 길, 밤의 조명과 별",null,"연인·배우자","노을 시간에 맞춘 체크인, 아침 산책과 조식","25~35만 원",null,"3.0","4.0","4.0","3.0","인스타그램 릴스",null,"3.0","3.0","3.0","4.0","이미지가 고급스럽고 분위기가 잘 느껴져요.",null,"잘 모르겠다"],["46371.72799105324","30대","1~2번","풍경·전망","4.0","4.0","3.0","바로 이해된다","팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)",null,"4.0","3.0","4.0","5.0","침실","바다를 향한 욕조의 노을",null,"연인·배우자","바다를 보며 하는 반신욕","15~25만 원","후기가 없는 신규 숙소라 망설여져요.","4.0","5.0","4.0","2.0","거의 보지 않는다",null,"4.0","3.0","4.0","3.0","숏폼까지 생각한 실행 계획이 좋아요.",null,"추천하는 편이다"],["46371.72801547454","20대","3번 이상","풍경·전망, 가격","4.0","5.0","4.0","설명을 들으면 이해된다","둘 다 괜찮다","고요, 돌담, 석양","5.0","4.0","4.0","4.0","거실·주방","밤의 조명과 별, 바다를 향한 욕조의 노을",null,"연인·배우자","아침 산책과 조식, 마당에서 보내는 저녁","15~25만 원",null,"3.0","5.0","3.0","4.0","유튜브 쇼츠",null,"4.0","3.0","3.0","3.0",null,"노을 장면 이미지가 아직 없어요.","추천하는 편이다"]];
+const HEAD = DATA[0], ROWS = DATA.slice(1), N = ROWS.length;
+
+// ---------- 데이터 도우미 ----------
+const isBlank = v => v === null || v === undefined || String(v).trim() === '';
+const colIndex = prefix => HEAD.findIndex(h => h && h.startsWith(prefix));
+const gridCols = prefix => HEAD.map((h, i) => ({ h, i }))
+  .filter(o => o.h && o.h.startsWith(prefix))
+  .map(o => ({ label: (o.h.match(/\[(.*)\]\s*$/) || [])[1] || o.h, i: o.i }));
+const answers = i => ROWS.map(r => r[i]).filter(v => !isBlank(v)).map(v => String(v).trim());
+const pct = (c, n) => n ? Math.round(c / n * 100) : 0;
+
+function countSingle(i, order) {
+  const vs = answers(i), m = new Map();
+  (order || []).forEach(o => m.set(o, 0));
+  vs.forEach(v => m.set(v, (m.get(v) || 0) + 1));
+  let items = [...m].map(([label, count]) => ({ label, count }));
+  if (!order) items.sort((a, b) => b.count - a.count);
+  return { n: vs.length, items };
+}
+function countMulti(i) {
+  const vs = answers(i), m = new Map();
+  vs.forEach(v => v.split(', ').map(s => s.trim()).filter(Boolean).forEach(x => m.set(x, (m.get(x) || 0) + 1)));
+  const items = [...m].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
+  return { n: vs.length, items };
+}
+function scoreRows(prefix) {
+  return gridCols(prefix).map(c => {
+    const vs = answers(c.i).map(Number).filter(v => v >= 1 && v <= 5);
+    const dist = [1, 2, 3, 4, 5].map(k => vs.filter(v => Math.round(v) === k).length);
+    const mean = vs.reduce((a, b) => a + b, 0) / (vs.length || 1);
+    return { label: c.label, dist, n: vs.length, mean };
+  });
+}
+// 주관식: 주제별 묶음. mode 'answer' = 답변 하나를 첫 번째로 맞는 주제에, 'words' = 단어마다 주제를 찾아 응답자 기준으로 셈
+function groupText(i, themes, mode) {
+  const vs = answers(i);
+  const groups = themes.map(t => ({ name: t.name, keys: t.keys, people: 0, items: new Map() }));
+  const other = { name: '기타', keys: [], people: 0, items: new Map() };
+  vs.forEach(v => {
+    if (mode === 'words') {
+      const words = v.split(/[,·\s]+/).map(w => w.trim()).filter(Boolean);
+      let hit = false;
+      groups.forEach(g => {
+        const matched = words.filter(w => g.keys.some(k => w.includes(k)));
+        if (matched.length) { g.people++; hit = true; matched.forEach(w => g.items.set(w, (g.items.get(w) || 0) + 1)); }
+      });
+      if (!hit) { other.people++; other.items.set(v, (other.items.get(v) || 0) + 1); }
+    } else {
+      const g = groups.find(g => g.keys.some(k => v.includes(k))) || other;
+      g.people++; g.items.set(v, (g.items.get(v) || 0) + 1);
+    }
+  });
+  const all = groups.concat(other.people ? [other] : []).filter(g => g.people > 0);
+  all.sort((a, b) => b.people - a.people);
+  all.forEach(g => { g.items = [...g.items].sort((a, b) => b[1] - a[1]); });
+  return { n: vs.length, groups: all };
+}
+
+// ---------- 그리기 도우미 ----------
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const PALETTE = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
+const SCORE_COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)'];
+const LIGHT = new Set(['var(--s2)', 'var(--s3)', 'var(--c4)', 'var(--c6)', 'var(--c2)']);
+
+function hbar({ n, items }, opts = {}) {
+  const box = el('div', 'hbar');
+  const max = Math.max(...items.map(d => d.count), 1);
+  items.forEach((d, k) => {
+    box.append(el('div', 'lab', d.label));
+    const tr = el('div', 'track'), f = el('div', 'fill' + (d.count === max ? ' top' : ''));
+    f.style.width = (d.count / max * 100) + '%';
+    tr.append(f); box.append(tr);
+    box.append(el('div', 'val', `${d.count}${opts.unit || '명'} · ${pct(d.count, n)}%`));
+  });
+  return box;
+}
+function vbar({ n, items }) {
+  const box = el('div', 'vbar');
+  const max = Math.max(...items.map(d => d.count), 1);
+  items.forEach(d => {
+    const c = el('div', 'col');
+    c.append(el('div', 'num', `${d.count}명 · ${pct(d.count, n)}%`));
+    const b = el('div', 'bar' + (d.count === max ? ' top' : ''));
+    b.style.height = Math.max(d.count / max * 150, 2) + 'px';
+    c.append(b); box.append(c);
+  });
+  const axis = el('div', 'vbar vbar-axis'); axis.style.height = 'auto'; axis.style.paddingTop = '0';
+  items.forEach(d => { const c = el('div', 'col'); c.append(el('div', 'lab', d.label)); axis.append(c); });
+  const wrap = el('div'); wrap.append(box, axis); return wrap;
+}
+function donut({ n, items }, labelMap = {}) {
+  const box = el('div', 'donut');
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 200 200'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', items.map(d => `${labelMap[d.label] || d.label} ${pct(d.count, n)}%`).join(', '));
+  const R = 80, r = 50, cx = 100, cy = 100; let a0 = -Math.PI / 2;
+  const total = items.reduce((s, d) => s + d.count, 0) || 1;
+  items.forEach((d, k) => {
+    const a1 = a0 + d.count / total * Math.PI * 2;
+    if (d.count === total) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', (R + r) / 2);
+      c.setAttribute('fill', 'none'); c.setAttribute('stroke', PALETTE[k % 6]); c.setAttribute('stroke-width', R - r);
+      svg.append(c);
+    } else if (d.count > 0) {
+      const big = a1 - a0 > Math.PI ? 1 : 0;
+      const p = (rad, a) => `${cx + rad * Math.cos(a)} ${cy + rad * Math.sin(a)}`;
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', `M ${p(R, a0)} A ${R} ${R} 0 ${big} 1 ${p(R, a1)} L ${p(r, a1)} A ${r} ${r} 0 ${big} 0 ${p(r, a0)} Z`);
+      path.setAttribute('fill', PALETTE[k % 6]); path.setAttribute('stroke', '#fffdf9'); path.setAttribute('stroke-width', '2');
+      svg.append(path);
+      const mid = (a0 + a1) / 2;
+      if (d.count / total >= 0.07) {
+        const t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', cx + (R + r) / 2 * Math.cos(mid)); t.setAttribute('y', cy + (R + r) / 2 * Math.sin(mid) + 4);
+        t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '12');
+        t.setAttribute('fill', LIGHT.has(PALETTE[k % 6]) ? '#2f2925' : '#fff');
+        t.textContent = pct(d.count, n) + '%'; svg.append(t);
+      }
+    }
+    a0 = a1;
+  });
+  const center = document.createElementNS(NS, 'text');
+  center.setAttribute('x', cx); center.setAttribute('y', cy + 6); center.setAttribute('text-anchor', 'middle');
+  center.setAttribute('font-size', '16'); center.setAttribute('fill', '#7a6e64'); center.textContent = `${n}명`;
+  svg.append(center);
+  const lg = el('div', 'legend');
+  items.forEach((d, k) => {
+    const it = el('div', 'it'), sw = el('span', 'sw'); sw.style.background = PALETTE[k % 6];
+    it.append(sw, el('span', '', labelMap[d.label] || d.label), el('span', 'n', `${d.count}명 · ${pct(d.count, n)}%`));
+    lg.append(it);
+  });
+  box.append(svg, lg); return box;
+}
+function likert(rows) {
+  const wrap = el('div');
+  const lg = el('div', 'likert-legend');
+  ['1점 전혀 아니다', '2점', '3점', '4점', '5점 매우 그렇다'].forEach((t, k) => {
+    const s = el('span'), sw = el('span', 'sw'); sw.style.cssText = `width:11px;height:11px;border-radius:3px;background:${SCORE_COLORS[k]}`;
+    s.append(sw, document.createTextNode(t)); lg.append(s);
+  });
+  lg.append(el('span', '', '· 오른쪽 숫자는 평균'));
+  const box = el('div', 'likert');
+  rows.forEach(rw => {
+    box.append(el('div', 'lab', rw.label));
+    const st = el('div', 'stack');
+    rw.dist.forEach((c, k) => {
+      if (!c) return;
+      const sg = el('div', 'seg' + (LIGHT.has(SCORE_COLORS[k]) ? ' light' : ''), pct(c, rw.n) >= 8 ? `${pct(c, rw.n)}%` : '');
+      sg.style.width = (c / rw.n * 100) + '%'; sg.style.background = SCORE_COLORS[k];
+      sg.title = `${k + 1}점: ${c}명 (${pct(c, rw.n)}%)`;
+      st.append(sg);
+    });
+    box.append(st);
+    box.append(el('div', 'mean' + (rw.mean < 3.5 ? ' low' : ''), rw.mean.toFixed(2)));
+  });
+  wrap.append(lg, box); return wrap;
+}
+function stack1({ n, items }, colors) {
+  const wrap = el('div'), bar = el('div', 'stack1');
+  items.forEach((d, k) => {
+    if (!d.count) return;
+    const sg = el('div', 'seg' + (LIGHT.has(colors[k]) ? ' light' : ''), pct(d.count, n) >= 8 ? `${pct(d.count, n)}%` : '');
+    sg.style.width = (d.count / n * 100) + '%'; sg.style.background = colors[k];
+    sg.title = `${d.label}: ${d.count}명`; bar.append(sg);
+  });
+  const lg = el('div', 'legend');
+  items.forEach((d, k) => {
+    const it = el('div', 'it'), sw = el('span', 'sw'); sw.style.background = colors[k];
+    it.append(sw, el('span', '', d.label), el('span', 'n', `${d.count}명 · ${pct(d.count, n)}%`)); lg.append(it);
+  });
+  wrap.append(bar, lg); return wrap;
+}
+function textGroups(res, mode) {
+  const box = el('div', 'groups');
+  const max = Math.max(...res.groups.map(g => g.people), 1);
+  res.groups.forEach((g, k) => {
+    const gb = el('div', 'group'), head = el('div', 'head');
+    const tr = el('div', 'track'); tr.style.cssText = 'height:16px;background:#f1e9de;border-radius:4px;overflow:hidden';
+    const f = el('div'); f.style.cssText = `height:100%;width:${g.people / max * 100}%;background:${k === 0 ? 'var(--c1)' : 'var(--c3)'};border-radius:4px`;
+    tr.append(f);
+    head.append(el('div', 'name', g.name), tr, el('div', 'val', `${g.people}명 · ${pct(g.people, res.n)}%`));
+    head.lastChild.style.cssText = 'font-size:13px;color:var(--muted);white-space:nowrap';
+    gb.append(head);
+    if (mode === 'words') {
+      const chips = el('div', 'chips');
+      g.items.forEach(([w, c]) => chips.append(el('span', 'chip', `${w} ${c}`)));
+      gb.append(chips);
+    } else {
+      const ul = el('ul');
+      g.items.forEach(([t, c]) => ul.append(el('li', '', `${t} (${c})`)));
+      gb.append(ul);
+    }
+    box.append(gb);
+  });
+  return box;
+}
+
+// ---------- 문항 구성 ----------
+const ORDER = {
+  q1: ['20대', '30대', '40대', '50대 이상'],
+  q2: ['없다', '1~2번', '3번 이상', '제주에 살고 있다'],
+  q5: ['바로 이해된다', '설명을 들으면 이해된다', '조금 어렵다', '잘 모르겠다'],
+  q14: ['15만 원 미만', '15~25만 원', '25~35만 원', '35만 원 이상'],
+  q22: ['꼭 추천한다', '추천하는 편이다', '잘 모르겠다', '추천하지 않는다']
+};
+const SHORT_Q6 = {
+  '팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)': '팽나무 (현재 기획안)',
+  '소나무 (무드보드 이미지에 나온 나무)': '소나무 (무드보드 이미지)'
+};
+const THEMES = {
+  q7: [
+    { name: '고요·쉼·여유', keys: ['고요', '조용', '쉼', '편안', '여유', '느림', '힐링', '머묾'] },
+    { name: '노을·석양·저녁', keys: ['노을', '석양', '저녁'] },
+    { name: '제주 자연·소재', keys: ['돌담', '바다', '흙냄새', '자연', '제주'] },
+    { name: '따뜻함·감성', keys: ['온기', '따뜻', '감성'] },
+    { name: '뿌리', keys: ['뿌리'] }
+  ],
+  q11: [
+    { name: '색감·장면이 단조롭다', keys: ['색감', '밤 장면'] },
+    { name: '제주·바다와의 연결이 약하다', keys: ['바다', '현무암'] },
+    { name: '공간의 쓰임새가 안 보인다', keys: ['사람'] },
+    { name: '조명을 더 따뜻하게', keys: ['조명'] }
+  ],
+  q15: [
+    { name: '위치·주변 정보가 부족하다', keys: ['공항', '주변', '식당'] },
+    { name: '가격·신뢰가 걱정된다', keys: ['가격', '비쌀', '후기', '신규'] },
+    { name: '아이 동반 정보가 없다', keys: ['아이'] },
+    { name: '흐린 날엔 노을을 못 본다', keys: ['흐린', '날씨'] }
+  ],
+  q18: [
+    { name: '제주 로컬 생활 정보', keys: ['조식', '레시피', '산책', '동네', '코스'] },
+    { name: '마을과 사람의 이야기', keys: ['마을', '사람', '손님'] },
+    { name: '노을 시간·계절 정보', keys: ['노을', '계절'] }
+  ],
+  q20: [
+    { name: '구체적인 실행 계획', keys: ['페르소나', '타임라인', '숏폼', '실행'] },
+    { name: '노을·공간 이름으로 묶은 브랜드 컨셉', keys: ['노을', '흙·줄기', '이름을 붙인'] },
+    { name: '이미지 완성도', keys: ['이미지', '고급'] }
+  ],
+  q21: [
+    { name: '노을 장면 이미지 보완', keys: ['노을 장면', '이미지'] },
+    { name: '위치·가격 정보 구체화', keys: ['위치', '가격', '수익'] },
+    { name: '컨셉·상징 정리', keys: ['컨셉', '상징', '한 문장'] },
+    { name: '다른 숙소와의 차별점 근거', keys: ['비교', '다른 제주'] }
+  ]
+};
+
+const PARTS = [
+  { id: 'part-a', title: 'A. 응답자 정보', desc: '누가 답했는지 보여 주는 문항입니다.', qs: [
+    { q: 'Q1.', type: 'single', chart: 'vbar', order: ORDER.q1, meta: '하나 선택',
+      text: '응답자의 <b>46%(23명)가 30대</b>이고 20~30대를 합치면 64%입니다. 결과는 30대 관점이 가장 크게 반영되어 있고, 50대 이상은 6명(12%)뿐이라 이 연령대 해석은 조심해야 합니다.' },
+    { q: 'Q2.', type: 'single', chart: 'vbar', order: ORDER.q2, meta: '하나 선택',
+      text: '<b>88%(44명)가 제주에 숙박해 본 사람</b>이고, 3번 이상 다녀온 사람이 46%로 가장 많습니다. 제주를 잘 아는 재방문객이 많으니, 처음 가는 제주보다 <b>다시 가고 싶은 이유</b>를 주는 메시지가 효과적입니다.' },
+    { q: 'Q3.', type: 'multi', chart: 'hbar', meta: '최대 2개 선택 · 비율은 응답자 대비',
+      text: '<b>풍경·전망(46%)과 인테리어·분위기(40%)</b>가 가장 많이 꼽혔고 가격(34%)이 뒤를 잇습니다. 노을과 공간 무드를 앞세운 STAY ROOT의 방향과 맞지만, 세 명 중 한 명은 가격도 중요하게 봅니다.' }
+  ]},
+  { id: 'part-b', title: 'B. 브랜드·컨셉', desc: '이름, 메시지, 공간 컨셉과 상징 나무에 대한 반응입니다.', qs: [
+    { q: 'Q4.', type: 'score', meta: '1~5점 척도',
+      text: "'노을이 머무는 집'은 평균 <b>4.28점</b>으로 92%가 4점 이상을 줬습니다. 반면 '이름만 듣고 제주 숙소가 떠오른다'는 <b>3.16점</b>으로 가장 낮아, STAY ROOT라는 이름만으로는 제주가 드러나지 않습니다. 이름 옆에 '노을이 머무는 집'이나 제주 지명을 함께 쓰는 편이 좋습니다." },
+    { q: 'Q5.', type: 'single', chart: 'stack1', order: ORDER.q5, colors: ['var(--s5)', 'var(--s4)', 'var(--s2)', 'var(--s1)'], meta: '하나 선택',
+      text: '74%가 이해된다고 답했지만 <b>바로 이해한 사람은 16%</b>뿐이고 58%는 설명을 들어야 이해합니다. 흙·줄기·심연·샘 컨셉은 한 줄 설명이나 그림과 함께 보여 줘야 합니다.' },
+    { q: 'Q6.', type: 'single', chart: 'donut', labelMap: SHORT_Q6, meta: '하나 선택',
+      text: '현재 기획안인 <b>팽나무가 48%(24명)</b>로 가장 많고 소나무 30%, 둘 다 괜찮다 22%입니다. 팽나무로 정하되, 무드보드 이미지에 나온 소나무를 팽나무로 바꿔 시각 자료를 맞추는 작업이 필요합니다.' },
+    { q: 'Q7.', type: 'text', mode: 'words', themes: THEMES.q7, meta: '주관식 · 세 단어를 주제별로 묶음 (한 사람이 여러 주제에 들어갈 수 있음)',
+      text: '답한 31명 <b>모두가 쉼·여유를 뜻하는 단어</b>를 썼고, 노을·석양·저녁(65%)과 제주 자연·소재(61%)가 뒤를 잇습니다. 반면 <b>뿌리를 떠올린 사람은 3명(10%)</b>뿐이라, ROOT라는 이름의 뜻은 아직 잘 전달되지 않습니다.' }
+  ]},
+  { id: 'part-c', title: 'C. 공간 이미지·무드보드', desc: '기획서 7장의 AI 생성 이미지 4컷에 대한 평가입니다.', qs: [
+    { q: 'Q8.', type: 'score', meta: '1~5점 척도',
+      text: '<b>욕실·스파가 평균 4.48점</b>으로 가장 높고 56%가 5점을 줬습니다. 침실(3.68)과 외관·마당(3.86)은 상대적으로 낮아, 이 두 공간의 이미지를 먼저 보완하는 것이 좋습니다.' },
+    { q: 'Q9.', type: 'single', chart: 'hbar', meta: '하나 선택',
+      text: '가장 머물고 싶은 공간도 <b>욕실·스파(40%)</b>가 1위이고 침실(26%)이 뒤를 잇습니다. 홍보의 대표 장면으로 욕실·스파를 쓰는 것이 효과적입니다.' },
+    { q: 'Q10.', type: 'multi', chart: 'hbar', meta: '여러 개 선택 · 비율은 응답자 대비',
+      text: '<b>노을이 지는 테라스(62%)</b>와 바다를 향한 욕조의 노을(52%)이 가장 많이 요청됐습니다. 아직 없는 노을 장면 이미지를 다음 제작 1순위로 두는 것이 좋습니다.' },
+    { q: 'Q11.', type: 'text', mode: 'answer', themes: THEMES.q11, meta: '주관식 · 비슷한 의견끼리 묶음',
+      text: '의견을 준 22명 중 <b>45%가 색감이 비슷하거나 밤 장면이 없다</b>며 장면이 단조롭다고 했습니다. 욕실과 바다의 연결, 현무암 같은 제주 소재가 약하다는 의견(32%)이 그다음입니다.' }
+  ]},
+  { id: 'part-d', title: 'D. 타깃·숙박 경험', desc: '누구와, 어떤 경험을, 얼마에 기대하는지 보여 주는 문항입니다.', qs: [
+    { q: 'Q12.', type: 'single', chart: 'donut', meta: '하나 선택',
+      text: '<b>연인·배우자와 가겠다는 응답이 54%(27명)</b>로 절반을 넘고, 혼자가 18%로 뒤를 잇습니다. 기획서의 커플 기념일 옵션이 응답자 기대와 맞습니다.' },
+    { q: 'Q13.', type: 'multi', chart: 'hbar', meta: '최대 2개 선택 · 비율은 응답자 대비',
+      text: '<b>바다를 보며 하는 반신욕(50%)</b>과 노을 시간에 맞춘 체크인(40%)이 가장 기대되는 경험입니다. 욕실과 노을이라는 두 축이 시그니처 경험으로 적합합니다.' },
+    { q: 'Q14.', type: 'single', chart: 'vbar', order: ORDER.q14, meta: '하나 선택 · 2인 1박 기준',
+      text: '<b>15~25만 원이 40%</b>로 가장 많고, 25만 원 이상을 낼 수 있다는 응답은 44%입니다. 25만 원을 넘기면 절반 이상이 부담을 느낄 수 있어, 20만 원대 초반이 무난한 가격대입니다.' },
+    { q: 'Q15.', type: 'text', mode: 'answer', themes: THEMES.q15, meta: '주관식 · 비슷한 의견끼리 묶음',
+      text: '예약을 망설이게 하는 이유는 공항 거리와 주변 편의시설 같은 <b>위치·주변 정보 부족(39%)</b>이 가장 많았습니다. 가격·후기 걱정(26%)과 아이 동반 정보(22%)도 있어, 예약 페이지에 위치·주변 안내와 이용 대상을 분명히 적어야 합니다.' }
+  ]},
+  { id: 'part-e', title: 'E. 결과물', desc: '브랜드 키트, 공간 이미지, 노을 숏폼, 감성 매거진이 예약에 얼마나 도움이 될지에 대한 평가입니다.', qs: [
+    { q: 'Q16.', type: 'score', meta: '1~5점 척도',
+      text: '<b>공간 이미지와 노을 숏폼 영상이 4.18점</b>으로 예약에 가장 도움이 된다고 봤습니다. 브랜드 키트(3.06)와 감성 매거진(3.10)은 낮아, 제작 우선순위를 이미지와 숏폼에 두는 것이 좋습니다.' },
+    { q: 'Q17.', type: 'single', chart: 'donut', meta: '하나 선택',
+      text: '<b>인스타그램 릴스가 46%</b>로 가장 많고 유튜브 쇼츠가 24%입니다. 숏폼을 보는 응답자가 84%이므로, 노을 숏폼은 릴스를 먼저 겨냥해 세로 15초로 만드는 것이 맞습니다.' },
+    { q: 'Q18.', type: 'text', mode: 'answer', themes: THEMES.q18, meta: '주관식 · 비슷한 의견끼리 묶음',
+      text: '의견을 준 17명 중 <b>59%가 조식 레시피·동네 산책 코스 같은 로컬 생활 정보</b>를 원했습니다. 매거진 1호는 숙소 소개보다 머무는 동안 쓸 수 있는 제주 로컬 정보를 중심으로 꾸리는 것이 좋습니다.' }
+  ]},
+  { id: 'part-f', title: 'F. 종합 평가와 자유 의견', desc: '기획서 전체에 대한 평가입니다.', qs: [
+    { q: 'Q19.', type: 'score', meta: '1~5점 척도',
+      text: '네 항목 모두 3점대입니다. 컨셉 명확성(3.64)과 발표 자료 이해도(3.62)는 높은 편이고 <b>실현 가능성(3.36)과 차별화(3.44)가 낮습니다.</b> 운영·비용 계획과 다른 제주 숙소와의 비교를 보강해야 합니다.' },
+    { q: 'Q20.', type: 'text', mode: 'answer', themes: THEMES.q20, meta: '주관식 · 비슷한 의견끼리 묶음',
+      text: '좋았던 점으로는 페르소나·타임라인과 숏폼 계획 같은 <b>구체적인 실행 계획(52%)</b>이 가장 많았습니다. 노을과 공간 이름으로 묶은 브랜드 컨셉(32%)도 강점으로 꼽혔습니다.' },
+    { q: 'Q21.', type: 'text', mode: 'answer', themes: THEMES.q21, meta: '주관식 · 비슷한 의견끼리 묶음',
+      text: '고칠 점은 <b>노을 장면 이미지, 위치·가격 정보, 컨셉·상징 정리</b>가 각각 29%(7명)로 고르게 나왔습니다. 세 가지 모두 기획서 다음 버전에서 바로 손볼 수 있는 항목입니다.' },
+    { q: 'Q22.', type: 'single', chart: 'stack1', order: ORDER.q22, colors: ['var(--s5)', 'var(--s4)', 'var(--s3)', 'var(--s1)'], meta: '하나 선택',
+      text: '<b>74%(37명)가 추천하겠다</b>고 답했고 추천하지 않겠다는 6%(3명)입니다. 다만 \'꼭 추천한다\'는 18%에 그쳐, 강하게 권할 만한 차별점을 더 키워야 합니다.' }
+  ]}
+];
+
+// ---------- 렌더링 ----------
+const root = document.getElementById('report');
+const toText = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); };
+// Word 내보내기용: 문항별 결과를 표(머리글 + 행)로 정리
+function tableOf(cfg, res) {
+  if (cfg.type === 'single' || cfg.type === 'multi') {
+    const lm = cfg.labelMap || {};
+    return { head: ['보기', '응답 수', cfg.type === 'multi' ? '응답자 대비 비율' : '비율'],
+      rows: res.items.map(d => [lm[d.label] || d.label, String(d.count), pct(d.count, res.n) + '%']) };
+  }
+  if (cfg.type === 'score') {
+    return { head: ['항목', '1점', '2점', '3점', '4점', '5점', '평균'],
+      rows: res.map(r => [r.label, ...r.dist.map(String), r.mean.toFixed(2)]) };
+  }
+  return { head: ['주제', '응답자 수', '비율', cfg.mode === 'words' ? '나온 단어 (횟수)' : '주요 답변 (횟수)'],
+    rows: res.groups.map(g => [g.name, String(g.people), pct(g.people, res.n) + '%',
+      g.items.slice(0, cfg.mode === 'words' ? 8 : 3).map(([t, c]) => `${t} (${c})`).join(cfg.mode === 'words' ? ', ' : ' / ')]) };
+}
+const EXPORT_PARTS = [];
+PARTS.forEach(part => {
+  const sec = el('section', 'part'); sec.id = part.id;
+  sec.append(el('h2', '', part.title), el('p', 'desc', part.desc));
+  const xp = { title: part.title, desc: part.desc, qs: [] }; EXPORT_PARTS.push(xp);
+  part.qs.forEach(cfg => {
+    const card = el('div', 'q');
+    const i = colIndex(cfg.q);
+    const firstHead = cfg.type === 'score' ? gridCols(cfg.q)[0]?.h : HEAD[i];
+    const title = (HEAD[cfg.type === 'score' ? gridCols(cfg.q)[0].i : i] || cfg.q).replace(/\s*\[.*\]\s*$/, '');
+    card.append(el('h3', '', title));
+    let body, n, res;
+    if (cfg.type === 'single') {
+      res = countSingle(i, cfg.order); n = res.n;
+      body = cfg.chart === 'vbar' ? vbar(res) : cfg.chart === 'donut' ? donut(res, cfg.labelMap) :
+        cfg.chart === 'stack1' ? stack1(res, cfg.colors) : hbar(res);
+    } else if (cfg.type === 'multi') {
+      res = countMulti(i); n = res.n; body = hbar(res);
+    } else if (cfg.type === 'score') {
+      res = scoreRows(cfg.q); n = res[0] ? res[0].n : 0; body = likert(res);
+    } else {
+      res = groupText(i, cfg.themes, cfg.mode); n = res.n; body = textGroups(res, cfg.mode);
+    }
+    xp.qs.push({ title, meta: `${cfg.meta} · 응답 ${n}명`, table: tableOf(cfg, res), analysis: toText(cfg.text) });
+    card.append(el('p', 'meta', `${cfg.meta} · 응답 ${n}명`));
+    card.append(body);
+    const an = el('p', 'analysis'); an.innerHTML = cfg.text;   // 분석 문장은 이 파일에 직접 쓴 고정 텍스트
+    card.append(an);
+    sec.append(card);
+  });
+  root.append(sec);
+});
+
+// ---------- 응답자 그룹 ----------
+const SEGMENTS = [
+  { name: '노을 커플', color: 'var(--c1)', companions: ['연인·배우자'],
+    lead: '연인·배우자와 오는 30~40대. 제주를 여러 번 와 본 사람이 많고, 분위기만큼 가격도 꼼꼼히 봅니다.',
+    feature: '<b>노을 시간 욕조 예약 + 기념일 패키지</b> — 체크인 때 노을 시각에 맞춰 반신욕 시간을 고르고, 기념일 옵션을 가격과 함께 비교해 고를 수 있게 합니다.' },
+  { name: '함께 가는 가족', color: 'var(--c5)', companions: ['부모님과 함께', '가족 (아이 동반)'],
+    lead: '부모님이나 아이와 함께 오는 그룹. 예산이 가장 넉넉하고, 노을 시간에 맞춘 체크인을 가장 기대합니다.',
+    feature: '<b>동반자 맞춤 안내 + 노을 체크인 알림</b> — 아이·부모님 동반 가능 여부와 편의시설을 필터로 보여 주고, 노을 시각에 맞춘 도착 알림을 보냅니다.' },
+  { name: '혼자 쉬러 오는 여행자', color: 'var(--c3)', companions: ['혼자'],
+    lead: '혼자 쉬러 오는 그룹. 숙소를 고를 때 풍경을 가장 먼저 보고, 욕실·스파에서 보내는 시간을 가장 원합니다.',
+    feature: '<b>1인 요금 + 조용한 시간대 반신욕 예약</b> — 1인 숙박 요금을 따로 보여 주고, 사람이 적은 시간대의 욕실 이용을 앱에서 예약하게 합니다.' },
+  { name: '친구 여행', color: 'var(--c4)', companions: ['친구'],
+    lead: '친구와 함께 오는 그룹. 응답자가 3명뿐이라 경향은 참고만 해 주세요.',
+    feature: '<b>침실·침구 구성 안내</b> — 여럿이 묵을 때 필요한 침실 수와 침구 구성을 예약 전에 보여 줍니다.' }
+];
+function topOf(rows, i, multi) {
+  const m = new Map(); let n = 0;
+  rows.forEach(r => {
+    if (isBlank(r[i])) return; n++;
+    (multi ? String(r[i]).split(', ') : [String(r[i])]).forEach(v => m.set(v.trim(), (m.get(v.trim()) || 0) + 1));
+  });
+  const items = [...m].sort((a, b) => b[1] - a[1]);
+  return { n, items };
+}
+function fmtTop(res, k = 1, short = {}) {
+  if (!res.n) return null;
+  const best = res.items[0][1];
+  const tied = res.items.filter(d => d[1] === best);
+  const pick = tied.length > 1 ? tied : res.items.slice(0, k);
+  return pick.map(([l, c]) => `${short[l] || l} ${pct(c, res.n)}%`).join(tied.length > 1 ? ' / ' : ' · ')
+    + (tied.length > 1 ? ' (동률)' : '');
+}
+function hesitationTop(rows) {
+  const i = colIndex('Q15.'); const m = new Map(); let n = 0;
+  rows.forEach(r => {
+    if (isBlank(r[i])) return; n++;
+    const v = String(r[i]);
+    const t = THEMES.q15.find(t => t.keys.some(k => v.includes(k)));
+    const name = t ? t.name : '기타';
+    m.set(name, (m.get(name) || 0) + 1);
+  });
+  if (!n) return null;
+  const items = [...m].sort((a, b) => b[1] - a[1]);
+  const best = items[0][1], tied = items.filter(d => d[1] === best);
+  return tied.map(d => d[0]).join(' / ') + ` (답한 ${n}명 중 ${best}명${tied.length > 1 ? '씩' : ''})`;
+}
+const EXPORT_SEGMENTS = [];
+(function drawSegments() {
+  const iComp = colIndex('Q12.');
+  const groups = SEGMENTS.map(s => ({ ...s, rows: ROWS.filter(r => s.companions.includes(String(r[iComp]).trim())) }));
+  const share = document.getElementById('seg-share');
+  groups.forEach(g => {
+    if (!g.rows.length) return;
+    const d = el('div', LIGHT.has(g.color) ? 'light' : '', `${pct(g.rows.length, N)}%`);
+    d.style.width = (g.rows.length / N * 100) + '%'; d.style.background = g.color;
+    d.title = `${g.name}: ${g.rows.length}명`; share.append(d);
+  });
+  share.setAttribute('aria-label', '응답자 그룹별 비율: ' + groups.map(g => `${g.name} ${pct(g.rows.length, N)}%`).join(', '));
+  const lg = el('div', 'legend'); lg.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 16px';
+  groups.forEach(g => {
+    const it = el('div', 'it'), sw = el('span', 'sw'); sw.style.background = g.color;
+    it.append(sw, el('span', '', g.name), el('span', 'n', `${g.rows.length}명 · ${pct(g.rows.length, N)}%`)); lg.append(it);
+  });
+  share.after(lg);
+  const grid = document.getElementById('seg-grid');
+  groups.forEach(g => {
+    const n = g.rows.length; if (!n) return;
+    const card = el('div', 'grp');
+    const top = el('div', 'top'), h = el('h3'), dot = el('span', 'dot'); dot.style.background = g.color;
+    h.append(dot, document.createTextNode(g.name));
+    const sh = el('div', 'share', pct(n, N) + '%'); sh.append(el('small', '', `${n}명`));
+    top.append(h, sh); card.append(top, el('p', 'lead', g.lead));
+    const dl = el('dl'); const xrows = [];
+    const add = (label, value) => { dl.append(el('dt', '', label)); const dd = el('dd', value ? '' : 'na', value || '응답 없음'); dl.append(dd); xrows.push([label, dd]); return dd; };
+    EXPORT_SEGMENTS.push({ name: g.name, n, share: pct(n, N) + '%', lead: g.lead, feature: toText(g.feature), small: n < 5, rows: xrows });
+    add('동행', fmtTop(topOf(g.rows, iComp), 2));
+    add('연령', fmtTop(topOf(g.rows, colIndex('Q1.')), 2));
+    add('이동 수단', null).textContent = '설문 문항 없음';
+    add('제주 방문', fmtTop(topOf(g.rows, colIndex('Q2.')), 1));
+    add('1박 예산', fmtTop(topOf(g.rows, colIndex('Q14.')), 1));
+    add('가장 큰 불편', hesitationTop(g.rows));
+    add('가장 원하는 것', fmtTop(topOf(g.rows, colIndex('Q13.'), true), 1));
+    card.append(dl);
+    const f = el('div', 'feature'); f.innerHTML = '앱 기능 제안 · ' + g.feature;   // 이 파일에 직접 쓴 고정 문장
+    card.append(f);
+    if (n < 5) card.append(el('p', 'small-n', `응답자가 ${n}명뿐이라 비율은 참고용입니다.`));
+    grid.append(card);
+  });
+})();
+
+// ---------- 페르소나 ----------
+// 인물 설정은 가상(기획서 페르소나 A·B + 새 가족 페르소나 C), '설문 근거'는 해당 그룹 응답에서 계산합니다.
+const PERSONAS = [
+  { key: 'A', seg: 2, color: 'var(--c3)', name: '혼자 사색하는 1인', from: '기획서 페르소나 A',
+    fields: [
+      ['인물', '29세 직장인, 번아웃 직전'],
+      ['여행 이유', '알림과 업무에서 벗어나 혼자 조용히 나를 돌아보고 싶다'],
+      ['숙소 고르는 기준', '풍경이 좋은 곳, 혼자여도 어색하지 않은 공간'],
+      ['원하는 순간', '바다를 보며 반신욕을 하고, 노을을 혼자 바라보는 저녁'],
+      ['망설이는 점', '숙소 주변에 뭐가 있는지, 혼자 묵기에 가격이 괜찮은지 알 수 없다'],
+      ['앱에서 필요한 것', '1인 요금 표시, 조용한 시간대 반신욕 예약']
+    ], message: '“아무것도 하지 않아도 괜찮은 곳”' },
+  { key: 'B', seg: 0, color: 'var(--c1)', name: '노을을 함께 보는 커플', from: '기획서 페르소나 B',
+    fields: [
+      ['인물', '31세·30세 커플, 연애 3주년. 제주는 이미 여러 번 가 봤다'],
+      ['여행 이유', '관광지 대신 둘만의 조용한 기념일을 보내고 싶다'],
+      ['숙소 고르는 기준', '오션뷰와 노을, 분위기 — 그리고 납득할 수 있는 가격'],
+      ['원하는 순간', '욕조에 몸을 담그고 함께 노을을 보는 저녁'],
+      ['망설이는 점', '공항에서 얼마나 걸리는지, 근처에 저녁 먹을 곳이 있는지'],
+      ['앱에서 필요한 것', '노을 시간 욕조 예약, 기념일 패키지와 가격 비교, 주변 식당 지도']
+    ], message: '“우리의 하루가 노을로 끝나는 곳”' },
+  { key: 'C', seg: 1, color: 'var(--c5)', name: '부모님과 함께 가는 가족', from: '설문에서 새로 보인 그룹',
+    fields: [
+      ['인물', '34세 직장인, 부모님의 환갑을 맞아 처음으로 함께 가는 제주 여행'],
+      ['여행 이유', '부모님께 제주의 가장 좋은 저녁을 보여 드리고 싶다'],
+      ['숙소 고르는 기준', '모두가 편히 쉴 수 있는 공간이라면 예산을 더 쓸 수 있다'],
+      ['원하는 순간', '노을 시간에 맞춰 도착해 다 함께 마당에서 노을을 보는 순간'],
+      ['망설이는 점', '어르신·아이와 함께 묵어도 되는지, 공항과 주변 정보가 부족하다'],
+      ['앱에서 필요한 것', '동반자별 이용 안내 필터, 노을 체크인 알림, 넓은 객실 옵션']
+    ], message: '“가족 모두의 하루가 노을로 머무는 곳”' }
+];
+const EXPORT_PERSONAS = [];
+(function drawPersonas() {
+  const iComp = colIndex('Q12.');
+  const grid = document.getElementById('per-grid');
+  PERSONAS.forEach(p => {
+    const seg = SEGMENTS[p.seg];
+    const rows = ROWS.filter(r => seg.companions.includes(String(r[iComp]).trim()));
+    const top = (q, multi) => { const res = topOf(rows, colIndex(q), multi); return res.n ? `${res.items[0][0]} ${pct(res.items[0][1], res.n)}%` : '응답 없음'; };
+    const evidence = `설문 근거 · '${seg.name}' 그룹 ${rows.length}명(${pct(rows.length, N)}%): ` +
+      `연령 ${top('Q1.')}, 선택 기준 ${top('Q3.', true)}, 머물고 싶은 공간 ${top('Q9.')}, 기대 경험 ${top('Q13.', true)}, 1박 예산 ${top('Q14.')}`;
+    const card = el('div', 'per');
+    const who = el('div', 'who'), badge = el('div', 'badge', p.key); badge.style.background = p.color;
+    const nm = el('div'); nm.append(el('h3', '', `${p.key} · ${p.name}`), el('div', 'from', p.from));
+    who.append(badge, nm);
+    const dl = el('dl');
+    p.fields.forEach(([k, v]) => dl.append(el('dt', '', k), el('dd', '', v)));
+    card.append(who, dl, el('p', 'msg', p.message), el('p', 'evidence', evidence));
+    grid.append(card);
+    EXPORT_PERSONAS.push({ key: p.key, name: p.name, from: p.from, fields: p.fields, message: p.message, evidence });
+  });
+})();
+
+// PDF로 저장: 브라우저 인쇄 화면을 엽니다 (A4 크기는 @page 규칙이 정함). 파일 이름은 문서 제목을 따릅니다.
+document.getElementById('pdf-btn').addEventListener('click', () => window.print());
+
+// 상단 숫자
+document.getElementById('n-total').textContent = N;
+document.getElementById('k-n').textContent = N + '명';
+const rec = countSingle(colIndex('Q22.'), ORDER.q22);
+const recYes = rec.items.filter(d => d.label === '꼭 추천한다' || d.label === '추천하는 편이다').reduce((s, d) => s + d.count, 0);
+document.getElementById('k-rec').textContent = pct(recYes, rec.n) + '%';
+const q8 = scoreRows('Q8.').find(r => r.label.startsWith('욕실'));
+document.getElementById('k-best').textContent = q8 ? q8.mean.toFixed(2) : '—';
+const q4 = scoreRows('Q4.').find(r => r.label.startsWith('이름만'));
+document.getElementById('k-jeju').textContent = q4 ? q4.mean.toFixed(2) : '—';
+
+// ---------- Word 내보내기용 데이터 ----------
+// scripts/build_report_docx.ps1 이 이 JSON을 읽어 report.docx 를 만듭니다 (화면에는 보이지 않음).
+(function writeExport() {
+  const txt = s => (s || '').replace(/\s+/g, ' ').trim();
+  const q = sel => document.querySelector(sel);
+  const data = {
+    title: txt(q('h1').textContent),
+    sub: txt(q('header .sub').textContent),
+    notice: txt(q('.notice').textContent),
+    kpis: [...document.querySelectorAll('.kpi')].map(k => [txt(k.querySelector('.l').textContent), txt(k.querySelector('.v').textContent)]),
+    summary: [...document.querySelectorAll('.summary li')].map(li => ({ head: txt(li.querySelector('b').textContent), text: txt(li.textContent.replace(li.querySelector('b').textContent, '')) })),
+    insightsDesc: txt(q('#insights .desc').textContent),
+    insights: [...document.querySelectorAll('.ins')].map(d => {
+      const lines = d.querySelectorAll('.line span:not(.tag):not(.num)');
+      return { no: txt(d.querySelector('.no').textContent), title: txt(d.querySelector('h3').textContent),
+        evidence: txt(lines[0].textContent), app: txt(lines[lines.length - 1].textContent) };
+    }),
+    segmentsDesc: txt(q('#segments .desc').textContent),
+    segments: EXPORT_SEGMENTS.map(s => ({ ...s, rows: s.rows.map(([k, dd]) => [k, txt(dd.textContent)]) })),
+    segmentsNote: txt(q('.seg-note').textContent),
+    personasDesc: txt(q('#personas .desc').textContent),
+    personas: EXPORT_PERSONAS,
+    parts: EXPORT_PARTS,
+    footer: txt(q('footer').textContent)
+  };
+  const s = document.createElement('script'); s.type = 'application/json'; s.id = 'export-json';
+  s.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
+  document.body.append(s);
+})();
+</script>
+</body>
+</html>

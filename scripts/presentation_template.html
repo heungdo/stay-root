@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STAY ROOT에서 '오늘, 제주'까지 — 기획 여정 발표</title>
+<title>STAY ROOT · 노을이 머무는 집 — 기획 발표</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
@@ -58,54 +58,19 @@
   .tag.teal { background: var(--teal); } .tag.sun { background: var(--sun); } .tag.gray { background: #8f857b; } .tag.red { background: var(--red); } .tag.sea { background: var(--sea); }
   .pill { display: inline-block; font-size: 1cqw; padding: .2cqw .8cqw; border-radius: 99px; background: #efe6d8; color: var(--ink); margin: 0 .3cqw .3cqw 0; }
   img.cover { width: 100%; height: 100%; object-fit: cover; border-radius: 1cqw; display: block; }
-  .svgbox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  .svgbox svg { height: 100%; width: auto; max-width: 100%; border-radius: 1cqw; }
-  .svgbox.sea svg { background: #dcebf2; }
-  .svgbox.white svg { background: #fbfcfd; }
   a { color: var(--teal); }
 
   /* 테마 */
   .slide.dark { background: #1f2a30; color: #f4efe6; }
   .slide.dark .kicker { color: #ffb58a; }
   .slide.dark .muted, .slide.dark .lead { color: #c9d3d6; }
-  .slide.app { background: #f7f9fa; }
-  .slide.app .kicker { color: var(--teal); }
-  .slide.app .card { background: #fff; border-color: #e3e9ec; }
 
   /* 표지 */
   .cover-bg { position: absolute; inset: 0; background: url("images/stay-root-moodboard.jpg") center / cover; filter: saturate(.85); }
   .cover-shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(28,25,22,.92) 0%, rgba(28,25,22,.75) 48%, rgba(181,99,58,.35) 100%); }
 
-  /* 표 */
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 1cqw; overflow: hidden; }
-  th, td { padding: .8cqw 1.1cqw; border-bottom: 1px solid #ece4d8; text-align: left; vertical-align: top; }
-  thead th { background: #efe6d8; font-size: 1.2cqw; }
-
-  /* 막대 */
-  .bar { display: grid; grid-template-columns: 9cqw 1fr 9cqw; align-items: center; gap: 1cqw; margin-bottom: 1.1cqw; font-size: 1.35cqw; }
-  .bar .track { height: 2.2cqw; background: #ece4d8; border-radius: 99px; overflow: hidden; }
-  .bar .fill { height: 100%; border-radius: 99px; background: var(--sun); transform-origin: left; animation: grow 1.2s ease-out both; }
-  @keyframes grow { from { transform: scaleX(0); } }
-
   /* 색 */
   .sw { border-radius: .8cqw; height: 6cqw; display: flex; align-items: flex-end; padding: .6cqw .8cqw; font-size: 1cqw; }
-
-  /* flow.html 그림의 움직임 */
-  .march { animation: march 1.6s linear infinite; }
-  @keyframes march { to { stroke-dashoffset: -22; } }
-  .halo { transform-box: fill-box; transform-origin: center; animation: halo 3.2s ease-in-out infinite; }
-  @keyframes halo { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.04); opacity: .55; } }
-  .flow { stroke-dasharray: 2 14; animation: flow 1.2s linear infinite; }
-  @keyframes flow { to { stroke-dashoffset: -16; } }
-  .glint { animation: glint 3s ease-in-out infinite; }
-  @keyframes glint { 0%, 100% { opacity: .15; } 50% { opacity: .8; } }
-  .glow { transform-box: fill-box; transform-origin: center; animation: glow 4s ease-in-out infinite; }
-  @keyframes glow { 0%, 100% { transform: scale(.92); opacity: .55; } 50% { transform: scale(1.08); opacity: .95; } }
-  .warn { animation: warn 2.4s ease-in-out infinite; }
-  @keyframes warn { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .35; } }
-  .rain { animation: rain 1.1s linear infinite; }
-  @keyframes rain { from { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(10px); opacity: 0; } }
-  .static-sun { display: none; }
 
   /* 등장 효과 (발표 모드에서만) */
   .deck .slide.active .rise { animation: rise .6s ease-out both; }
@@ -117,8 +82,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; }
-    .moving-sun { display: none; }
-    .static-sun { display: inline; }
   }
 
   /* 발표 모드 (스크립트가 켜짐): 한 장씩 */
@@ -150,9 +113,9 @@
 <section class="slide dark" aria-label="표지">
   <div class="cover-bg"></div><div class="cover-shade"></div>
   <div class="inner" style="justify-content:center;">
-    <p class="kicker rise">제주 AI 부트캠프 3기 · 기획 여정</p>
-    <h1 class="rise">STAY ROOT에서<br>'오늘, 제주'까지</h1>
-    <p class="lead rise" style="margin-top:2cqw;max-width:52cqw;">숙소 컨셉 → 설문과 리포트 → 여행 도우미 앱 기획 → 메뉴·이용 흐름 설계 → Git으로 기록하고 공유하기</p>
+    <p class="kicker rise">제주 AI 부트캠프 3기 · 제주 스테이 기획</p>
+    <h1 class="rise">STAY ROOT<br>노을이 머무는 집</h1>
+    <p class="lead rise" style="margin-top:2cqw;max-width:52cqw;">숙소 컨셉 → 공간과 소재 → 설문과 리포트 → 인사이트 → Git으로 기록하고 공유하기</p>
     <p class="rise" style="margin-top:3cqw;font-size:1.3cqw;">양승조 · 2026. 12</p>
   </div>
 </section>
@@ -162,14 +125,12 @@
   <div class="inner">
     <p class="kicker">Contents</p>
     <h2>이번 발표에서 보여 드릴 것</h2>
-    <div class="grid5 grow" style="align-content:center;">
-      <div class="card rise"><div class="num">01</div><h3>STAY ROOT</h3><p class="muted">땅에서 온 재료로 짓는 제주 스테이 컨셉</p></div>
-      <div class="card rise"><div class="num">02</div><h3>설문과 리포트</h3><p class="muted">22문항 설문, 가상 응답 50건, 인사이트 5가지</p></div>
-      <div class="card rise"><div class="num">03</div><h3>'오늘, 제주'</h3><p class="muted">설문에서 찾은 불편으로 기획한 여행 도우미 앱</p></div>
-      <div class="card rise"><div class="num">04</div><h3>메뉴와 흐름</h3><p class="muted">메뉴 구조도, 비 오는 날 이용 흐름, 화면 5개</p></div>
-      <div class="card rise"><div class="num">05</div><h3>Git · GitHub</h3><p class="muted">모든 과정을 커밋으로 남기고 웹으로 공유</p></div>
+    <div class="grid3 grow" style="align-content:center;">
+      <div class="card rise"><div class="num">01</div><h3>STAY ROOT</h3><p class="muted">땅에서 온 재료로 짓는 제주 스테이 컨셉, 세 가지 원칙과 네 공간, 여섯 가지 색</p></div>
+      <div class="card rise"><div class="num">02</div><h3>설문과 리포트</h3><p class="muted">22문항 설문, 가상 응답 50건, 핵심 숫자와 인사이트 5가지</p></div>
+      <div class="card rise"><div class="num">03</div><h3>Git · GitHub</h3><p class="muted">모든 과정을 커밋으로 남기고 웹으로 공유</p></div>
     </div>
-    <div class="foot"><span>STAY ROOT → 오늘, 제주</span><span>2</span></div>
+    <div class="foot"><span>STAY ROOT · 노을이 머무는 집</span><span>2</span></div>
   </div>
 </section>
 
@@ -289,326 +250,52 @@
       <div class="card rise hl"><div class="num" style="color:var(--sun);">④</div><h3>막는 건 정보 부족</h3><p class="muted small">위치·주변 39%, 가격·후기 26%, 아이 동반 22%</p></div>
       <div class="card rise"><div class="num">⑤</div><h3>숏폼과 로컬 정보</h3><p class="muted small">숏폼 4.18점, 릴스 46%, 로컬 생활 정보 59%</p></div>
     </div>
-    <p class="lead" style="text-align:center;">④번이 다음 기획의 출발점이 됩니다 — <b style="color:var(--ink);">여행자를 막는 건 장소가 아니라 정보</b></p>
+    <p class="lead" style="text-align:center;">④번이 다음 보완의 출발점입니다 — <b style="color:var(--ink);">예약을 막는 건 숙소가 아니라 정보</b></p>
     <div class="foot"><span>02 설문과 리포트</span><span>8</span></div>
   </div>
 </section>
 
-<!-- 9. 피벗: 오늘, 제주 -->
-<section class="slide dark" aria-label="오늘, 제주 소개">
-  <div class="inner" style="justify-content:center;">
-    <p class="kicker">03 · 오늘, 제주</p>
-    <h1 class="rise" style="font-size:5cqw;">오늘, 제주</h1>
-    <p class="lead rise" style="font-size:2cqw;margin:1.2cqw 0 2.6cqw;color:#f4efe6;">지금 내 위치와 오늘 날씨에 맞춰,<br>제주 여행의 다음 한 걸음을 알려 주는 여행 도우미</p>
-    <div class="grid3 rise" style="max-width:86cqw;">
-      <div class="card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>왜 만들었나</h3><p style="color:#c9d3d6;">숙소 설문에서 망설이는 이유 1위가 <b style="color:#ffb58a;">위치·주변 정보 부족 39%</b>였습니다.</p></div>
-      <div class="card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>핵심 약속</h3><p style="color:#c9d3d6;">여러 앱을 오가지 않고 한 화면에서 "지금 어디로, 어떻게 갈지" 정하기</p></div>
-      <div class="card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>원칙</h3><p style="color:#c9d3d6;">여행 전 완벽한 계획보다 <b style="color:#ffb58a;">여행 중 다음 행동</b>을 빨리 정하게 돕기</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 10. 대상 그룹 -->
-<section class="slide app" aria-label="대상 그룹">
-  <div class="inner">
-    <p class="kicker">03 · Target</p>
-    <h2>함께 오는 30대 재방문객이 중심입니다</h2>
-    <div class="grid2 grow" style="grid-template-columns:1.3fr 1fr;gap:3cqw;align-items:center;">
-      <div>
-        <div class="bar"><span><b>커플</b></span><div class="track"><div class="fill" style="width:54%;"></div></div><span>54% · 27명</span></div>
-        <div class="bar"><span><b>가족</b></span><div class="track"><div class="fill" style="width:22%;background:var(--teal);"></div></div><span>22% · 11명</span></div>
-        <div class="bar"><span><b>혼자</b></span><div class="track"><div class="fill" style="width:18%;background:#7aa9ae;"></div></div><span>18% · 9명</span></div>
-        <div class="bar muted"><span>친구</span><div class="track"><div class="fill" style="width:6%;background:#b9b0a6;"></div></div><span>6% · 3명 (제외)</span></div>
-        <p class="small muted" style="margin-top:1cqw;">함께 가는 사람(Q12)으로 나눈 그룹. 세 그룹이 94%</p>
-      </div>
-      <div class="card">
-        <h3>그래서 이렇게 정했습니다</h3>
-        <ul>
-          <li>응답자의 <b>88%가 제주에 숙박해 본 사람</b>(3번 이상 46%)</li>
-          <li>처음 가는 사람용 기본 안내보다 <b>다시 가는 사람에게 새로운 정보</b></li>
-          <li>주 대상: 커플·가족 / 보조 대상: 혼자</li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot"><span>03 오늘, 제주</span><span>10</span></div>
-  </div>
-</section>
-
-<!-- 11. 문제 -->
-<section class="slide app" aria-label="여행자의 문제">
-  <div class="inner">
-    <p class="kicker">03 · Problems</p>
-    <h2>여행자를 망설이게 하는 다섯 가지 문제</h2>
-    <div class="grid5 grow" style="align-content:center;">
-      <div class="card rise hl"><div class="num" style="color:var(--sun);">39%</div><h3>주변 정보가 부족하다</h3><p class="muted small">공항 거리, 근처 식당·편의시설을 미리 알기 어렵다</p></div>
-      <div class="card rise"><div class="num" style="color:var(--teal);">22%</div><h3>동반자와 가도 될지 모른다</h3><p class="muted small">아이·부모님에게 맞는 곳인지 정보가 없다</p></div>
-      <div class="card rise"><div class="num" style="color:var(--teal);">26%</div><h3>정보를 믿기 어렵다</h3><p class="muted small">가격과 후기를 믿기 어려워 결정을 미룬다</p></div>
-      <div class="card rise"><div class="num" style="color:var(--teal);">13%</div><h3>날씨가 일정을 바꾼다</h3><p class="muted small">흐린 날엔 기대한 노을을 못 본다</p></div>
-      <div class="card rise dash"><div class="num" style="color:#a99b8c;">?</div><h3>이동이 계획대로 안 된다</h3><p class="muted small">이동 수단 문항이 없어 가설로 남김 → 앱 설문지로 확인</p></div>
-    </div>
-    <div class="foot"><span>03 오늘, 제주</span><span>11</span></div>
-  </div>
-</section>
-
-<!-- 12. 페르소나 -->
-<section class="slide app" aria-label="페르소나 3명">
-  <div class="inner">
-    <p class="kicker">03 · Personas</p>
-    <h2>대표 그룹마다 한 명씩, 페르소나 3명</h2>
-    <div class="grid3 grow">
-      <div class="card rise hl">
-        <p><span class="tag sun">핵심</span><span class="tag sea">커플 54%</span></p>
-        <h3>A. 한서윤 · 34 · 마케터</h3>
-        <p class="small muted">남편과 네 번째 제주, 2박 3일</p>
-        <p class="small"><b>불편한 순간</b> 체크인 후 근처 식당을 30분 찾다 노을을 놓침</p>
-        <p class="small"><b>바라는 것</b> 숙소 주변 정보, 처음 가 보는 곳, 노을 시각</p>
-        <p class="small muted">근거: 3번 이상 방문 59%, Q15 위치·주변 1위</p>
-      </div>
-      <div class="card rise">
-        <p><span class="tag teal">가족 22%</span></p>
-        <h3>B. 김도윤 · 37 · 회사원</h3>
-        <p class="small muted">부모님·일곱 살 딸과 3대 여행, 3박 4일</p>
-        <p class="small"><b>불편한 순간</b> 30분 운전해 간 노을 카페가 계단 많은 노키즈존</p>
-        <p class="small"><b>바라는 것</b> 동반자 필터, 노을 시간에 맞춘 일정</p>
-        <p class="small muted">근거: 노을 체크인 64%, 25만 원 이상 73%</p>
-      </div>
-      <div class="card rise">
-        <p><span class="tag gray">혼자 18%</span></p>
-        <h3>C. 윤하늘 · 31 · 일러스트레이터</h3>
-        <p class="small muted">마감 끝내고 혼자 3박 4일 쉬러</p>
-        <p class="small"><b>불편한 순간</b> 공항에서 먼 숙소, 가격이 안 적힌 식당</p>
-        <p class="small"><b>바라는 것</b> 조용한 풍경, 믿을 수 있는 가격 정보</p>
-        <p class="small muted">근거: 풍경·전망 67%, 가격·공항 거리 걱정</p>
-      </div>
-    </div>
-    <div class="foot"><span>03 오늘, 제주 · 인물 설정은 가상, 숫자만 응답에서</span><span>12</span></div>
-  </div>
-</section>
-
-<!-- 13. 기능 후보 10 -->
-<section class="slide app" aria-label="기능 후보 10개">
-  <div class="inner">
-    <p class="kicker">03 · Feature Candidates</p>
-    <h2>인사이트와 페르소나에서 뽑은 기능 후보 10개</h2>
-    <div class="grid5 grow" style="grid-template-rows:1fr 1fr;">
-      <div class="card"><h3>1. 주변 정보 지도</h3><p class="small muted">인사이트 ④ · A C</p></div>
-      <div class="card"><h3>2. 동반자 맞춤 필터</h3><p class="small muted">④ · B C</p></div>
-      <div class="card"><h3>3. 노을 시각 알림</h3><p class="small muted">① · A B</p></div>
-      <div class="card"><h3>4. 흐린 날 대안 추천</h3><p class="small muted">①④ · A B</p></div>
-      <div class="card"><h3>5. 가격·정보 확인일</h3><p class="small muted">④ · C A</p></div>
-      <div class="card"><h3>6. 처음 가 보는 곳 추천</h3><p class="small muted">⑤ · A</p></div>
-      <div class="card"><h3>7. 로컬 가이드 탭</h3><p class="small muted">⑤ · B A</p></div>
-      <div class="card"><h3>8. 15초 숏폼 피드</h3><p class="small muted">⑤ · A</p></div>
-      <div class="card"><h3>9. 동반자 맞춤 하루 일정</h3><p class="small muted">①④ · B</p></div>
-      <div class="card"><h3>10. 장소 한 줄 이야기 카드</h3><p class="small muted">②③ · C A</p></div>
-    </div>
-    <div class="foot"><span>03 오늘, 제주 · 기능마다 인사이트 번호와 페르소나를 근거로</span><span>13</span></div>
-  </div>
-</section>
-
-<!-- 14. 우선순위 -->
-<section class="slide app" aria-label="기능 우선순위">
-  <div class="inner">
-    <p class="kicker">03 · Priority</p>
-    <h2>핵심 페르소나 A에게 가장 중요한 것부터</h2>
-    <div class="grid3 grow" style="grid-template-columns:1.25fr 1fr 1fr;">
-      <div class="card hl rise">
-        <h3><span class="tag sun">꼭 필요</span>4개</h3>
-        <ul>
-          <li><b>1. 주변 정보 지도</b> — A의 가장 불편한 순간</li>
-          <li><b>3. 노을 시각 알림</b> — A의 여행 목적</li>
-          <li><b>6. 처음 가 보는 곳</b> — 재방문자 59%</li>
-          <li><b>2. 동반자 맞춤 필터</b> — 두 번째 주 대상 B</li>
-        </ul>
-      </div>
-      <div class="card dash rise">
-        <h3><span class="tag teal">있으면 좋음</span>3개</h3>
-        <ul class="muted"><li>5. 가격·정보 확인일</li><li>4. 흐린 날 대안</li><li>7. 로컬 가이드 탭</li></ul>
-        <p class="small muted" style="margin-top:.8cqw;">출시 직후 첫 업데이트 후보</p>
-      </div>
-      <div class="card rise" style="opacity:.8;">
-        <h3><span class="tag gray">나중에</span>3개</h3>
-        <ul class="muted"><li>8. 숏폼 피드 — 제작비 큼</li><li>9. 하루 일정 — 이동 수단 미확인</li><li>10. 이야기 카드 — 근거 간접</li></ul>
-      </div>
-    </div>
-    <div class="foot"><span>03 오늘, 제주 · docs/기능목록.md</span><span>14</span></div>
-  </div>
-</section>
-
-<!-- 15. 두 안 비교 -->
-<section class="slide app" aria-label="메뉴 구조 두 안 비교">
-  <div class="inner">
-    <p class="kicker">04 · Menu Structure</p>
-    <h2>메뉴 구조 두 가지 안을 그려 비교했습니다</h2>
-    <div class="grid2 grow">
-      <div class="card rise">
-        <h3><span class="tag teal">안 A</span>탭형 — 제주 섬 지도</h3>
-        <p class="small muted">홈 · 주변 지도 · 발견, 하단 탭 3개</p>
-        <p class="small"><b>장점</b> 기능이 늘 같은 자리라 찾기 쉬움, 익숙한 구조, 기능이 늘어도 버팀</p>
-        <p class="small"><b>단점</b> "지금 뭘 할지" 정하려면 탭을 오감, 시간 흐름이 안 보임</p>
-      </div>
-      <div class="card rise">
-        <h3><span class="tag sun">안 B</span>타임라인형 — 해가 지나가는 길</h3>
-        <p class="small muted">탭 없이 홈 한 화면, 아침 → 낮 → 노을 → 밤</p>
-        <p class="small"><b>장점</b> 열자마자 지금 시간에 맞는 카드, 노을이 자연스럽게 강조, 만들기 쉬움</p>
-        <p class="small"><b>단점</b> 지도만 보고 싶을 때 찾기 어려움, 시간대에 안 맞는 기능은 자리가 애매</p>
-      </div>
-    </div>
-    <div class="card" style="background:#fff8f3;border-color:#f3d3c1;"><p style="margin:0;"><b>결론:</b> B의 타임라인을 A의 홈 탭 안에 넣어, 두 안의 단점을 서로 메우기로 했습니다.</p></div>
-    <div class="foot"><span>04 메뉴와 흐름 · flow.html</span><span>15</span></div>
-  </div>
-</section>
-
-<!-- 16. 최종안 -->
-<section class="slide app" aria-label="메뉴 구조 최종안">
-  <div class="inner" style="padding-bottom:3.6cqw;">
-    <p class="kicker">04 · Final Menu</p>
-    <h2 style="margin-bottom:1cqw;">최종안 — 섬 지도 위의 탭, 홈은 오늘 하루 타임라인</h2>
-    <div class="svgbox sea">
-<!--SVG:final-->
-    </div>
-    <div class="foot" style="bottom:1.2cqw;"><span>04 메뉴와 흐름 · 실선 꼭 필요, 점선 있으면 좋음</span><span>16</span></div>
-  </div>
-</section>
-
-<!-- 17. 이용 흐름도 -->
-<section class="slide app" aria-label="비 오는 날 이용 흐름도">
-  <div class="inner" style="padding-bottom:3.6cqw;">
-    <p class="kicker">04 · User Flow</p>
-    <h2 style="margin-bottom:1cqw;">둘째 날 아침, 비가 온다 — 한서윤이 일정을 정하기까지</h2>
-    <div class="svgbox white">
-<!--SVG:userflow-->
-    </div>
-    <div class="foot" style="bottom:1.2cqw;"><span>04 메뉴와 흐름 · 빨간색은 헤맬 만한 지점</span><span>17</span></div>
-  </div>
-</section>
-
-<!-- 18. 헤맴 지점 -->
-<section class="slide app" aria-label="헤맬 만한 지점과 개선">
-  <div class="inner">
-    <p class="kicker">04 · Pain Points</p>
-    <h2>흐름을 따라가 보니 네 군데서 막혔습니다</h2>
-    <table class="grow" style="flex:none;">
-      <thead><tr><th style="width:22%;">헤맬 만한 지점</th><th>왜 헤매나</th><th style="width:36%;">화면 요소 하나로 풀기</th></tr></thead>
-      <tbody>
-        <tr><td><span class="tag red">1</span><b>홈 · 흐린 날</b></td><td>흐린 날 대안이 '있으면 좋음'이라 1차에 없으면 다음 행동이 안 보임</td><td>비 올 때 홈에 <b>"실내 장소 보기"</b> 버튼</td></tr>
-        <tr><td><span class="tag red">2</span><b>발견 탭</b></td><td>실내와 야외가 섞여 있어 하나씩 열어 봐야 함</td><td>카드마다 <b>실내·야외 표시</b>, 비 오면 실내 먼저</td></tr>
-        <tr><td><span class="tag red">3</span><b>장소 상세</b></td><td>영업 여부 확인은 2차 기능이라 헛걸음할 수 있음</td><td><b>오늘 영업 시간과 정보 확인일</b>만 먼저</td></tr>
-        <tr><td><span class="tag red">4</span><b>일정에 추가</b></td><td>탭과 타임라인을 합치며 새로 생긴 단계, 버튼 위치가 정해지지 않음</td><td>장소 상세 맨 아래 <b>"오늘 일정에 넣기"</b> 고정 버튼</td></tr>
-      </tbody>
-    </table>
-    <p class="lead" style="margin-top:1.6cqw;">큰 기능을 앞당기지 않고, 화면 요소 네 개로 비 오는 아침 시나리오를 끝까지 이어 갑니다.</p>
-    <div class="foot"><span>04 메뉴와 흐름</span><span>18</span></div>
-  </div>
-</section>
-
-<!-- 19. 화면 목록 -->
-<section class="slide app" aria-label="처음 만들 화면 5개">
-  <div class="inner">
-    <p class="kicker">04 · Screens</p>
-    <h2>처음 만들 화면 5개</h2>
-    <div class="grid5 grow">
-      <div class="card rise"><span class="tag sun">1</span><h3 style="margin-top:.6cqw;">첫 실행 · 동반자 선택</h3><p class="small muted">누구와 왔는지 한 번만 묻기</p><p class="small">동반 유형 4개, 여행 날짜, 시작하기</p><p class="small" style="color:var(--teal);">→ 홈</p></div>
-      <div class="card rise hl"><span class="tag sun">2</span><h3 style="margin-top:.6cqw;">홈 · 오늘 하루</h3><p class="small muted">지금 할 일을 시간 흐름으로</p><p class="small">날씨 띠, 노을 카드, 시간대 카드, 내 일정, <b style="color:var(--red);">실내 장소 보기</b></p><p class="small" style="color:var(--teal);">→ 지도 · 발견 · 상세</p></div>
-      <div class="card rise"><span class="tag teal">3</span><h3 style="margin-top:.6cqw;">주변 지도</h3><p class="small muted">근처에서 갈 곳 찾기</p><p class="small">기준점 전환(숙소·지금·공항), 이동 시간 핀, 종류 칩</p><p class="small" style="color:var(--teal);">→ 장소 상세</p></div>
-      <div class="card rise"><span class="tag teal">4</span><h3 style="margin-top:.6cqw;">발견</h3><p class="small muted">처음 가 보는 곳 고르기</p><p class="small">추천 카드, "가 봤어요", <b style="color:var(--red);">실내·야외 표시</b></p><p class="small" style="color:var(--teal);">→ 장소 상세</p></div>
-      <div class="card rise"><span class="tag teal">5</span><h3 style="margin-top:.6cqw;">장소 상세</h3><p class="small muted">갈지 정하고 일정에 넣기</p><p class="small">이동 시간, 동반 가능 여부, <b style="color:var(--red);">영업 시간</b>, <b style="color:var(--red);">일정에 넣기 버튼</b></p><p class="small" style="color:var(--teal);">→ 홈</p></div>
-    </div>
-    <div class="foot"><span>04 메뉴와 흐름 · docs/화면목록.md · 빨간 글씨는 헤맴 지점을 푼 요소</span><span>19</span></div>
-  </div>
-</section>
-
-<!-- 20. Git 실습 -->
-<section class="slide" aria-label="Git 실습">
-  <div class="inner">
-    <p class="kicker">05 · Git Practice</p>
-    <h2>Git 실습 — 제주 오름 소개 글로 버전 관리 익히기</h2>
-    <div class="grid2 grow" style="grid-template-columns:1.25fr 1fr;gap:2.6cqw;">
-      <svg viewBox="0 0 640 360" role="img" aria-label="jeju-oreum 저장소의 커밋 그래프: main에서 할망-이야기 브랜치가 갈라졌다가 충돌을 해결하며 다시 합쳐짐" style="width:100%;height:100%;">
-        <g font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13">
-          <line x1="40" y1="200" x2="600" y2="200" stroke="#2f7f86" stroke-width="4"/>
-          <path d="M 250 200 C 290 200 290 110 330 110 L 400 110 C 440 110 440 200 470 200" fill="none" stroke="#e8794a" stroke-width="4"/>
-          <g fill="#fff" stroke="#2f7f86" stroke-width="3">
-            <circle cx="60" cy="200" r="11"/><circle cx="150" cy="200" r="11"/><circle cx="250" cy="200" r="11"/>
-            <circle cx="380" cy="200" r="11"/><circle cx="470" cy="200" r="13"/><circle cx="570" cy="200" r="11"/>
-          </g>
-          <circle cx="365" cy="110" r="11" fill="#fff" stroke="#e8794a" stroke-width="3"/>
-          <g fill="#2f2925" text-anchor="middle">
-            <text x="60" y="235">오름 3곳 소개</text>
-            <text x="150" y="255">오름 2곳 추가</text>
-            <text x="250" y="235">사실 확인 후 수정</text>
-            <text x="380" y="255">아부오름 추가</text>
-            <text x="470" y="235" font-weight="700">브랜치 병합</text>
-            <text x="570" y="255">데이터 파일 추가</text>
-            <text x="365" y="88" fill="#b5532a" font-weight="700">할망 말투</text>
-          </g>
-          <text x="40" y="180" fill="#2f7f86" font-weight="700">main</text>
-          <text x="300" y="140" fill="#e8794a" font-weight="700">할망-이야기</text>
-          <rect x="420" y="282" width="110" height="26" rx="13" fill="#fdecea" stroke="#d6453d"/>
-          <text x="475" y="300" text-anchor="middle" fill="#d6453d" font-weight="700">충돌 직접 해결</text>
-          <line x1="470" y1="214" x2="472" y2="282" stroke="#d6453d" stroke-dasharray="4 4"/>
-        </g>
-      </svg>
-      <div style="display:flex;flex-direction:column;justify-content:center;">
-        <ul>
-          <li>Git 설치, 이름·이메일 설정, <b>git init</b></li>
-          <li>add · commit · diff · log로 <b>저장과 비교</b></li>
-          <li>커밋 안 한 변경은 <b>restore</b>로 되돌리기</li>
-          <li><b>branch</b>로 할망 말투 버전 따로 만들기</li>
-          <li><b>merge</b> 중 충돌을 양쪽 내용 살려 해결</li>
-          <li>GitHub CLI로 공개 저장소 만들고 <b>push</b></li>
-        </ul>
-        <p class="small muted" style="margin-top:1.2cqw;">결과물: 제주_오름.md(오름 6곳) · oreums.json(화면용 데이터)</p>
-      </div>
-    </div>
-    <div class="foot"><span>05 Git · GitHub · github.com/heungdo/jeju-oreum</span><span>20</span></div>
-  </div>
-</section>
-
-<!-- 21. 기획 기록 -->
+<!-- 9. 기획 기록 -->
 <section class="slide" aria-label="기획 저장소의 기록">
   <div class="inner">
-    <p class="kicker">05 · History</p>
+    <p class="kicker">03 · History</p>
     <h2>기획의 모든 단계가 커밋으로 남아 있습니다</h2>
     <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:.9cqw;">
       <div class="row" style="align-items:center;"><span class="tag" style="min-width:9cqw;text-align:center;">STAY ROOT</span><p style="margin:0;">공간·소재 컨셉 덱 → PPTX 생성 스크립트 → 로고</p></div>
       <div class="row" style="align-items:center;"><span class="tag" style="min-width:9cqw;text-align:center;">설문</span><p style="margin:0;">구글폼 앱스 스크립트 → 가상 응답 CSV → 리포트(HTML·Word·Excel) → 웹 공개</p></div>
-      <div class="row" style="align-items:center;"><span class="tag teal" style="min-width:9cqw;text-align:center;">앱 기획</span><p style="margin:0;">기획서·설문지 → 페르소나 → 기능 후보 10 → 기능 우선순위</p></div>
-      <div class="row" style="align-items:center;"><span class="tag sun" style="min-width:9cqw;text-align:center;">설계</span><p style="margin:0;">메뉴 구조도 두 안 → 최종안 → 비 오는 날 이용 흐름도 → 화면 목록 5개</p></div>
-      <div class="row" style="align-items:center;"><span class="tag sea" style="min-width:9cqw;text-align:center;">발표</span><p style="margin:0;">이 HTML 발표자료 — 메뉴·흐름 그림은 flow.html에서 그대로 가져와 빌드</p></div>
+      <div class="row" style="align-items:center;"><span class="tag teal" style="min-width:9cqw;text-align:center;">분석</span><p style="margin:0;">인사이트 5가지 → 응답자 그룹 4개 → 페르소나 3명 → PDF·Word·Excel 내보내기</p></div>
+      <div class="row" style="align-items:center;"><span class="tag sea" style="min-width:9cqw;text-align:center;">발표</span><p style="margin:0;">이 HTML 발표자료 — 템플릿을 스크립트로 빌드해 웹에 공개</p></div>
     </div>
     <p class="muted small">작업을 마칠 때마다 한국어 제목으로 바로 커밋하고, GitHub에 푸시해 공유했습니다.</p>
-    <div class="foot"><span>05 Git · GitHub · github.com/heungdo/stay-root</span><span>21</span></div>
+    <div class="foot"><span>03 Git · GitHub · github.com/heungdo/stay-root</span><span>9</span></div>
   </div>
 </section>
 
-<!-- 22. 링크 -->
-<section class="slide app" aria-label="웹으로 보는 결과물">
+<!-- 10. 링크 -->
+<section class="slide" aria-label="웹으로 보는 결과물">
   <div class="inner">
-    <p class="kicker">05 · Links</p>
+    <p class="kicker">03 · Links</p>
     <h2>웹에서 바로 볼 수 있는 결과물</h2>
     <div class="grid2 grow" style="align-content:center;">
       <div class="card"><h3>발표자료 (이 페이지)</h3><p class="small"><a href="https://heungdo.github.io/stay-root/presentation.html">heungdo.github.io/stay-root/presentation.html</a></p></div>
       <div class="card"><h3>STAY ROOT 설문 리포트</h3><p class="small"><a href="https://heungdo.github.io/stay-root/report.html">heungdo.github.io/stay-root/report.html</a><br>받기: <a href="https://heungdo.github.io/stay-root/report.docx">Word 리포트</a> · <a href="https://heungdo.github.io/stay-root/report.xlsx">Excel 집계</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLScpgP77Ij7p5JHg-SAjnUi21VgV21ibyT3TBq5coc7cn0hwnA/viewform">설문 페이지</a></p></div>
-      <div class="card"><h3>메뉴 구조도 · 이용 흐름도</h3><p class="small"><a href="https://heungdo.github.io/stay-root/flow.html">heungdo.github.io/stay-root/flow.html</a></p></div>
-      <div class="card"><h3>기획 문서 (페르소나·기능·화면)</h3><p class="small"><a href="https://github.com/heungdo/stay-root/tree/main/docs">github.com/heungdo/stay-root/tree/main/docs</a></p></div>
+      <div class="card"><h3>공간·소재 컨셉 덱 (PowerPoint)</h3><p class="small"><a href="https://github.com/heungdo/stay-root/blob/main/STAY_ROOT_%EA%B8%B0%ED%9A%8D%EB%B0%9C%ED%91%9C.pptx">github.com/heungdo/stay-root · STAY_ROOT_기획발표.pptx</a></p></div>
       <div class="card"><h3>기획 저장소 전체</h3><p class="small"><a href="https://github.com/heungdo/stay-root">github.com/heungdo/stay-root</a></p></div>
-      <div class="card"><h3>Git 실습 (제주 오름)</h3><p class="small"><a href="https://github.com/heungdo/jeju-oreum">github.com/heungdo/jeju-oreum</a></p></div>
     </div>
-    <div class="foot"><span>05 Git · GitHub</span><span>22</span></div>
+    <div class="foot"><span>03 Git · GitHub</span><span>10</span></div>
   </div>
 </section>
 
-<!-- 23. 다음 단계 -->
+<!-- 11. 다음 단계 -->
 <section class="slide dark" aria-label="다음 단계와 마무리">
   <div class="inner" style="justify-content:center;">
     <p class="kicker">Next</p>
     <h2 style="font-size:3.4cqw;">다음 단계</h2>
     <div class="grid4" style="margin:1cqw 0 3.4cqw;">
-      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>실제 설문</h3><p class="small" style="color:#c9d3d6;">앱 설문지 10문항으로 진짜 응답 모으기</p></div>
-      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>이동 수단 확인</h3><p class="small" style="color:#c9d3d6;">렌터카·대중교통 비율로 지도와 일정 기능 다시 판단</p></div>
-      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>와이어프레임</h3><p class="small" style="color:#c9d3d6;">화면 5개를 흑백 배치도로 그리기</p></div>
-      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>사용자 테스트</h3><p class="small" style="color:#c9d3d6;">비 오는 아침 시나리오로 헤맴 지점이 풀렸는지 확인</p></div>
+      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>이름과 부제</h3><p class="small" style="color:#c9d3d6;">'STAY ROOT · 노을이 머무는 집, 제주'처럼 지명과 부제를 함께 쓰기</p></div>
+      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>노을 장면 이미지</h3><p class="small" style="color:#c9d3d6;">가장 보고 싶은 장면(노을 테라스 62%)을 다음 제작 1순위로</p></div>
+      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>예약 정보 보강</h3><p class="small" style="color:#c9d3d6;">공항 거리·주변 식당·동반 가능 여부를 예약 페이지에</p></div>
+      <div class="card rise" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#f4efe6;"><h3>실제 설문</h3><p class="small" style="color:#c9d3d6;">가상 응답 대신 진짜 응답으로 같은 리포트 다시 만들기</p></div>
     </div>
     <h1 class="rise" style="font-size:4cqw;">감사합니다</h1>
     <p class="muted" style="margin-top:.8cqw;">← → 키 또는 화면 좌우 클릭으로 넘길 수 있습니다</p>

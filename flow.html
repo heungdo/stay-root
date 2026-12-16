@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오늘, 제주 — 메뉴 구조도</title>
+<title>오늘, 제주 — 메뉴 구조도 두 가지 안</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -12,39 +12,80 @@
     color: #1f3340;
     background: #f7f9fa;
   }
-  main { max-width: 1160px; margin: 0 auto; padding: 32px 24px 48px; }
+  main { max-width: 1720px; margin: 0 auto; padding: 32px 24px 56px; }
   h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.02em; }
-  .sub { margin: 0 0 20px; color: #6b7c86; font-size: 15px; }
+  .sub { margin: 0 0 22px; color: #6b7c86; font-size: 15px; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 1100px) { .compare { grid-template-columns: 1fr; } }
+
+  .panel h2 { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .panel .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    margin-right: 6px; vertical-align: 2px; color: #fff;
+  }
+  .tag.a { background: #2f7f86; }
+  .tag.b { background: #e8794a; }
+  .panel .lead { margin: 0 0 12px; color: #6b7c86; font-size: 14px; }
   .frame {
-    background: #dcebf2;
-    border-radius: 18px;
-    overflow: hidden;
+    border-radius: 16px; overflow: hidden;
     box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(31,51,64,.08);
   }
+  .frame.a { background: #dcebf2; }
   svg { display: block; width: 100%; height: auto; font-family: inherit; }
   .why {
-    margin: 22px 4px 0;
-    padding: 18px 20px;
-    background: #fff;
-    border-left: 4px solid #e8794a;
-    border-radius: 8px;
-    line-height: 1.75;
-    font-size: 15px;
+    margin: 16px 2px 0; padding: 14px 18px; background: #fff; border-radius: 8px;
+    line-height: 1.7; font-size: 14.5px;
   }
-  .why h2 { font-size: 16px; margin: 0 0 6px; }
+  .why.a { border-left: 4px solid #2f7f86; }
+  .why.b { border-left: 4px solid #e8794a; }
+  .why h3 { font-size: 15px; margin: 0 0 4px; }
   .why p { margin: 0; }
   .why p + p { margin-top: 4px; }
-  .note { margin: 12px 4px 0; color: #6b7c86; font-size: 13px; }
+
+  .table-wrap { margin-top: 36px; }
+  .table-wrap h2 { font-size: 20px; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 14.5px; line-height: 1.6; }
+  th, td { padding: 12px 16px; border-bottom: 1px solid #e7ecef; vertical-align: top; text-align: left; }
+  thead th { background: #eef3f5; font-size: 14px; }
+  tbody th { width: 120px; color: #6b7c86; font-weight: 600; }
+  td ul { margin: 0; padding-left: 18px; }
+  .pick { margin: 16px 2px 0; padding: 14px 18px; background: #fff8f3; border: 1px solid #f3d3c1; border-radius: 8px; line-height: 1.7; font-size: 14.5px; }
+  .note { margin: 14px 2px 0; color: #6b7c86; font-size: 13px; }
+
+  /* 움직임 */
+  .march { animation: march 1.6s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -22; } }
+  .halo { transform-box: fill-box; transform-origin: center; animation: halo 3.2s ease-in-out infinite; }
+  @keyframes halo { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.12); opacity: .45; } }
+  .flow { stroke-dasharray: 2 14; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -16; } }
+  .glint { animation: glint 3s ease-in-out infinite; }
+  .glint:nth-child(2n) { animation-delay: -1.1s; }
+  .glint:nth-child(3n) { animation-delay: -2.1s; }
+  @keyframes glint { 0%, 100% { opacity: .15; } 50% { opacity: .8; } }
+  .glow { transform-box: fill-box; transform-origin: center; animation: glow 4s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { transform: scale(.92); opacity: .55; } 50% { transform: scale(1.08); opacity: .95; } }
+  .static-sun { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .march, .halo, .flow, .glint, .glow { animation: none; }
+    .moving-sun { display: none; }
+    .static-sun { display: inline; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>오늘, 제주 — 메뉴 구조도</h1>
-  <p class="sub">핵심 페르소나 A 한서윤(커플)이 여행 중 앱을 여는 "지금 이 순간"을 중심으로, 제주 섬 위에 메뉴를 펼쳤습니다.</p>
+  <h1>오늘, 제주 — 메뉴 구조도 두 가지 안</h1>
+  <p class="sub">'꼭 필요' 기능 4개(1·2·3·6)로 메뉴를 짰습니다. 핵심 페르소나는 A 한서윤(커플)입니다. 실선은 '꼭 필요', 점선은 '있으면 좋음' 기능입니다.</p>
 
-  <div class="frame">
-<svg viewBox="0 0 1200 720" role="img" aria-label="오늘, 제주 메뉴 구조도: 첫 실행에서 동반자를 고르고, 홈을 가운데 두고 주변 지도와 발견 탭이 양옆에 있는 구조">
-  <!-- 바다 물결 -->
+  <div class="compare">
+    <!-- ===================== 안 A ===================== -->
+    <section class="panel">
+      <h2><span class="tag a">안 A</span>탭형 — 제주 섬 지도</h2>
+      <p class="lead">홈 · 주변 지도 · 발견, 하단 탭 3개. 기능이 늘 같은 자리에 있습니다.</p>
+      <div class="frame a">
+<svg viewBox="0 0 1200 720" role="img" aria-label="안 A: 첫 실행에서 동반자를 고르고, 홈을 가운데 두고 주변 지도와 발견 탭이 양옆에 있는 구조">
   <g fill="none" stroke="#c3dbe6" stroke-width="1.2">
     <path d="M0 40 Q 150 32 300 40 T 600 40 T 900 40 T 1200 40"/>
     <path d="M0 86 Q 150 78 300 86 T 600 86 T 900 86 T 1200 86"/>
@@ -62,18 +103,15 @@
     <path d="M0 638 Q 150 630 300 638 T 600 638 T 900 638 T 1200 638"/>
     <path d="M0 684 Q 150 676 300 684 T 600 684 T 900 684 T 1200 684"/>
   </g>
-
-  <!-- 제주 섬과 한라산 등고선 -->
   <path d="M 92 410 C 98 300 250 180 470 160 C 650 144 870 152 1020 225 C 1118 274 1146 372 1096 462 C 1046 556 866 632 640 646 C 420 658 214 616 124 532 C 92 500 86 450 92 410 Z" fill="#f4efe2" stroke="#d9cfb6" stroke-width="3"/>
   <ellipse cx="600" cy="392" rx="150" ry="93" fill="none" stroke="#d9cfb6" stroke-width="1.2" stroke-dasharray="2 6" opacity="0.7"/>
   <ellipse cx="600" cy="392" rx="118" ry="73" fill="none" stroke="#d9cfb6" stroke-width="1.2" opacity="0.7"/>
 
-  <!-- 연결선 -->
   <line x1="600" y1="54" x2="600" y2="204" stroke="#1f3340" stroke-width="1.8" opacity="0.55"/>
-  <g stroke="#e8794a" stroke-width="1.6" opacity="0.7">
-    <line x1="600" y1="204" x2="600" y2="392"/>
-    <line x1="600" y1="204" x2="310" y2="392"/>
-    <line x1="600" y1="204" x2="890" y2="392"/>
+  <g stroke="#e8794a" stroke-width="2" opacity="0.8">
+    <line class="flow" x1="600" y1="204" x2="600" y2="392"/>
+    <line class="flow" x1="600" y1="204" x2="310" y2="392"/>
+    <line class="flow" x1="600" y1="204" x2="890" y2="392"/>
   </g>
   <g stroke="#2f7f86" stroke-width="5" stroke-linecap="round">
     <line x1="600" y1="392" x2="310" y2="392"/>
@@ -88,115 +126,293 @@
     <line x1="890" y1="392" x2="1000" y2="504"/>
   </g>
   <g stroke="#6b7c86" stroke-width="1.8" stroke-dasharray="6 5">
-    <line x1="600" y1="530" x2="600" y2="606"/>
-    <line x1="390" y1="552" x2="330" y2="626"/>
-    <line x1="890" y1="392" x2="836" y2="582"/>
+    <line class="march" x1="600" y1="530" x2="600" y2="606"/>
+    <line class="march" x1="390" y1="552" x2="330" y2="626"/>
+    <line class="march" x1="890" y1="392" x2="836" y2="582"/>
   </g>
 
-  <!-- 선 라벨 -->
-  <rect x="664" y="250" width="132" height="24" rx="12" fill="#fff" stroke="#e8794a" stroke-width="1"/>
-  <text x="730" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#e8794a">모든 추천에 적용</text>
-  <rect x="420" y="360" width="72" height="22" rx="11" fill="#2f7f86"/>
-  <text x="456" y="375" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">하단 탭</text>
+  <rect x="664" y="250" width="140" height="26" rx="13" fill="#fff" stroke="#e8794a" stroke-width="1"/>
+  <text x="734" y="268" text-anchor="middle" font-size="13" font-weight="600" fill="#e8794a">모든 추천에 적용</text>
+  <rect x="416" y="358" width="80" height="26" rx="13" fill="#2f7f86"/>
+  <text x="456" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">하단 탭</text>
 
-  <!-- 첫 실행 → 동반자 선택 (2) -->
   <rect x="538" y="36" width="124" height="36" rx="18" fill="#1f3340"/>
-  <text x="600" y="59" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">✈ 첫 실행</text>
-  <rect x="475" y="179" width="250" height="50" rx="10" fill="#fff" stroke="#e8794a" stroke-width="2"/>
-  <text x="600" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3340">동반자 선택</text>
-  <text x="600" y="218" text-anchor="middle" font-size="12" fill="#6b7c86">누구와 왔나요? 연인·아이·부모님·혼자</text>
-  <circle cx="479" cy="181" r="12" fill="#1f3340"/>
-  <text x="479" y="185.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <text x="600" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">✈ 첫 실행</text>
+  <rect x="470" y="177" width="260" height="54" rx="10" fill="#fff" stroke="#e8794a" stroke-width="2"/>
+  <text x="600" y="199" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">동반자 선택</text>
+  <text x="600" y="219" text-anchor="middle" font-size="13" fill="#6b7c86">연인·아이·부모님·혼자 중 한 번</text>
+  <circle cx="474" cy="179" r="12" fill="#1f3340"/>
+  <text x="474" y="183.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
 
-  <!-- 홈 -->
-  <circle cx="600" cy="392" r="86" fill="#fbe3d6"/>
+  <circle class="halo" cx="600" cy="392" r="88" fill="#fbe3d6"/>
   <circle cx="600" cy="392" r="76" fill="#e8794a"/>
-  <text x="600" y="383" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">홈</text>
-  <text x="600" y="411" text-anchor="middle" font-size="14" fill="#fff">지금, 여기</text>
+  <text x="600" y="383" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">홈</text>
+  <text x="600" y="412" text-anchor="middle" font-size="15" fill="#fff">지금, 여기</text>
 
-  <!-- 주변 지도 탭 (1) -->
-  <circle cx="310" cy="392" r="60" fill="#dcefef" stroke="#2f7f86" stroke-width="3"/>
-  <text x="310" y="397" text-anchor="middle" font-size="18" font-weight="700" fill="#2f7f86">주변 지도</text>
-  <circle cx="266.8" cy="348.8" r="12" fill="#1f3340"/>
-  <text x="266.8" y="353.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <circle cx="310" cy="392" r="62" fill="#dcefef" stroke="#2f7f86" stroke-width="3"/>
+  <text x="310" y="398" text-anchor="middle" font-size="19" font-weight="700" fill="#2f7f86">주변 지도</text>
+  <circle cx="266" cy="348" r="12" fill="#1f3340"/>
+  <text x="266" y="352.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
 
-  <!-- 발견 탭 (6) -->
-  <circle cx="890" cy="392" r="60" fill="#dcefef" stroke="#2f7f86" stroke-width="3"/>
-  <text x="890" y="386" text-anchor="middle" font-size="18" font-weight="700" fill="#2f7f86">발견</text>
-  <text x="890" y="408" text-anchor="middle" font-size="12" fill="#6b7c86">처음 가 보는 곳</text>
-  <circle cx="846.8" cy="348.8" r="12" fill="#1f3340"/>
-  <text x="846.8" y="353.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
+  <circle cx="890" cy="392" r="62" fill="#dcefef" stroke="#2f7f86" stroke-width="3"/>
+  <text x="890" y="386" text-anchor="middle" font-size="19" font-weight="700" fill="#2f7f86">발견</text>
+  <text x="890" y="408" text-anchor="middle" font-size="13" fill="#6b7c86">처음 가 보는 곳</text>
+  <circle cx="846" cy="348" r="12" fill="#1f3340"/>
+  <text x="846" y="352.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
 
-  <!-- 홈 아래: 노을 시각 알림 (3) → 흐린 날 대안 (4, 있으면 좋음) -->
-  <rect x="475" y="505" width="250" height="50" rx="10" fill="#fff" stroke="#e8794a" stroke-width="2"/>
-  <text x="600" y="526" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3340">노을 시각 알림</text>
-  <text x="600" y="544" text-anchor="middle" font-size="12" fill="#6b7c86">노을까지 40분 · 가까운 명소 3곳</text>
-  <circle cx="479" cy="507" r="12" fill="#1f3340"/>
-  <text x="479" y="511.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <rect x="470" y="503" width="260" height="54" rx="10" fill="#fff" stroke="#e8794a" stroke-width="2"/>
+  <text x="600" y="525" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">노을 시각 알림</text>
+  <text x="600" y="545" text-anchor="middle" font-size="13" fill="#6b7c86">노을까지 40분 · 명소 3곳</text>
+  <circle cx="474" cy="505" r="12" fill="#1f3340"/>
+  <text x="474" y="509.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
 
-  <rect x="500" y="581" width="200" height="50" rx="10" fill="rgba(255,255,255,.55)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="600" y="602" text-anchor="middle" font-size="14" font-weight="700" fill="#6b7c86">흐린 날 대안</text>
-  <text x="600" y="620" text-anchor="middle" font-size="12" fill="#6b7c86">근처 실내 장소 3곳</text>
-  <circle cx="504" cy="583" r="12" fill="#fff" stroke="#1f3340" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <text x="504" y="587.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3340">4</text>
+  <rect x="498" y="580" width="204" height="54" rx="10" fill="rgba(255,255,255,.55)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="600" y="602" text-anchor="middle" font-size="15" font-weight="700" fill="#6b7c86">흐린 날 대안</text>
+  <text x="600" y="622" text-anchor="middle" font-size="13" fill="#6b7c86">근처 실내 장소 3곳</text>
+  <circle cx="502" cy="582" r="12" fill="#fff" stroke="#1f3340" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="502" y="586.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3340">4</text>
 
-  <!-- 주변 지도 하위 -->
-  <rect x="155" y="243" width="190" height="50" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
-  <text x="250" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3340">이동 시간</text>
-  <text x="250" y="282" text-anchor="middle" font-size="12" fill="#6b7c86">숙소·공항에서 몇 분</text>
+  <rect x="152" y="241" width="196" height="54" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
+  <text x="250" y="263" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">이동 시간</text>
+  <text x="250" y="283" text-anchor="middle" font-size="13" fill="#6b7c86">숙소·공항에서 몇 분</text>
 
-  <rect x="122" y="490" width="172" height="36" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
-  <text x="208" y="513" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3340">근처 식당·편의시설</text>
+  <rect x="116" y="489" width="184" height="38" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
+  <text x="208" y="513" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">근처 식당·편의시설</text>
 
-  <rect x="320" y="534" width="140" height="36" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
-  <text x="390" y="557" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3340">장소 상세</text>
+  <rect x="318" y="533" width="144" height="38" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
+  <text x="390" y="557" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">장소 상세</text>
 
-  <rect x="232" y="601" width="196" height="50" rx="10" fill="rgba(255,255,255,.55)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="330" y="622" text-anchor="middle" font-size="14" font-weight="700" fill="#6b7c86">가격·정보 확인일</text>
-  <text x="330" y="640" text-anchor="middle" font-size="12" fill="#6b7c86">마지막 확인 날짜·출처</text>
-  <circle cx="236" cy="603" r="12" fill="#fff" stroke="#1f3340" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <text x="236" y="607.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3340">5</text>
+  <rect x="230" y="600" width="200" height="54" rx="10" fill="rgba(255,255,255,.55)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="330" y="622" text-anchor="middle" font-size="15" font-weight="700" fill="#6b7c86">가격·정보 확인일</text>
+  <text x="330" y="642" text-anchor="middle" font-size="13" fill="#6b7c86">마지막 확인 날짜·출처</text>
+  <circle cx="234" cy="602" r="12" fill="#fff" stroke="#1f3340" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="234" y="606.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3340">5</text>
 
-  <!-- 발견 하위 -->
-  <rect x="857" y="243" width="206" height="50" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
-  <text x="960" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3340">가 본 곳 표시</text>
-  <text x="960" y="282" text-anchor="middle" font-size="12" fill="#6b7c86">다녀온 곳은 추천에서 빼기</text>
+  <rect x="852" y="241" width="216" height="54" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
+  <text x="960" y="263" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">가 본 곳 표시</text>
+  <text x="960" y="283" text-anchor="middle" font-size="13" fill="#6b7c86">다녀온 곳은 추천에서 빼기</text>
 
-  <rect x="915" y="486" width="170" height="36" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
-  <text x="1000" y="509" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3340">동네 장소 추천</text>
+  <rect x="912" y="485" width="176" height="38" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
+  <text x="1000" y="509" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">동네 장소 추천</text>
 
-  <rect x="741" y="557" width="190" height="50" rx="10" fill="rgba(255,255,255,.55)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="836" y="578" text-anchor="middle" font-size="14" font-weight="700" fill="#6b7c86">로컬 가이드</text>
-  <text x="836" y="596" text-anchor="middle" font-size="12" fill="#6b7c86">아침 식당·산책 코스</text>
-  <circle cx="745" cy="559" r="12" fill="#fff" stroke="#1f3340" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <text x="745" y="563.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3340">7</text>
+  <rect x="738" y="555" width="196" height="54" rx="10" fill="rgba(255,255,255,.55)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="836" y="577" text-anchor="middle" font-size="15" font-weight="700" fill="#6b7c86">로컬 가이드</text>
+  <text x="836" y="597" text-anchor="middle" font-size="13" fill="#6b7c86">아침 식당·산책 코스</text>
+  <circle cx="742" cy="557" r="12" fill="#fff" stroke="#1f3340" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="742" y="561.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3340">7</text>
 
-  <!-- 범례 -->
-  <g transform="translate(28 600)">
-    <rect x="0" y="0" width="168" height="96" rx="10" fill="rgba(255,255,255,.85)"/>
+  <g transform="translate(28 596)">
+    <rect x="0" y="0" width="176" height="100" rx="10" fill="rgba(255,255,255,.88)"/>
     <rect x="14" y="16" width="34" height="20" rx="5" fill="#fff" stroke="#1f3340" stroke-width="2"/>
-    <text x="58" y="31" font-size="13" fill="#1f3340">꼭 필요</text>
+    <text x="58" y="31" font-size="14" fill="#1f3340">꼭 필요</text>
     <rect x="14" y="46" width="34" height="20" rx="5" fill="rgba(255,255,255,.55)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
-    <text x="58" y="61" font-size="13" fill="#1f3340">있으면 좋음</text>
-    <circle cx="31" cy="80" r="8" fill="#1f3340"/>
-    <text x="31" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
-    <text x="58" y="85" font-size="12" fill="#6b7c86">기능목록 번호</text>
+    <text x="58" y="61" font-size="14" fill="#1f3340">있으면 좋음</text>
+    <circle cx="31" cy="82" r="9" fill="#1f3340"/>
+    <text x="31" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+    <text x="58" y="87" font-size="13" fill="#6b7c86">기능목록 번호</text>
   </g>
-
-  <!-- 방위 -->
   <g transform="translate(1140 60)">
-    <text x="0" y="-14" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7c86">N</text>
+    <text x="0" y="-14" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7c86">N</text>
     <path d="M0 -8 L6 10 L0 5 L-6 10 Z" fill="#6b7c86"/>
   </g>
 </svg>
+      </div>
+      <div class="why a">
+        <h3>왜 이렇게 구성했나</h3>
+        <p><b>홈을 섬 한가운데(한라산 자리)에 두고 탭은 3개로 줄였습니다.</b> A는 체크인 직후나 노을 40분 전처럼 "지금 뭘 할지" 정할 때 앱을 엽니다. 그래서 홈에서 노을 시각과 다음 행동을 바로 보여 줍니다.</p>
+        <p><b>동반자 선택은 첫 실행 질문으로 넣었습니다.</b> 공항에 내리듯 한 번만 고르면 세 탭의 모든 추천에 적용됩니다. 위치가 중요한 앱이라 구조도도 제주 지도 모양으로 그렸습니다.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 안 B ===================== -->
+    <section class="panel">
+      <h2><span class="tag b">안 B</span>타임라인형 — 해가 지나가는 길</h2>
+      <p class="lead">탭 없이 홈 한 화면. 오늘 하루를 아침 → 낮 → 노을 → 밤 순서로 보여 주고, 지금 시간대 카드가 맨 위로 올라옵니다.</p>
+      <div class="frame b">
+<svg viewBox="0 0 1200 720" role="img" aria-label="안 B: 해가 아침에서 노을까지 움직이는 길 위에 시간대별 기능 카드가 붙은 하루 타임라인 구조">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe4f1"/>
+      <stop offset=".62" stop-color="#f6e7dc"/>
+      <stop offset="1" stop-color="#fbd2b6"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f6d82"/>
+      <stop offset="1" stop-color="#22465a"/>
+    </linearGradient>
+    <radialGradient id="sunset" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffb58a" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#f79a6d" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f79a6d" stop-opacity="0"/>
+    </radialGradient>
+    <path id="sunpath" d="M 110 560 C 300 40, 900 40, 1090 560"/>
+  </defs>
+
+  <!-- 하늘·바다 -->
+  <rect x="0" y="0" width="1200" height="560" fill="url(#sky)"/>
+  <circle class="glow" cx="1022" cy="470" r="190" fill="url(#sunset)"/>
+  <rect x="0" y="560" width="1200" height="160" fill="url(#sea)"/>
+  <g stroke="#fbd2b6" stroke-width="3" stroke-linecap="round">
+    <line class="glint" x1="930" y1="585" x2="990" y2="585"/>
+    <line class="glint" x1="1010" y1="600" x2="1090" y2="600"/>
+    <line class="glint" x1="960" y1="618" x2="1010" y2="618"/>
+    <line class="glint" x1="1040" y1="636" x2="1110" y2="636"/>
+    <line class="glint" x1="985" y1="655" x2="1035" y2="655"/>
+  </g>
+
+  <!-- 해의 길 -->
+  <use href="#sunpath" fill="none" stroke="#e8794a" stroke-width="2.5" stroke-dasharray="3 9" opacity=".75"/>
+
+  <!-- 홈 한 화면 표시 -->
+  <rect x="28" y="24" width="214" height="36" rx="18" fill="#1f3340"/>
+  <text x="135" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">홈 한 화면 · 오늘 하루</text>
+
+  <!-- 시작: 동반자 선택 (2) -->
+  <circle cx="110" cy="560" r="10" fill="#e8794a"/>
+  <line x1="110" y1="560" x2="150" y2="606" stroke="#fff" stroke-width="1.8" opacity=".8"/>
+  <rect x="40" y="606" width="290" height="58" rx="10" fill="#fff" stroke="#e8794a" stroke-width="2"/>
+  <text x="185" y="630" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">첫 실행 · 동반자 선택</text>
+  <text x="185" y="651" text-anchor="middle" font-size="13" fill="#6b7c86">고르면 하루 추천 전체에 적용</text>
+  <circle cx="44" cy="608" r="12" fill="#1f3340"/>
+  <text x="44" y="612.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+
+  <!-- 아침 (t=.25) -->
+  <circle cx="317" cy="268" r="11" fill="#fff" stroke="#e8794a" stroke-width="3"/>
+  <text x="317" y="244" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">아침 9:00</text>
+  <line x1="317" y1="279" x2="317" y2="318" stroke="#1f3340" stroke-width="1.8" opacity=".55"/>
+  <rect x="197" y="318" width="240" height="58" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
+  <text x="317" y="342" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">발견 · 처음 가 보는 곳</text>
+  <text x="317" y="363" text-anchor="middle" font-size="13" fill="#6b7c86">가 본 곳은 빼고 동네 장소</text>
+  <circle cx="201" cy="320" r="12" fill="#1f3340"/>
+  <text x="201" y="324.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
+  <line class="march" x1="317" y1="376" x2="317" y2="402" stroke="#6b7c86" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <rect x="212" y="402" width="210" height="58" rx="10" fill="rgba(255,255,255,.6)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="317" y="426" text-anchor="middle" font-size="15" font-weight="700" fill="#6b7c86">로컬 가이드</text>
+  <text x="317" y="447" text-anchor="middle" font-size="13" fill="#6b7c86">아침 식당·산책 코스</text>
+  <circle cx="216" cy="404" r="12" fill="#fff" stroke="#1f3340" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="216" y="408.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3340">7</text>
+
+  <!-- 낮 (t=.5) -->
+  <circle cx="600" cy="170" r="11" fill="#fff" stroke="#e8794a" stroke-width="3"/>
+  <text x="600" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">낮 13:00</text>
+  <line x1="600" y1="181" x2="600" y2="222" stroke="#1f3340" stroke-width="1.8" opacity=".55"/>
+  <rect x="470" y="222" width="260" height="58" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
+  <text x="600" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">주변 지도</text>
+  <text x="600" y="267" text-anchor="middle" font-size="13" fill="#6b7c86">이동 시간 · 근처 식당·편의시설</text>
+  <circle cx="474" cy="224" r="12" fill="#1f3340"/>
+  <text x="474" y="228.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <line class="march" x1="600" y1="280" x2="600" y2="306" stroke="#6b7c86" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <rect x="495" y="306" width="210" height="58" rx="10" fill="rgba(255,255,255,.6)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="600" y="330" text-anchor="middle" font-size="15" font-weight="700" fill="#6b7c86">가격·정보 확인일</text>
+  <text x="600" y="351" text-anchor="middle" font-size="13" fill="#6b7c86">마지막 확인 날짜·출처</text>
+  <circle cx="499" cy="308" r="12" fill="#fff" stroke="#1f3340" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="499" y="312.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3340">5</text>
+
+  <!-- 노을 (t=.9) — 하루의 하이라이트 -->
+  <circle class="glow" cx="1022" cy="420" r="26" fill="#ffd9c2"/>
+  <circle cx="1022" cy="420" r="14" fill="#e8794a" stroke="#fff" stroke-width="3"/>
+  <text x="1080" y="402" text-anchor="middle" font-size="16" font-weight="700" fill="#b4532a">노을 18:40</text>
+  <line x1="1008" y1="428" x2="950" y2="446" stroke="#e8794a" stroke-width="2" opacity=".8"/>
+  <rect x="690" y="420" width="260" height="58" rx="10" fill="#fff" stroke="#e8794a" stroke-width="2.5"/>
+  <text x="820" y="444" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">노을 시각 알림</text>
+  <text x="820" y="465" text-anchor="middle" font-size="13" fill="#6b7c86">노을까지 40분 · 명소 3곳</text>
+  <circle cx="694" cy="422" r="12" fill="#1f3340"/>
+  <text x="694" y="426.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <line class="march" x1="820" y1="478" x2="820" y2="500" stroke="#6b7c86" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <rect x="718" y="500" width="204" height="54" rx="10" fill="rgba(255,255,255,.7)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="820" y="522" text-anchor="middle" font-size="15" font-weight="700" fill="#6b7c86">흐린 날 대안</text>
+  <text x="820" y="542" text-anchor="middle" font-size="13" fill="#6b7c86">근처 실내 장소 3곳</text>
+  <circle cx="722" cy="502" r="12" fill="#fff" stroke="#1f3340" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="722" y="506.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3340">4</text>
+
+  <!-- 밤 -->
+  <circle cx="1130" cy="96" r="18" fill="#fff6e0"/>
+  <circle cx="1139" cy="90" r="15" fill="#cfe4f1"/>
+  <rect x="440" y="610" width="300" height="58" rx="10" fill="#fff" stroke="#1f3340" stroke-width="2"/>
+  <text x="590" y="634" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3340">밤 20:00 · 숙소 근처 저녁</text>
+  <text x="590" y="655" text-anchor="middle" font-size="13" fill="#6b7c86">주변 지도를 숙소 기준으로</text>
+  <circle cx="444" cy="612" r="12" fill="#1f3340"/>
+  <text x="444" y="616.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <path d="M 1090 560 Q 960 600 740 634" fill="none" stroke="#fff" stroke-width="1.8" opacity=".7"/>
+
+  <!-- 지금 표시: 해가 길을 따라 움직임 -->
+  <g class="moving-sun">
+    <circle r="22" fill="#ffd27a" opacity=".45"/>
+    <circle r="13" fill="#ffb347" stroke="#fff" stroke-width="2.5"/>
+    <rect x="-24" y="-48" width="48" height="22" rx="11" fill="#1f3340"/>
+    <text y="-32" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">지금</text>
+    <animateMotion dur="16s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1">
+      <mpath href="#sunpath"/>
+    </animateMotion>
+  </g>
+  <g class="static-sun" transform="translate(883 268)">
+    <circle r="13" fill="#ffb347" stroke="#fff" stroke-width="2.5"/>
+    <rect x="-24" y="-48" width="48" height="22" rx="11" fill="#1f3340"/>
+    <text y="-32" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">지금</text>
+  </g>
+
+  <!-- 범례 -->
+  <g transform="translate(948 24)">
+    <rect x="0" y="0" width="150" height="72" rx="10" fill="rgba(255,255,255,.85)"/>
+    <rect x="12" y="13" width="30" height="18" rx="5" fill="#fff" stroke="#1f3340" stroke-width="2"/>
+    <text x="50" y="27" font-size="14" fill="#1f3340">꼭 필요</text>
+    <rect x="12" y="41" width="30" height="18" rx="5" fill="rgba(255,255,255,.55)" stroke="#6b7c86" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="50" y="55" font-size="14" fill="#1f3340">있으면 좋음</text>
+  </g>
+</svg>
+      </div>
+      <div class="why b">
+        <h3>왜 이렇게 구성했나</h3>
+        <p><b>메뉴를 기능이 아니라 하루의 시간으로 나눴습니다.</b> 앱 이름이 '오늘, 제주'이고, A의 여행은 노을로 끝나는 하루입니다. 그래서 해가 움직이는 길 위에 시간대별로 필요한 기능을 붙였습니다.</p>
+        <p><b>탭 없이 홈 한 화면으로 만들었습니다.</b> 지금 시간대의 카드가 맨 위로 올라와서, 앱을 열자마자 다음 행동이 보입니다. 노을 카드를 하루의 하이라이트로 가장 크게 강조했습니다.</p>
+      </div>
+    </section>
   </div>
 
-  <section class="why">
-    <h2>왜 이렇게 구성했나</h2>
-    <p><b>홈을 섬 한가운데(한라산 자리)에 두었습니다.</b> A는 체크인 직후나 노을 40분 전처럼 "지금 뭘 할지"를 정할 때 앱을 엽니다. 그래서 홈에서 노을 시각과 다음 행동을 바로 보여 주고, 탭은 지도·홈·발견 3개로 줄였습니다.</p>
-    <p><b>동반자 선택은 메뉴가 아니라 첫 실행 질문으로 넣었습니다.</b> 공항에 내리듯 한 번만 고르면 세 탭의 모든 추천에 적용됩니다. 위치가 중요한 여행 앱이라 구조도도 제주 지도 모양으로 그렸습니다.</p>
+  <!-- ===================== 비교 ===================== -->
+  <section class="table-wrap">
+    <h2>두 구성 비교</h2>
+    <table>
+      <thead>
+        <tr><th></th><th>안 A · 탭형 (제주 섬 지도)</th><th>안 B · 타임라인형 (해가 지나가는 길)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>장점</th>
+          <td><ul>
+            <li>기능이 늘 같은 자리에 있어서 <b>찾기 쉽습니다.</b> 지도를 보고 싶으면 언제든 지도 탭을 누르면 됩니다.</li>
+            <li>많은 앱이 쓰는 하단 탭 구조라 <b>처음 써도 익숙합니다.</b></li>
+            <li>'나중에' 기능을 탭 안에 덧붙이기 쉬워 <b>기능이 늘어나도 구조가 버팁니다.</b></li>
+          </ul></td>
+          <td><ul>
+            <li>앱을 열자마자 <b>지금 시간에 맞는 카드</b>가 보입니다. A가 앱을 쓰는 순간(체크인 직후, 노을 40분 전)에 바로 맞습니다.</li>
+            <li>노을이 하루의 하이라이트로 자연스럽게 강조되어, <b>앱 이름 '오늘, 제주'와 콘셉트가 맞습니다.</b></li>
+            <li>화면이 하나라서 <b>배우기 쉽고, 1차 개발 범위가 작습니다.</b></li>
+          </ul></td>
+        </tr>
+        <tr>
+          <th>단점</th>
+          <td><ul>
+            <li>"지금 뭘 할지" 정하려면 <b>홈·지도·발견을 오가야</b> 할 수 있습니다.</li>
+            <li>노을처럼 시간에 달린 정보가 홈 카드 하나에 담겨서 <b>시간 흐름이 잘 안 보입니다.</b></li>
+            <li>화면이 3개 이상이라 <b>처음 만들 분량이 B보다 많습니다.</b></li>
+          </ul></td>
+          <td><ul>
+            <li>시간과 상관없이 <b>지도만 보고 싶을 때</b> 찾기가 어렵습니다. 예를 들어 아침에 저녁 식당을 미리 보고 싶을 때입니다.</li>
+            <li>'가 본 곳 표시'처럼 <b>시간대에 딱 맞지 않는 기능</b>은 자리를 정하기 애매합니다.</li>
+            <li>여행 중보다 <b>여행 전에 계획을 세울 때</b>는 덜 맞습니다.</li>
+          </ul></td>
+        </tr>
+        <tr>
+          <th>잘 맞는 상황</th>
+          <td>기능이 많아질 앱, 여행 전후에도 쓰는 앱</td>
+          <td>여행 중 "지금 이 순간"에 집중하는 앱, 빠르게 첫 버전을 만들 때</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="pick"><b>추천:</b> 1차 출시는 <b>B의 타임라인을 A의 홈 탭 안에 넣는 방식</b>이 좋습니다. 앱을 열면 B처럼 오늘 하루 카드가 보이고, 지도와 발견이 필요할 때는 A처럼 탭으로 바로 갈 수 있습니다. 두 안의 장점을 함께 가져가고 단점은 서로 메워 줍니다.</p>
+    <p class="note">번호는 docs/기능목록.md의 기능 번호입니다. 실선은 '꼭 필요', 점선은 '있으면 좋음' 기능이고, '나중에' 기능(8·9·10)은 두 안 모두 넣지 않았습니다. 움직임은 스크립트 없이 CSS와 SVG 애니메이션으로만 넣었고, 시스템에서 '움직임 줄이기'를 켜면 멈춥니다.</p>
   </section>
-  <p class="note">번호는 docs/기능목록.md의 기능 번호입니다. 실선은 '꼭 필요', 점선은 '있으면 좋음' 기능입니다. '나중에' 기능(8·9·10)은 넣지 않았습니다.</p>
 </main>
 </body>
 </html>

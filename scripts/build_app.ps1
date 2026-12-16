@@ -1,0 +1,39 @@
+﻿# 앱 화면(index.html)을 만듭니다.
+# scripts/app_template.html의 /*OREUMS_JSON*/ 자리에 오름 데이터를 그대로 넣습니다.
+# 데이터를 파일 안에 넣어 두기 때문에, 서버 없이 index.html을 바로 열어도 동작합니다.
+#
+# 사용법 (저장소 맨 위 폴더에서)
+#   powershell -File scripts/build_app.ps1
+#   powershell -File scripts/build_app.ps1 -Source "..\003 2일차 - git\oreums.json"   # 오름 저장소의 최신 파일로 갱신
+#
+# -Source를 주면 그 파일을 data/oreums.json으로 먼저 복사한 뒤 만듭니다.
+
+param([string]$Source)
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$utf8 = New-Object System.Text.UTF8Encoding $false
+$dataPath = Join-Path $root 'data\oreums.json'
+
+if ($Source) {
+  Copy-Item -LiteralPath (Resolve-Path $Source) -Destination $dataPath -Force
+  Write-Output "data/oreums.json 갱신: $Source"
+}
+
+$json = [IO.File]::ReadAllText($dataPath, $utf8)
+$parsed = $json | ConvertFrom-Json
+if (-not $parsed.oreums -or $parsed.oreums.Count -lt 1) { throw 'oreums.json에 oreums 목록이 없습니다.' }
+foreach ($o in $parsed.oreums) {
+  foreach ($k in 'id', 'name', 'location', 'heightM', 'summitMinutes', 'roundTrip', 'seasons', 'story') {
+    if ($null -eq $o.$k) { throw "오름 '$($o.name)'에 '$k' 값이 없습니다." }
+  }
+}
+
+$template = [IO.File]::ReadAllText((Join-Path $root 'scripts\app_template.html'), $utf8)
+if (-not $template.Contains('/*OREUMS_JSON*/')) { throw '템플릿에 /*OREUMS_JSON*/ 자리가 없습니다.' }
+# </script>가 데이터 안에 있어도 HTML이 깨지지 않게
+$safe = $json.Trim().Replace('</', '<\/')
+$out = $template.Replace('/*OREUMS_JSON*/', $safe)
+
+[IO.File]::WriteAllText((Join-Path $root 'index.html'), $out, $utf8)
+Write-Output "index.html 생성 완료: 오름 $($parsed.oreums.Count)곳"

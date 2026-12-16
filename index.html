@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f0844f">
+<title>오늘, 제주 — 지금 여기, 제주 친구</title>
+<style>
+  :root {
+    --sky: #a9d8ee; --sea: #17808a; --sunset: #f0844f; --night: #1f2b4d; --rain: #8e979f;
+    --ink: #1f2933; --muted: #5f6b76; --line: #e3e8ec; --paper: #f7f9fa;
+    --font: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 15px/1.55 var(--font); color: var(--ink); background: #e9eef1; display: flex; flex-direction: column; align-items: center; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  /* 데모 장면 바꾸기 (휴대폰 밖) */
+  .demo { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; padding: 14px 10px 10px; font-size: 13px; color: var(--muted); }
+  .demo button { border: 1px solid #cfd8de; background: #fff; border-radius: 99px; padding: 5px 12px; font-size: 13px; }
+  .demo button[aria-pressed="true"] { background: var(--night); color: #fff; border-color: var(--night); }
+
+  /* 휴대폰 틀 */
+  .phone { width: 390px; height: 844px; max-height: calc(100vh - 70px); min-height: 640px; border-radius: 46px; padding: 12px; background: #111; box-shadow: 0 24px 50px rgba(31,43,77,.25); margin-bottom: 20px; flex: none; }
+  .app { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: var(--paper); }
+  @media (max-width: 500px) {
+    body { background: var(--paper); }
+    .demo { width: 100%; height: 40px; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 6px 10px; background: #fff; border-bottom: 1px solid var(--line); }
+    .demo span { display: none; }
+    .demo button { font-size: 12px; padding: 4px 10px; white-space: nowrap; }
+    .phone { width: 100%; height: calc(100dvh - 40px); max-height: none; min-height: 0; border-radius: 0; padding: 0; background: none; box-shadow: none; margin: 0; }
+    .app { border-radius: 0; }
+  }
+
+  /* 화면 */
+  .screen { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+  .screen.on { display: flex; animation: enter .25s ease-out; }
+  @keyframes enter { from { opacity: 0; transform: translateX(14px); } }
+  .scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+  .status { display: flex; justify-content: space-between; padding: 12px 24px 0; font-size: 12px; font-weight: 700; flex: none; }
+  .pad { padding: 0 20px; }
+
+  /* 하늘 배경 */
+  .sky-morning { background: linear-gradient(180deg, #cdeaf7 0%, var(--sky) 45%, #eaf6fb 100%); color: var(--night); }
+  .sky-rain { background: linear-gradient(180deg, #b3bcc3 0%, var(--rain) 40%, #6f7a83 100%); color: #fff; }
+  .sky-sunset { background: linear-gradient(180deg, #f6a26f 0%, var(--sunset) 30%, #c8687a 62%, #5b4a72 100%); color: #fff; }
+  .rain-drops { position: absolute; inset: 0 0 auto 0; height: 260px; pointer-events: none; background-image: repeating-linear-gradient(105deg, rgba(255,255,255,.18) 0 1px, transparent 1px 22px); animation: drops 1.2s linear infinite; opacity: .7; }
+  @keyframes drops { to { background-position: -12px 40px; } }
+
+  /* 올레 */
+  .olle { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0; }
+  .olle .av { width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--sunset); font-weight: 800; font-size: 12px; display: grid; place-items: center; flex: none; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .olle .bubble { background: rgba(255,255,255,.95); color: var(--ink); padding: 9px 12px; border-radius: 4px 14px 14px 14px; font-size: 14px; line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .olle .bubble b { color: var(--sunset); }
+
+  /* 버튼·칩 */
+  .btn { border: 0; border-radius: 14px; padding: 13px 18px; font-weight: 700; font-size: 15px; }
+  .btn.primary { background: var(--sunset); color: #fff; box-shadow: 0 4px 12px rgba(240,132,79,.35); }
+  .btn.primary:disabled { background: #d6dbe0; color: #8a949d; box-shadow: none; cursor: default; }
+  .btn.secondary { background: #fff; color: var(--sea); border: 1.5px solid var(--sea); }
+  .btn.rain { background: #fff; color: #4f5a63; border: 1.5px solid rgba(255,255,255,.9); }
+  .btn.block { width: 100%; }
+  .chip { border: 0; border-radius: 99px; padding: 6px 12px; font-size: 13px; background: #eef5f6; color: var(--sea); font-weight: 700; white-space: nowrap; }
+  .chip.off { background: #fff; color: var(--muted); font-weight: 500; border: 1px solid var(--line); }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #eef5f6; color: var(--sea); }
+  .tag.warn { background: #fff1e8; color: #c45a23; }
+  .tag.dim { background: #f1f3f5; color: var(--muted); }
+
+  /* 하단 탭 */
+  .tabbar { flex: none; display: flex; justify-content: space-around; background: rgba(255,255,255,.97); border-top: 1px solid var(--line); padding: 8px 0 14px; }
+  .tabbar button { border: 0; background: none; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 72px; padding: 4px; }
+  .tabbar button .ic { font-size: 19px; line-height: 1; }
+  .tabbar button[aria-current="page"] { color: var(--sunset); font-weight: 800; }
+
+  /* 1. 첫 실행 */
+  #s-start .scroll { padding: 26px 22px 20px; display: flex; flex-direction: column; }
+  .hello { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 18px 0 4px; }
+  .q { font-weight: 800; margin: 18px 0 8px; font-size: 16px; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pick button { border: 1.5px solid rgba(31,43,77,.12); background: rgba(255,255,255,.85); border-radius: 16px; padding: 14px 10px; font-weight: 700; text-align: left; }
+  .pick button .e { display: block; font-size: 22px; margin-bottom: 2px; }
+  .pick button[aria-pressed="true"] { border-color: var(--sunset); background: #fff; box-shadow: 0 0 0 3px rgba(240,132,79,.18); }
+  .days { display: flex; gap: 6px; }
+  .days button { flex: 1; border: 1.5px solid rgba(31,43,77,.12); background: rgba(255,255,255,.85); border-radius: 12px; padding: 10px 4px; font-size: 14px; font-weight: 700; }
+  .days button[aria-pressed="true"] { border-color: var(--sea); color: var(--sea); background: #fff; }
+  .hint { font-size: 13px; color: var(--muted); margin: 14px 0 12px; }
+
+  /* 2. 홈 */
+  .home-top { padding: 12px 20px 0; position: relative; }
+  .who { float: right; border: 0; font-size: 12px; background: rgba(255,255,255,.25); color: inherit; padding: 4px 10px; border-radius: 99px; font-weight: 700; }
+  .weather { font-size: 13px; opacity: .95; }
+  .when { margin: 10px 0 0; font-size: 13px; opacity: .9; }
+  .big { font-size: 29px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .main-card { background: #fff; color: var(--ink); border-radius: 22px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.16); text-align: left; border: 0; padding: 0; width: 100%; display: block; }
+  .main-card .img { height: 96px; position: relative; }
+  .main-card .body { padding: 12px 15px 15px; }
+  .eyebrow { font-size: 11px; font-weight: 800; color: var(--sunset); letter-spacing: .04em; }
+  .main-card h3 { margin: 2px 0 4px; font-size: 19px; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); align-items: center; }
+  .meta b { color: var(--ink); }
+  .reason { font-size: 13px; margin: 8px 0 0; color: var(--ink); }
+  .alts-h { font-size: 13px; font-weight: 700; margin: 14px 0 6px; opacity: .95; }
+  .alts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .alt { border: 0; text-align: left; background: rgba(255,255,255,.93); color: var(--ink); border-radius: 14px; padding: 10px 12px; font-size: 12px; }
+  .alt b { display: block; font-size: 14px; }
+  .rain-btn { margin-top: 10px; }
+  #s-home .scroll { display: flex; flex-direction: column; }
+  #s-home .sheet { flex: 1 0 auto; }
+  .sheet { background: var(--paper); color: var(--ink); border-radius: 22px 22px 0 0; margin-top: 16px; padding: 16px 20px 18px; min-height: 160px; }
+  .sheet h4 { margin: 0 0 8px; font-size: 15px; }
+  .plan { list-style: none; margin: 0; padding: 0; }
+  .plan li { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .plan li:last-child { border: 0; }
+  .plan .slot { font-size: 12px; font-weight: 800; color: var(--sea); width: 40px; flex: none; }
+  .plan button.link { border: 0; background: none; padding: 0; font-weight: 700; text-align: left; flex: 1; }
+  .plan .x { border: 0; background: none; color: var(--muted); font-size: 12px; }
+  .empty { font-size: 14px; color: var(--muted); margin: 0; }
+
+  /* 공통 머리 */
+  .head { flex: none; padding: 10px 20px 10px; background: #fff; border-bottom: 1px solid var(--line); }
+  .head h2 { margin: 6px 0 0; font-size: 22px; letter-spacing: -0.02em; }
+  .head .olle { margin: 8px 0 4px; }
+  .head .olle .bubble { background: #fff7f2; border: 1px solid #f8d6c3; box-shadow: none; }
+
+  /* 3. 지도 */
+  .mapbox { margin: 14px 16px 0; background: #d8edf4; border-radius: 20px; overflow: hidden; position: relative; }
+  .mapbox svg { display: block; width: 100%; height: auto; }
+  .pin { cursor: pointer; }
+  .pin circle.dot { fill: var(--sea); stroke: #fff; stroke-width: 2; }
+  .pin.sel circle.dot { fill: var(--sunset); }
+  .pin text { font: 700 9px var(--font); fill: var(--night); paint-order: stroke; stroke: #e9f4ee; stroke-width: 3px; }
+  .maplegend { font-size: 11.5px; color: var(--muted); margin: 6px 18px 0; }
+  .picked { margin: 10px 16px 0; }
+  .list { margin: 12px 16px 16px; display: grid; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; text-align: left; width: 100%; }
+  .row .thumb { width: 46px; height: 46px; border-radius: 12px; flex: none; }
+  .row .t { flex: 1; min-width: 0; }
+  .row .t b { display: block; font-size: 15px; }
+  .row .t span { font-size: 12.5px; color: var(--muted); }
+  .row .go { color: var(--sunset); font-weight: 800; font-size: 18px; }
+  .rank { font-size: 12px; font-weight: 800; color: var(--sea); width: 18px; text-align: center; }
+
+  /* 4. 발견 */
+  .cards { margin: 12px 16px 16px; display: grid; gap: 12px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .card .ph { height: 86px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: flex-start; color: #fff; font-size: 12px; font-weight: 800; border: 0; width: 100%; text-align: left; }
+  .card .ph .io { background: rgba(255,255,255,.28); padding: 2px 8px; border-radius: 99px; font-size: 11px; }
+  .card .bd { padding: 10px 14px 12px; }
+  .card h4 { margin: 0; font-size: 17px; }
+  .card p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .card .acts { display: flex; gap: 8px; margin-top: 10px; }
+  .card .acts .btn { padding: 9px 12px; font-size: 13px; }
+  .card.visited { opacity: .55; }
+  .nodata { margin: 16px; background: #fff; border: 1px dashed #c9d2d8; border-radius: 18px; padding: 16px; }
+  .nodata p { margin: 0 0 10px; }
+
+  /* 5. 상세 */
+  .hero { height: 190px; position: relative; flex: none; color: #fff; padding: 12px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .back { border: 0; background: rgba(20,26,36,.35); color: #fff; width: 38px; height: 38px; border-radius: 50%; font-size: 20px; font-weight: 800; }
+  .hero h2 { margin: 0; font-size: 28px; letter-spacing: -0.02em; text-shadow: 0 1px 8px rgba(0,0,0,.2); }
+  .hero .tags { display: flex; gap: 6px; margin-top: 4px; }
+  .hero .tags .tag { background: rgba(255,255,255,.28); color: #fff; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .fact { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .fact span { display: block; font-size: 11.5px; color: var(--muted); }
+  .fact b { font-size: 16px; }
+  .fact.wide { grid-column: 1 / -1; }
+  .story { background: #fff; border-left: 4px solid var(--sunset); border-radius: 4px 14px 14px 4px; padding: 10px 14px; margin: 0 0 12px; }
+  .story span { font-size: 11.5px; font-weight: 800; color: var(--sunset); }
+  .story p { margin: 4px 0 0; font-size: 14px; }
+  .note { background: #fff1e8; border-radius: 14px; padding: 10px 12px; margin: 0 0 8px; font-size: 13px; }
+  .note b { color: #c45a23; }
+  .check { font-size: 12.5px; color: var(--sea); background: #eef7f7; border-radius: 14px; padding: 10px 12px; margin: 0 0 16px; }
+  .dock { flex: none; display: flex; gap: 8px; padding: 10px 16px 16px; background: #fff; border-top: 1px solid var(--line); }
+  .dock .btn.primary { flex: 1.6; }
+  .dock .btn.secondary { flex: 1; }
+
+  /* 시간대 고르기 */
+  .overlay { position: absolute; inset: 0; background: rgba(20,26,36,.45); display: none; align-items: flex-end; z-index: 20; }
+  .overlay.on { display: flex; }
+  .picker { background: #fff; width: 100%; border-radius: 24px 24px 0 0; padding: 18px 18px 22px; animation: up .22s ease-out; }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+  .picker h3 { margin: 0 0 4px; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .slots button { border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 4px; font-weight: 700; }
+  .slots button .e { display: block; font-size: 20px; }
+  .slots button.best { border-color: var(--sunset); }
+  .toast { position: absolute; left: 16px; right: 16px; bottom: 86px; background: var(--night); color: #fff; padding: 11px 14px; border-radius: 14px; font-size: 14px; z-index: 30; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; }
+  .toast.on { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="demo" role="group" aria-label="이야기 장면 바꾸기">
+  <span>이야기 장면:</span>
+  <button data-scene="rain" aria-pressed="true">④ 둘째 날 아침 · 비</button>
+  <button data-scene="sunset" aria-pressed="false">⑥ 노을 40분 전</button>
+  <button id="restart">처음부터</button>
+</div>
+
+<div class="phone">
+<div class="app" id="app">
+
+  <!-- 1. 첫 실행 · 동반자 선택 -->
+  <section class="screen sky-morning" id="s-start" aria-label="첫 실행">
+    <div class="status"><span>14:10</span><span>● ● ●</span></div>
+    <div class="scroll">
+      <div class="olle" style="margin:6px 0 0;"><div class="av">올레</div><div class="bubble">제주에 사는 친구처럼 <b>지금 가기 좋은 곳</b>을 하나씩 알려 드릴게요.</div></div>
+      <h1 class="hello">반가워요, 저는 올레예요</h1>
+      <p class="q">먼저, 누구랑 왔어요?</p>
+      <div class="pick" id="companions">
+        <button data-c="couple" aria-pressed="false"><span class="e">💑</span>연인·배우자랑</button>
+        <button data-c="kids" aria-pressed="false"><span class="e">🧒</span>아이랑</button>
+        <button data-c="parents" aria-pressed="false"><span class="e">👵</span>부모님이랑</button>
+        <button data-c="solo" aria-pressed="false"><span class="e">🎒</span>혼자</button>
+      </div>
+      <p class="q">언제까지 제주에 있어요?</p>
+      <div class="days" id="days">
+        <button data-d="2박 3일" aria-pressed="true">2박 3일</button>
+        <button data-d="3박 4일" aria-pressed="false">3박 4일</button>
+        <button data-d="더 길게" aria-pressed="false">더 길게</button>
+      </div>
+      <p class="hint">같이 온 사람은 나중에 언제든 바꿀 수 있어요.</p>
+      <div style="margin-top:auto;"><button class="btn primary block" id="startBtn" disabled>제주 친구 만나기</button></div>
+    </div>
+  </section>
+
+  <!-- 2. 홈 · 오늘 하루 -->
+  <section class="screen" id="s-home" aria-label="홈">
+    <div class="rain-drops" id="drops"></div>
+    <div class="status"><span id="clock">08:00</span><span>● ● ●</span></div>
+    <div class="scroll">
+      <div class="home-top">
+        <button class="who" id="whoBtn" title="같이 온 사람 바꾸기">연인과 · 둘째 날</button>
+        <div class="weather" id="weather"></div>
+        <p class="when" id="whenLabel"></p>
+        <div class="big" id="bigTitle"></div>
+        <div class="olle"><div class="av">올레</div><div class="bubble" id="homeSay"></div></div>
+        <div id="mainSlot"></div>
+        <div id="rainSlot"></div>
+        <p class="alts-h">이런 곳도 있어요</p>
+        <div class="alts" id="alts"></div>
+      </div>
+      <div class="sheet">
+        <h4>내 오늘 일정</h4>
+        <ul class="plan" id="plan"></ul>
+      </div>
+    </div>
+    <nav class="tabbar" aria-label="하단 탭">
+      <button data-go="map"><span class="ic">🗺</span>주변 지도</button>
+      <button data-go="home" aria-current="page"><span class="ic">☀</span>홈</button>
+      <button data-go="discover"><span class="ic">✨</span>발견</button>
+    </nav>
+  </section>
+
+  <!-- 3. 주변 지도 -->
+  <section class="screen" id="s-map" aria-label="주변 지도">
+    <div class="head">
+      <div class="status" style="padding:2px 4px 0;"><span class="clk">08:00</span><span>● ● ●</span></div>
+      <h2>숙소 근처예요</h2>
+      <div class="olle"><div class="av">올레</div><div class="bubble" id="mapSay">숙소에서 가까운 오름부터 보여 드릴게요.</div></div>
+    </div>
+    <div class="scroll">
+      <div class="mapbox"><svg viewBox="0 0 340 190" id="mapSvg" role="img" aria-label="제주 섬 지도 위 오름 위치"></svg></div>
+      <p class="maplegend">● 오름 · 🏠 숙소(서쪽 애월, 이야기 속 가정) · ✈ 공항 · 위치는 대략이에요</p>
+      <div class="picked" id="picked"></div>
+      <p style="margin:14px 18px 0;font-size:13px;font-weight:700;color:var(--muted);">숙소에서 가까운 순</p>
+      <div class="list" id="mapList"></div>
+    </div>
+    <nav class="tabbar" aria-label="하단 탭">
+      <button data-go="map" aria-current="page"><span class="ic">🗺</span>주변 지도</button>
+      <button data-go="home"><span class="ic">☀</span>홈</button>
+      <button data-go="discover"><span class="ic">✨</span>발견</button>
+    </nav>
+  </section>
+
+  <!-- 4. 발견 -->
+  <section class="screen" id="s-discover" aria-label="발견">
+    <div class="head">
+      <div class="status" style="padding:2px 4px 0;"><span class="clk">08:00</span><span>● ● ●</span></div>
+      <h2>처음 가 보는 곳</h2>
+      <div class="olle"><div class="av">올레</div><div class="bubble" id="discSay"></div></div>
+      <div class="chips" id="filters" style="margin-top:6px;">
+        <button class="chip" data-f="all">전체</button>
+        <button class="chip off" data-f="short">가볍게 (정상 15분)</button>
+        <button class="chip off" data-f="reed">가을 억새</button>
+        <button class="chip off" data-f="sunrise">해돋이</button>
+        <button class="chip off" data-f="indoor">🏠 실내만</button>
+      </div>
+    </div>
+    <div class="scroll"><div id="discList"></div></div>
+    <nav class="tabbar" aria-label="하단 탭">
+      <button data-go="map"><span class="ic">🗺</span>주변 지도</button>
+      <button data-go="home"><span class="ic">☀</span>홈</button>
+      <button data-go="discover" aria-current="page"><span class="ic">✨</span>발견</button>
+    </nav>
+  </section>
+
+  <!-- 5. 장소 상세 -->
+  <section class="screen" id="s-detail" aria-label="장소 상세">
+    <div class="hero" id="hero">
+      <button class="back" id="backBtn" aria-label="뒤로">‹</button>
+      <div><h2 id="dName"></h2><div class="tags" id="dTags"></div></div>
+    </div>
+    <div class="scroll pad" id="dBody"></div>
+    <div class="dock">
+      <button class="btn secondary" id="otherBtn">다른 곳 볼래요</button>
+      <button class="btn primary" id="addBtn">오늘 일정에 넣을래요</button>
+    </div>
+  </section>
+
+  <!-- 시간대 고르기 -->
+  <div class="overlay" id="slotSheet" role="dialog" aria-modal="true" aria-labelledby="slotTitle">
+    <div class="picker">
+      <h3 id="slotTitle">언제 갈까요?</h3>
+      <p class="empty" id="slotSay"></p>
+      <div class="slots" id="slots">
+        <button data-s="아침"><span class="e">🌅</span>아침</button>
+        <button data-s="낮"><span class="e">☀</span>낮</button>
+        <button data-s="노을"><span class="e">🌇</span>노을</button>
+        <button data-s="밤"><span class="e">🌙</span>밤</button>
+      </div>
+      <button class="btn secondary block" id="slotCancel">다음에 정할래요</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+</div>
+
+<!-- 오름 데이터: scripts/build_app.ps1이 data/oreums.json을 그대로 넣습니다 -->
+<script id="oreum-data" type="application/json">{
+  "title": "설문대할망이 들려주는 제주 오름 6곳",
+  "intro": "어이구, 혼저 옵서예. 이 할망이 치마폭에 흙을 담아 나르다 떨어뜨린 게 다 오름이 됐주게.",
+  "notice": "근디 높이랑 걷는 시간은 책마다 조금씩 다르게 적혀 있으니, 가기 전에 공식 안내(비짓제주, 제주특별자치도 같은 데)로 한 번 더 확인허라이.",
+  "oreums": [
+    {
+      "id": "seongsan-ilchulbong",
+      "name": "성산일출봉",
+      "location": "서귀포시 성산읍 성산리",
+      "heightM": 182,
+      "heightApprox": true,
+      "summitMinutes": { "min": 25, "max": 30 },
+      "roundTrip": "왕복 약 1시간",
+      "seasons": ["봄(3~4월, 주변 유채꽃)", "일출은 사계절"],
+      "story": "이 할망이 저 분화구 위에 등잔을 올려놓고 밤새 바느질을 했주. 그 불빛이 아직도 해 뜰 때 비친다이.",
+      "notes": []
+    },
+    {
+      "id": "saebyeol-oreum",
+      "name": "새별오름",
+      "location": "제주시 애월읍 봉성리",
+      "heightM": 519,
+      "heightApprox": false,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "왕복 약 1시간",
+      "seasons": ["가을(10~11월 억새)", "봄(3월 들불축제)"],
+      "story": "초저녁 샛별맹키로 혼자 덩그러니 서 있다고 '새별'이라 불렀주.",
+      "notes": []
+    },
+    {
+      "id": "darangshi-oreum",
+      "name": "다랑쉬오름",
+      "location": "제주시 구좌읍 세화리",
+      "heightM": 382,
+      "heightApprox": true,
+      "summitMinutes": { "min": 30, "max": 30 },
+      "roundTrip": "분화구 둘레 포함 왕복 약 1시간~1시간 30분",
+      "seasons": ["가을(억새)", "맑은 날 일출"],
+      "story": "분화구가 달처럼 동글동글허다고 '다랑쉬(달랑쉬)'라 했주. 하도 고와서 '오름의 여왕'이라고들 해.",
+      "notes": []
+    },
+    {
+      "id": "yongnuni-oreum",
+      "name": "용눈이오름",
+      "location": "제주시 구좌읍 종달리",
+      "heightM": 248,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "분화구 둘레 포함 왕복 약 1시간",
+      "seasons": ["가을(억새)", "이른 아침 일출"],
+      "story": "생긴 게 꼭 용이 드러누운 것 같다고 '용눈이'라 했댄 허여.",
+      "notes": [
+        { "type": "할망 당부 하나", "text": "이 오름은 쉬어야 헌다고 문을 닫은 적도 있어. 가기 전에 올라갈 수 있는지 꼭 알아보라이." },
+        { "type": "할망 당부 둘", "text": "길 난 데로만 걷고, 풀 밟거나 꺾지 말고, 쓰레기는 꼭 도로 가져가라. 할망 오름 아프다이." }
+      ]
+    },
+    {
+      "id": "ttarabi-oreum",
+      "name": "따라비오름",
+      "location": "서귀포시 표선면 가시리",
+      "heightM": 342,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "굼부리 둘레 포함 왕복 약 1시간",
+      "seasons": ["가을(10~11월 억새)"],
+      "story": "근처 오름들을 한 식구로 치믄 이 오름이 할아방 격이라 '땅하래비'라 부르던 게 '따라비'가 됐주.",
+      "notes": []
+    },
+    {
+      "id": "abu-oreum",
+      "name": "아부오름",
+      "location": "제주시 구좌읍 송당리",
+      "heightM": 301,
+      "heightApprox": true,
+      "summitMinutes": { "min": 10, "max": 15 },
+      "roundTrip": "분화구 둘레 포함 왕복 약 40분",
+      "seasons": ["가을(억새)", "분화구 안 삼나무 숲은 사계절"],
+      "story": "앞에서 보믄 아방이 듬직허게 앉아 있는 것 같다고 '아부(아버지)오름'이라 불렀주.",
+      "notes": []
+    }
+  ]
+}</script>
+<script>
+(function () {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('oreum-data').textContent);
+  const OREUMS = DATA.oreums;
+  const byId = Object.fromEntries(OREUMS.map(o => [o.id, o]));
+
+  // 지도 위 대략 위치 (주소 기준으로 손으로 찍은 값, 데이터에는 좌표가 없음)
+  const POS = {
+    'seongsan-ilchulbong': [318, 96, 'bl'], 'saebyeol-oreum': [104, 104, 'b'],
+    'darangshi-oreum': [266, 74, 'l'], 'yongnuni-oreum': [292, 86, 't'],
+    'ttarabi-oreum': [256, 128, 'b'], 'abu-oreum': [240, 96, 'l']
+  };
+  const HOME = [64, 88], AIRPORT = [150, 50];
+  const COMP = {
+    couple:  { label: '연인과', who: '둘이서', fit: '둘이서 걷기 좋아요' },
+    kids:    { label: '아이와', who: '아이랑', fit: '아이 걸음엔 짧은 길부터 골랐어요' },
+    parents: { label: '부모님과', who: '부모님이랑', fit: '오르막이 짧은 곳부터 골랐어요' },
+    solo:    { label: '혼자', who: '혼자서도', fit: '혼자 조용히 걷기 좋아요' }
+  };
+  const SCENES = {
+    rain:   { clock: '08:00', sky: 'sky-rain',   weather: '☔ 오전 비 · 오후 4시부터 갬', when: '오늘 노을 18:40 · 볼 수 있을 가능성 보통', title: '비 오는 아침이에요', best: '낮' },
+    sunset: { clock: '17:58', sky: 'sky-sunset', weather: '☀ 맑음 · 서쪽 바람 약함',      when: '노을까지',                             title: '42분 남았어요',     best: '노을' }
+  };
+  const PALETTE = ['#17808a', '#2f9aa0', '#5b8f6a', '#c8687a', '#6b7fb0', '#d07a45'];
+
+  const state = { companion: null, days: '2박 3일', scene: 'rain', visited: new Set(), plan: [], current: null, history: [], filter: 'all', mapSel: null };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // 데이터에서 바로 꺼내 쓰는 값
+  const range = o => o.summitMinutes.min === o.summitMinutes.max ? `${o.summitMinutes.min}분` : `${o.summitMinutes.min}~${o.summitMinutes.max}분`;
+  const height = o => `${o.heightApprox ? '약 ' : ''}${o.heightM}m`;
+  const town = o => (o.location.split(' ')[1] || o.location).replace(/[읍면동리]$/, '');
+  const dist = o => Math.hypot(POS[o.id][0] - HOME[0], POS[o.id][1] - HOME[1]);
+  const color = o => PALETTE[OREUMS.indexOf(o) % PALETTE.length];
+  const has = (o, word) => o.seasons.some(s => s.includes(word));
+  const art = (o, h) => `background: linear-gradient(180deg, ${state.scene === 'sunset' ? '#f7b27c, #e9785a 58%' : '#bfe3f2, #9fd0e6 58%'}, ${color(o)} 59%, #1d3550);` + (h ? `height:${h}px;` : '');
+
+  // 지금 장면에 맞는 추천: 큰 카드 1 + 다른 곳 2
+  function recommend() {
+    const planned = new Set(state.plan.map(p => p.id));
+    const list = OREUMS.filter(o => !state.visited.has(o.id) && !planned.has(o.id));
+    const shortFirst = state.scene === 'rain' || state.companion === 'kids' || state.companion === 'parents';
+    list.sort(state.scene === 'sunset'
+      ? (a, b) => dist(a) - dist(b)
+      : (a, b) => (shortFirst ? a.summitMinutes.max - b.summitMinutes.max : 0) || dist(a) - dist(b));
+    return list.slice(0, 3);
+  }
+  function reason(o) {
+    const c = COMP[state.companion || 'couple'];
+    if (state.scene === 'sunset') return `숙소에서 가장 가까운 오름이에요. 정상까지 ${range(o)}, 지금 나서면 노을에 맞아요.`;
+    return `비 그치는 4시 뒤에 가요. 정상까지 ${range(o)}이라 젖은 길도 짧아요. ${c.fit}.`;
+  }
+
+  // ---------- 화면 이동 ----------
+  function go(name, id, opts) {
+    const now = document.querySelector('.screen.on');
+    if (now && !(opts && opts.replace)) state.history.push({ name: now.id.slice(2), id: state.current });
+    if (id) state.current = id;
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
+    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: () => {} })[name]();
+    const sc = $('#s-' + name + ' .scroll'); if (sc) sc.scrollTop = 0;
+  }
+  function back() {
+    const prev = state.history.pop();
+    if (!prev) return go('home', null, { replace: true });
+    if (prev.id) state.current = prev.id;
+    go(prev.name, prev.id, { replace: true });
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-go]'); if (t) { state.history = []; go(t.dataset.go, null, { replace: true }); return; }
+    const d = e.target.closest('[data-open]'); if (d) go('detail', d.dataset.open);
+  });
+
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600);
+  }
+
+  // ---------- 1. 첫 실행 ----------
+  $('#companions').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.companion = b.dataset.c;
+    document.querySelectorAll('#companions button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('#startBtn').disabled = false;
+  });
+  $('#days').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.days = b.dataset.d;
+    document.querySelectorAll('#days button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  $('#startBtn').addEventListener('click', () => {
+    const c = COMP[state.companion];
+    state.history = [];
+    go('home', null, { replace: true });
+    toast(`좋아요, ${c.who} 보기 좋은 곳으로 골라 드릴게요.`);
+  });
+  $('#whoBtn').addEventListener('click', () => go('start'));
+
+  // ---------- 2. 홈 ----------
+  function renderHome() {
+    const sc = SCENES[state.scene], c = COMP[state.companion || 'couple'];
+    const home = $('#s-home');
+    home.className = 'screen on ' + sc.sky;
+    $('#drops').style.display = state.scene === 'rain' ? 'block' : 'none';
+    $('#clock').textContent = sc.clock;
+    $('#whoBtn').textContent = `${c.label} · 둘째 날`;
+    $('#weather').textContent = sc.weather;
+    $('#whenLabel').textContent = sc.when;
+    $('#bigTitle').textContent = sc.title;
+
+    const [main, ...alts] = recommend();
+    $('#homeSay').innerHTML = state.scene === 'rain'
+      ? `걱정 마요, <b>오후 4시엔 그쳐요.</b> 오름 길이 젖어 있으니 ${c.who} 짧은 곳부터 골랐어요.`
+      : `지금 출발하면 <b>노을에 딱 맞아요.</b> ${main ? esc(main.name) + '은 숙소에서 제일 가까워요.' : ''}`;
+
+    $('#mainSlot').innerHTML = main ? `
+      <button class="main-card" data-open="${main.id}">
+        <div class="img" style="${art(main)}"></div>
+        <div class="body">
+          <div class="eyebrow">지금은 여기요</div>
+          <h3>${esc(main.name)}</h3>
+          <div class="meta"><span>정상까지 <b>${range(main)}</b></span>·<span>${esc(main.roundTrip)}</span>·<span>🌿 야외</span></div>
+          <p class="reason">${esc(reason(main))}</p>
+        </div>
+      </button>` : `<div class="main-card"><div class="body"><p class="reason">오름은 다 일정에 넣었거나 가 봤네요! 발견에서 "다시 볼래요"를 누르면 돌아와요.</p></div></div>`;
+
+    $('#rainSlot').innerHTML = state.scene === 'rain'
+      ? `<button class="btn rain block rain-btn" id="indoorBtn">☔ 실내 장소 보기</button>` : '';
+    const ib = $('#indoorBtn'); if (ib) ib.onclick = () => { state.filter = 'indoor'; go('discover'); };
+
+    $('#alts').innerHTML = alts.map(o => `
+      <button class="alt" data-open="${o.id}"><b>${esc(o.name)}</b>정상까지 ${range(o)} · ${esc(town(o))}</button>`).join('')
+      || `<p class="empty" style="color:inherit">더 보여 드릴 곳이 없어요.</p>`;
+    $('.alts-h').style.display = alts.length ? '' : 'none';
+    renderPlan();
+  }
+  function renderPlan() {
+    const order = ['아침', '낮', '노을', '밤'];
+    const items = state.plan.slice().sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot));
+    $('#plan').innerHTML = items.length ? items.map((p, i) => `
+      <li><span class="slot">${p.slot}</span><button class="link" data-open="${p.id}">${esc(byId[p.id].name)}</button>
+      <button class="x" data-del="${p.id}" aria-label="${esc(byId[p.id].name)} 일정에서 빼기">빼기</button></li>`).join('')
+      : `<li><p class="empty">아직 정한 곳이 없어요. 하나만 골라 볼까요?</p></li>`;
+    document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      state.plan = state.plan.filter(p => p.id !== b.dataset.del); renderPlan(); toast('일정에서 뺐어요.');
+    });
+  }
+
+  // ---------- 3. 주변 지도 ----------
+  function renderMap() {
+    document.querySelectorAll('.clk').forEach(x => x.textContent = SCENES[state.scene].clock);
+    const c = COMP[state.companion || 'couple'];
+    $('#mapSay').textContent = `숙소에서 가까운 오름부터 보여 드릴게요. 점을 누르면 아래에 보여 드려요.`;
+    const sorted = OREUMS.slice().sort((a, b) => dist(a) - dist(b));
+    if (!state.mapSel) state.mapSel = sorted[0].id;
+    const lab = { bl: [6, 16, 'end'], r: [9, 3, 'start'], l: [-9, 3, 'end'], t: [0, -9, 'middle'], b: [0, 16, 'middle'] };
+    $('#mapSvg').innerHTML = `
+      <path d="M22 104 C 26 74, 70 52, 120 44 C 170 34, 236 40, 286 58 C 316 68, 334 86, 330 104 C 326 126, 292 150, 240 160 C 184 172, 116 170, 70 154 C 38 142, 20 124, 22 104 Z" fill="#cfe6c6" stroke="#a9cfa0" stroke-width="1.5"/>
+      <ellipse cx="170" cy="104" rx="26" ry="16" fill="#b7d6a9"/><text x="170" y="107" text-anchor="middle" style="font:700 8px var(--font);fill:#6c8f62">한라산</text>
+      <text x="${HOME[0]}" y="${HOME[1] + 4}" text-anchor="middle" style="font-size:13px">🏠</text>
+      <text x="${AIRPORT[0]}" y="${AIRPORT[1] + 4}" text-anchor="middle" style="font-size:11px">✈</text>
+      ${OREUMS.map(o => { const [x, y, side] = POS[o.id], [dx, dy, anc] = lab[side];
+        return `<g class="pin${o.id === state.mapSel ? ' sel' : ''}" data-pin="${o.id}" tabindex="0" role="button" aria-label="${esc(o.name)}">
+          <circle cx="${x}" cy="${y}" r="12" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="${o.id === state.mapSel ? 6.5 : 5}"/>
+          <text x="${x + dx}" y="${y + dy}" text-anchor="${anc}">${esc(o.name)}</text></g>`; }).join('')}`;
+    document.querySelectorAll('[data-pin]').forEach(p => {
+      const pick = () => { state.mapSel = p.dataset.pin; renderMap(); };
+      p.addEventListener('click', pick);
+      p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+    const s = byId[state.mapSel];
+    $('#picked').innerHTML = `
+      <button class="main-card" data-open="${s.id}" style="box-shadow:0 4px 14px rgba(0,0,0,.08)">
+        <div class="body">
+          <div class="eyebrow">고른 곳</div><h3>${esc(s.name)}</h3>
+          <div class="meta"><span>${esc(s.location)}</span>·<span>정상까지 <b>${range(s)}</b></span>·<span>${height(s)}</span></div>
+        </div>
+      </button>`;
+    $('#mapList').innerHTML = sorted.map((o, i) => `
+      <button class="row" data-open="${o.id}">
+        <span class="rank">${i + 1}</span>
+        <span class="thumb" style="${art(o)}"></span>
+        <span class="t"><b>${esc(o.name)}${state.visited.has(o.id) ? ' <span class="tag dim">가 봤어요</span>' : ''}</b><span>${esc(town(o))} · 정상까지 ${range(o)}</span></span>
+        <span class="go">›</span>
+      </button>`).join('');
+  }
+
+  // ---------- 4. 발견 ----------
+  const FILTERS = {
+    all: () => true,
+    short: o => o.summitMinutes.max <= 15,
+    reed: o => has(o, '억새'),
+    sunrise: o => has(o, '일출'),
+    indoor: () => false
+  };
+  $('#filters').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]'); if (!b) return;
+    state.filter = b.dataset.f; renderDiscover();
+  });
+  function renderDiscover() {
+    document.querySelectorAll('.clk').forEach(x => x.textContent = SCENES[state.scene].clock);
+    document.querySelectorAll('#filters .chip').forEach(b => b.classList.toggle('off', b.dataset.f !== state.filter));
+    $('#discSay').textContent = state.scene === 'rain'
+      ? '지금 앱에는 오름만 있어서, 비 그친 뒤에 가기 좋은 순서로 골랐어요.'
+      : '노을 뒤에도 갈 곳이 남았어요. 처음 가 볼 만한 곳으로 골랐어요.';
+    const list = OREUMS.filter(FILTERS[state.filter]);
+    list.sort((a, b) => (state.visited.has(a.id) - state.visited.has(b.id)) || (state.scene === 'rain' ? a.summitMinutes.max - b.summitMinutes.max : 0));
+
+    if (state.filter === 'indoor') {
+      const s = OREUMS.slice().sort((a, b) => a.summitMinutes.max - b.summitMinutes.max)[0];
+      $('#discList').innerHTML = `<div class="nodata">
+        <p><b>아직 실내 장소가 없어요.</b></p>
+        <p class="empty">지금 앱에 담긴 곳은 오름 ${OREUMS.length}곳뿐이에요. 비가 그치는 4시에 정상까지 ${range(s)}인 ${esc(s.name)} 어때요?</p>
+        <div style="display:flex;gap:8px;"><button class="btn primary" data-open="${s.id}">${esc(s.name)} 볼래요</button><button class="btn secondary" id="allBtn">전체 볼래요</button></div>
+      </div>`;
+      $('#allBtn').onclick = () => { state.filter = 'all'; renderDiscover(); };
+      return;
+    }
+    $('#discList').innerHTML = `<div class="cards">${list.map(o => {
+      const v = state.visited.has(o.id);
+      const label = has(o, '억새') ? '가을 억새' : has(o, '일출') ? '해돋이' : '처음 가 보는 곳';
+      return `<article class="card${v ? ' visited' : ''}">
+        <button class="ph" style="${art(o)}" data-open="${o.id}"><span>${label}</span><span class="io">🌿 야외</span></button>
+        <div class="bd">
+          <h4>${esc(o.name)}</h4>
+          <p>${esc(town(o))} · 정상까지 ${range(o)} · ${esc(o.roundTrip)}</p>
+          <div class="acts">
+            <button class="btn secondary" data-open="${o.id}">자세히 볼래요</button>
+            <button class="btn ${v ? 'secondary' : 'rain'}" style="${v ? '' : 'border-color:var(--line)'}" data-visit="${o.id}">${v ? '다시 볼래요' : '가 봤어요'}</button>
+          </div>
+        </div></article>`; }).join('')}</div>`
+      + (list.length ? '' : `<div class="nodata"><p class="empty">이 조건에 맞는 곳이 없어요.</p></div>`);
+    document.querySelectorAll('[data-visit]').forEach(b => b.onclick = () => {
+      const id = b.dataset.visit;
+      if (state.visited.has(id)) { state.visited.delete(id); toast('다시 추천에 넣을게요.'); }
+      else { state.visited.add(id); toast('알겠어요, 다음부턴 빼고 알려 드릴게요.'); }
+      renderDiscover();
+    });
+  }
+
+  // ---------- 5. 장소 상세 ----------
+  function renderDetail() {
+    const o = byId[state.current], c = COMP[state.companion || 'couple'];
+    $('#hero').setAttribute('style', art(o, 190));
+    $('#dName').textContent = o.name;
+    $('#dTags').innerHTML = `<span class="tag">🌿 야외</span><span class="tag">${esc(town(o))}</span><span class="tag">${height(o)}</span>`;
+    const say = state.scene === 'rain'
+      ? `비 그치고 가요. 정상까지 ${range(o)}이에요. ${c.fit}.`
+      : `${dist(o) === Math.min(...OREUMS.map(dist)) ? '숙소에서 제일 가까워요. ' : ''}정상까지 ${range(o)}이에요. ${c.fit}.`;
+    $('#dBody').innerHTML = `
+      <div class="olle"><div class="av">올레</div><div class="bubble" style="background:#fff7f2;border:1px solid #f8d6c3;box-shadow:none">${esc(say)}</div></div>
+      <div class="facts">
+        <div class="fact"><span>정상까지</span><b>${range(o)}</b></div>
+        <div class="fact"><span>높이</span><b>${height(o)}</b></div>
+        <div class="fact wide"><span>다녀오는 시간</span><b>${esc(o.roundTrip)}</b></div>
+        <div class="fact wide"><span>좋은 때</span><b style="font-size:14px">${o.seasons.map(esc).join(' · ')}</b></div>
+        <div class="fact wide"><span>위치</span><b style="font-size:14px">${esc(o.location)}</b></div>
+      </div>
+      <div class="story"><span>설문대할망이 들려주는 이야기</span><p>“${esc(o.story)}”</p></div>
+      ${o.notes.map(n => `<div class="note"><b>${esc(n.type)}</b> ${esc(n.text)}</div>`).join('')}
+      <div class="check">✓ 협찬 아니에요 · 높이와 걷는 시간은 자료마다 조금씩 달라요. 가기 전에 공식 안내로 한 번 더 확인하세요.</div>
+      <button class="btn ${state.visited.has(o.id) ? 'secondary' : 'rain'} block" style="border-color:var(--line);margin-bottom:16px" id="dVisit">${state.visited.has(o.id) ? '다시 볼래요' : '가 봤어요'}</button>`;
+    $('#dVisit').onclick = () => {
+      if (state.visited.has(o.id)) { state.visited.delete(o.id); toast('다시 추천에 넣을게요.'); }
+      else { state.visited.add(o.id); toast('알겠어요, 다음부턴 빼고 알려 드릴게요.'); }
+      renderDetail();
+    };
+    const inPlan = state.plan.find(p => p.id === o.id);
+    $('#addBtn').textContent = inPlan ? `${inPlan.slot}에 넣었어요 ✓` : '오늘 일정에 넣을래요';
+  }
+  $('#backBtn').addEventListener('click', back);
+  $('#otherBtn').addEventListener('click', back);
+  $('#addBtn').addEventListener('click', () => {
+    const o = byId[state.current], best = SCENES[state.scene].best;
+    $('#slotSay').textContent = `${o.name}, 언제 갈지 골라 주세요. 오늘은 ${best}이 좋아요.`;
+    document.querySelectorAll('#slots button').forEach(b => b.classList.toggle('best', b.dataset.s === best));
+    $('#slotSheet').classList.add('on');
+    $('#slots button.best').focus();
+  });
+  $('#slots').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const o = byId[state.current];
+    state.plan = state.plan.filter(p => p.id !== o.id).concat({ id: o.id, slot: b.dataset.s });
+    $('#slotSheet').classList.remove('on');
+    state.history = [];
+    go('home', null, { replace: true });
+    toast(b.dataset.s === '노을' ? `${o.name}, 노을 보러 가는 걸로 넣었어요.` : `${o.name}, ${b.dataset.s}에 넣었어요. 하루가 바뀌었어요.`);
+  });
+  $('#slotCancel').addEventListener('click', () => $('#slotSheet').classList.remove('on'));
+  $('#slotSheet').addEventListener('click', e => { if (e.target.id === 'slotSheet') $('#slotSheet').classList.remove('on'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#slotSheet').classList.remove('on'); });
+
+  // ---------- 이야기 장면 바꾸기 ----------
+  document.querySelectorAll('[data-scene]').forEach(b => b.addEventListener('click', () => {
+    state.scene = b.dataset.scene;
+    document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (!state.companion) state.companion = 'couple';
+    state.history = [];
+    go('home', null, { replace: true });
+  }));
+  $('#restart').addEventListener('click', () => {
+    Object.assign(state, { companion: null, scene: 'rain', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null });
+    document.querySelectorAll('#companions button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x.dataset.scene === 'rain'));
+    $('#startBtn').disabled = true;
+    go('start', null, { replace: true });
+  });
+
+  go('start', null, { replace: true });
+})();
+</script>
+</body>
+</html>

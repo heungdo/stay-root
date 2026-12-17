@@ -544,6 +544,18 @@
   }
   function ruleAnswer(text) {
     const t = text.toLowerCase();
+    // 홈페이지 '취향 테스트' 결과에서 넘어온 질문: 노을 체크인과 이달 일몰, 고른 독채로 답해요
+    if (/취향 테스트/.test(text)) {
+      const mm = String(new Date().getMonth() + 1);
+      const sun = STAY.sunsetByMonth[mm];
+      const [h, mi] = sun.split(':').map(Number), arrive = h * 60 + mi - 40;
+      const room = STAY.rooms.find(r => text.includes(r.name));
+      const r = ruleRecommend('place', '바다·노을');
+      return { answer: '결과에 맞춰 알려드릴게요. 이달 일몰은 대략 ' + sun + '쯤이라 ' + Math.floor(arrive / 60) + ':' + String(arrive % 60).padStart(2, '0') +
+        ' 전후에 도착하시면 좋아요. ' + STAY.checkIn.sunsetCheckIn.replace('노을 체크인: ', '노을 체크인은 ') +
+        (room ? ' ' + room.name + '에는 ' + room.features.join(', ') + '이 있어요.' : '') + ' ' + STAY.bath + ' 노을이 잘 보이는 곳도 골라 봤어요.',
+        recommendations: r.recommendations, followUps: ['주변 맛집도 알려드릴까요?', '비 오는 날 갈 곳도 알려드릴까요?'] };
+    }
     // 여행 일정 질문 (홈페이지 '여행 맞춤 정보'에서 넘어온 질문 포함): 숙소 이용 핵심과 가까운 장소로 답해요
     if (/일정|여행해|여행 가|코스|계획/.test(text)) {
       const mm = String(new Date().getMonth() + 1);

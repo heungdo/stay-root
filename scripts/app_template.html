@@ -367,6 +367,7 @@
       <button class="back" id="backBtn" aria-label="뒤로">‹</button>
       <div><h2 id="dName"></h2><div class="tags" id="dTags"></div></div>
     </div>
+    <div class="ai-cap" id="heroCap" style="display:none;padding:3px 14px 0;font-size:11px;color:var(--muted);text-align:right">AI로 만든 이미지</div>
     <div class="scroll pad" id="dBody"></div>
     <div class="dock">
       <button class="btn secondary" id="otherBtn">다른 곳 볼래요</button>
@@ -545,7 +546,7 @@
   const art = (o, h) => `background: ${hill(o)} bottom/100% 70% no-repeat, linear-gradient(180deg, ${state.scene === 'sunset' ? '#f7b27c, #e9785a' : '#bfe3f2, #9fd0e6'});` + (h ? `height:${h}px;` : '');
 
   // 결과 카드용 그림: 이미지 파일이 있으면 그 그림을 쓰고(못 불러오면 기본 그림이 뒤에 깔려요), 없으면 기본 그림
-  const cardArt = o => o.image ? art(o).replace('background: ', `background: url('${o.image}') center/cover no-repeat, `) : art(o);
+  const cardArt = (o, h) => o.image ? art(o, h).replace('background: ', `background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35)), url('${o.image}') center/cover no-repeat, `) : art(o, h);
   const phClass = o => o.image ? 'ph img' : 'ph';
   const aiCap = o => o.image ? '<span class="ai-cap">AI로 만든 이미지</span>' : '';
 
@@ -918,7 +919,7 @@
     } else if (main) {
       $('#mainSlot').innerHTML = `
       <button class="main-card" data-open="${main.id}">
-        <div class="img" style="${art(main)}"></div>
+        <div class="img" style="${cardArt(main)}"></div>
         <div class="body">
           <div class="eyebrow">${rain && !isIndoor(main) ? '비 그치면 여기요' : '지금은 여기요'}</div>
           <h3>${esc(main.name)}</h3>
@@ -973,7 +974,7 @@
       : '숙소 근처엔 고를 곳이 없어서, 가까운 순서로 골랐어요. 오늘 노을은 18:40이에요.';
     $('#sunList').innerHTML = picks.map((o, i) => `
       <button class="row" data-sun="${o.id}">
-        <span class="rank">${i + 1}</span><span class="thumb" style="${art(o)}"></span>
+        <span class="rank">${i + 1}</span><span class="thumb" style="${cardArt(o)}"></span>
         <span class="t"><b>${esc(o.name)}${inPlan(o.id) ? ` <span class="tag">${inPlan(o.id).slot} 일정 → 노을로 옮기기</span>` : ''}</b><span>🚗 ${far(o).text} · 정상까지 ${range(o)}</span></span><span class="go">+</span>
       </button>`).join('') || `<div class="nodata" style="margin:0"><p class="empty">노을 볼 곳으로 더 고를 오름이 없어요. 가 본 곳을 다시 추천받을 수 있어요.</p>
         <button class="btn secondary block" data-go="discover" id="sunToDisc">가 본 곳 다시 볼래요</button></div>`;
@@ -1024,7 +1025,7 @@
     $('#mapList').innerHTML = sorted.map((o, i) => `
       <button class="row" data-open="${o.id}">
         <span class="rank">${i + 1}</span>
-        <span class="thumb" style="${art(o)}"></span>
+        <span class="thumb" style="${cardArt(o)}"></span>
         <span class="t"><b>${esc(o.name)}${state.visited.has(o.id) ? ' <span class="tag dim">가 봤어요</span>' : ''}</b><span>🚗 ${far(o).text} · ${esc(town(o))} · 정상까지 ${range(o)}</span></span>
         <span class="go">›</span>
       </button>`).join('');
@@ -1062,7 +1063,7 @@
       const v = state.visited.has(o.id);
       const label = has(o, '억새') ? '가을 억새' : has(o, '일출') ? '해돋이' : '처음 가 보는 곳';
       return `<article class="card${v ? ' visited' : ''}">
-        <button class="ph" style="${art(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span>${label}</span>${io(o) ? `<span>${io(o)}</span>` : ''}</button>
+        <button class="${phClass(o)}" style="${cardArt(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span>${label}</span>${io(o) ? `<span>${io(o)}</span>` : ''}</button>${aiCap(o)}
         <div class="bd">
           <h4>${esc(o.name)}</h4>
           <p>🚗 ${far(o).text} · ${esc(town(o))} · 정상까지 ${range(o)}</p>
@@ -1092,7 +1093,8 @@
   // ---------- 5. 장소 상세 ----------
   function renderDetail() {
     const o = byId[state.current], c = COMP[state.companion || 'couple'];
-    $('#hero').setAttribute('style', art(o, 200));
+    $('#hero').setAttribute('style', cardArt(o, 200));
+    $('#heroCap').style.display = o.image ? 'block' : 'none';
     $('#dName').textContent = o.name;
     $('#dTags').innerHTML = `${io(o) ? `<span class="tag">${io(o)}</span>` : ''}<span class="tag">${esc(town(o))}</span><span class="tag">${height(o)}</span>`;
     const f = far(o);

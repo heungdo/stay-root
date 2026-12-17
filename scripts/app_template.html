@@ -759,10 +759,10 @@
     const b = e.target.closest('button[data-v]'); if (!b) return;
     pfSet(PFL()[state.pfStep].key, b.dataset.v); renderPrefs();
   });
-  const pfPrev = () => { if (state.pfStep > 0) { state.pfStep--; renderPrefs(); } else back(); };
+  const pfPrev = () => { if (state.pfStep > 0) { state.pfStep--; renderPrefs(); } else if (!state.companion) go('start', null, { replace: true }); else back(); };   // 동행을 아직 안 골랐으면 첫 화면으로
   $('#pfPrev').addEventListener('click', pfPrev);
   $('#pfBack').addEventListener('click', pfPrev);
-  $('#pfSkip').addEventListener('click', () => { back(); toast('괜찮아요, 나중에 언제든 알려 주세요.'); });
+  $('#pfSkip').addEventListener('click', () => { if (!state.companion) { go('start', null, { replace: true }); return; } back(); toast('괜찮아요, 나중에 언제든 알려 주세요.'); });
   $('#pfNext').addEventListener('click', () => {
     if (state.pfStep < PFL().length - 1) { state.pfStep++; renderPrefs(); return; }
     state.history = []; state.seen.clear(); go('result', null, { replace: true }); showLoading();
@@ -1275,6 +1275,8 @@
   });
 
   go('start', null, { replace: true });
+  // 랜딩페이지의 '지금 써 보기'(index.html#prefs)로 들어오면 첫 화면을 건너뛰고 바로 취향 질문부터 시작해요
+  if (location.hash === '#prefs') { state.pfStep = 0; go('prefs', null, { replace: true }); }
 })();
 </script>
 </body>

@@ -75,6 +75,18 @@
   .steps b { display: block; font-size: 18px; margin-bottom: 6px; }
   .steps span { color: var(--muted); font-size: 15px; }
 
+  /* 새 기능: 취향 → 추천 3곳 (실제 앱 화면) */
+  .feature { background: linear-gradient(180deg, #fff, #fdf1e6); }
+  .feature .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+  .feature ul { list-style: none; padding: 0; margin: 24px 0 30px; display: grid; gap: 10px; }
+  .feature li { position: relative; padding-left: 36px; }
+  .feature li::before { content: "✓"; position: absolute; left: 0; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--sea); color: #fff; font-size: 14px; font-weight: 800; display: grid; place-items: center; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .shots figure { margin: 0; }
+  .shots img { border-radius: 26px; border: 6px solid #111; box-shadow: 0 18px 40px rgba(31,43,77,.22); width: 100%; height: auto; }
+  .shots figure:nth-child(2) { margin-top: 36px; }
+  .shots figcaption { text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); margin-top: 12px; }
+
   /* 장면 */
   .moods { background: var(--night); color: #fff; }
   .moods .eyebrow { color: #ffb58f; }
@@ -108,7 +120,7 @@
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
   @media (max-width: 860px) {
-    .hero .wrap, .meet .wrap { grid-template-columns: 1fr; }
+    .hero .wrap, .meet .wrap, .feature .wrap { grid-template-columns: 1fr; }
     .hero { padding-top: 96px; }
     .hero .copy { padding-bottom: 28px; }
     .pain ul, .steps, .mood-grid, .gallery-grid, .promise ul { grid-template-columns: 1fr 1fr; }
@@ -117,6 +129,8 @@
     section { padding: 60px 0; }
     .pain ul, .steps, .mood-grid, .gallery-grid, .promise ul { grid-template-columns: 1fr; }
     .btn { width: 100%; }
+    .shots { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; gap: 28px; }
+    .shots figure:nth-child(2) { margin-top: 0; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
@@ -126,7 +140,7 @@
 <nav aria-label="위쪽 메뉴">
   <div class="wrap">
     <a class="brand" href="#top">지금 여기, 제주 친구 · 올레</a>
-    <a class="cta" href="index.html">앱 열기</a>
+    <a class="cta" href="index.html#prefs">지금 써 보기</a>
   </div>
 </nav>
 
@@ -137,7 +151,7 @@
       <h1>제주에 사는 친구가<br><em>지금 가기 좋은 오름</em>을<br>골라 드려요</h1>
       <p class="lead">누구랑 왔는지, 얼마나 걸을 수 있는지만 알려 주세요. 오늘 날씨와 시간에 맞는 오름 3곳을, 이유와 걷는 시간까지 붙여서 보여 드려요.</p>
       <div class="actions">
-        <a class="btn primary" href="index.html">올레 만나러 가기</a>
+        <a class="btn primary" href="index.html#prefs">지금 써 보기</a>
         <a class="btn ghost" href="#how">어떻게 쓰나요?</a>
       </div>
     </div>
@@ -189,6 +203,32 @@
   </div>
 </section>
 
+<section class="feature" aria-labelledby="feat-h">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">새 기능</p>
+      <h2 id="feat-h">취향만 고르면<br>오름 3곳을 추천해 드려요</h2>
+      <p class="sub">질문은 딱 3개예요. 답을 고르면 올레가 오름 24곳 중에서 잘 맞는 3곳을 골라 줘요.</p>
+      <ul>
+        <li>그림과 함께 <b>추천 이유, 오르는 시간, 난이도, 숙소에서 얼마나 먼지</b>를 한눈에 보여 줘요.</li>
+        <li>마음에 안 들면 <b>"다시 추천 받기"</b>로 다른 3곳을, <b>"취향 바꾸기"</b>로 질문부터 다시 할 수 있어요.</li>
+        <li><b>"결과 복사하기"</b>를 누르면 친구에게 보낼 글이 만들어져요.</li>
+      </ul>
+      <a class="btn primary" href="index.html#prefs">지금 써 보기</a>
+    </div>
+    <div class="shots">
+      <figure>
+        <img src="images/landing-prefs.jpg" alt="취향 입력 화면: 어떤 풍경을 보고 싶나요? 질문에 일출·노을이 골라져 있는 앱 화면" width="390" height="792" loading="lazy">
+        <figcaption>① 취향 고르기</figcaption>
+      </figure>
+      <figure>
+        <img src="images/landing-result.jpg" alt="추천 결과 화면: 새별오름 카드에 그림, 오르는 시간, 난이도, 추천 이유가 보이는 앱 화면" width="390" height="792" loading="lazy">
+        <figcaption>② 추천 3곳 받기</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="moods" aria-labelledby="mood-h">
   <div class="wrap">
     <p class="eyebrow">지금에 맞춰서</p>
@@ -234,7 +274,7 @@
   <div class="wrap">
     <h2 id="fin-h">오늘 걸을 오름, 같이 골라 볼까요?</h2>
     <p>질문 3개, 1분이면 돼요. 로그인도 필요 없어요.</p>
-    <a class="btn primary" href="index.html">올레 만나러 가기</a>
+    <a class="btn primary" href="index.html#prefs">지금 써 보기</a>
   </div>
 </section>
 

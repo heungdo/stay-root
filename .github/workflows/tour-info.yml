@@ -1,0 +1,36 @@
+# 하루 한 번 한국관광공사 관광정보에서 제주 행사·음식점을 받아 gh-pages 의 tour.json 을 바꿔요.
+# 준비: 저장소 Settings → Secrets and variables → Actions 에 TOURAPI_SERVICE_KEY (공공데이터포털 '한국관광공사_국문 관광정보 서비스' 인증키) 추가
+name: 관광공사 행사·맛집 갱신
+
+on:
+  schedule:
+    - cron: '30 20 * * *'   # UTC 기준. 한국 시각 매일 05:30
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: 관광공사 정보 받기
+        shell: pwsh
+        env:
+          TOURAPI_SERVICE_KEY: ${{ secrets.TOURAPI_SERVICE_KEY }}
+        run: ./scripts/fetch_tour_info.ps1 -Out site/tour.json
+      - name: gh-pages 에 올리기
+        working-directory: site
+        run: |
+          if [ ! -f tour.json ]; then echo "tour.json 없음 (키 없음) - 건너뜀"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tour.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "관광공사 행사·맛집 갱신"
+          git push

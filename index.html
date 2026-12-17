@@ -51,6 +51,7 @@
   /* 하늘 배경: 흰 글자가 놓이는 위쪽을 충분히 어둡게 (4.5:1 이상) */
   .sky-morning { background: linear-gradient(180deg, #cdeaf7 0%, var(--sky) 45%, #eaf6fb 100%); color: var(--night); }
   .sky-day { background: linear-gradient(180deg, #0f5c64 0%, #17808a 55%, #4aa3a8 100%); color: #fff; }
+  .sky-last { background: linear-gradient(180deg, #1f2b4d 0%, #2d4a6e 55%, #3b6a8a 100%); color: #fff; }
   .sky-rain { background: linear-gradient(180deg, #4f5a63 0%, #5d6770 45%, #6f7a83 100%); color: #fff; }
   .sky-sunset { background: linear-gradient(180deg, #b8501f 0%, #a8473a 35%, #86456a 65%, #463b66 100%); color: #fff; }
   .rain-drops { position: absolute; inset: 0 0 auto 0; height: 260px; pointer-events: none; background-image: repeating-linear-gradient(105deg, rgba(255,255,255,.14) 0 1px, transparent 1px 22px); animation: drops 1.2s linear infinite; opacity: .7; }
@@ -251,6 +252,8 @@
   <button data-scene="arrive" aria-pressed="true">첫날 도착</button>
   <button data-scene="rain" aria-pressed="false">둘째 날 아침 · 비</button>
   <button data-scene="sunset" aria-pressed="false">둘째 날 노을 40분 전</button>
+  <button data-scene="east" aria-pressed="false">셋째 날 동쪽으로</button>
+  <button data-scene="last" aria-pressed="false">넷째 날 마지막</button>
   <button id="restart">처음부터</button>
 </div>
 
@@ -273,8 +276,8 @@
       </div>
       <p class="q">언제까지 제주에 있어요?</p>
       <div class="days" id="days">
-        <button data-d="2박 3일" aria-pressed="true">2박 3일</button>
-        <button data-d="3박 4일" aria-pressed="false">3박 4일</button>
+        <button data-d="2박 3일" aria-pressed="false">2박 3일</button>
+        <button data-d="3박 4일" aria-pressed="true">3박 4일</button>
         <button data-d="더 길게" aria-pressed="false">더 길게</button>
       </div>
       <p class="hint">같이 온 사람은 나중에 언제든 바꿀 수 있어요.</p>
@@ -1073,12 +1076,15 @@
   const SCENES = {
     arrive: { clock: '14:10', sky: 'sky-day',    day: '첫날', weather: '☀ 맑음 · 바람 약함', when: '오늘 노을 18:40', title: '제주에 도착했어요', best: '낮' },
     rain:   { clock: '08:00', sky: 'sky-rain',   day: '둘째 날', weather: '☔ 오전 비 · 오후 4시부터 갬', when: '오늘 노을 18:40 · 볼 수 있을 가능성 보통', title: '비 오는 아침이에요', best: '낮' },
-    sunset: { clock: '17:58', sky: 'sky-sunset', day: '둘째 날', weather: '☀ 맑음 · 서쪽 바람 약함',      when: '노을까지',                             title: '42분 남았어요',     best: '노을' }
+    sunset: { clock: '17:58', sky: 'sky-sunset', day: '둘째 날', weather: '☀ 맑음 · 서쪽 바람 약함',      when: '노을까지',                             title: '42분 남았어요',     best: '노을' },
+    east:   { clock: '09:00', sky: 'sky-day',    day: '셋째 날', weather: '☀ 맑음 · 멀리 가기 좋은 날', when: '오늘 노을 18:40', title: '오늘은 동쪽으로 가요', best: '낮' },
+    last:   { clock: '09:30', sky: 'sky-last',   day: '넷째 날', weather: '☀ 맑음 · 마지막 날',        when: '공항 가기 전에',                       title: '마지막 날이에요',     best: '아침' }
   };
+  const DAY_ORDER = ['첫날', '둘째 날', '셋째 날', '넷째 날'];
   const PALETTE = ['#17808a', '#2f9aa0', '#5b8f6a', '#c8687a', '#6b7fb0', '#d07a45'];
 
   // sunset: null(아직 안 물음) | 'yes' | 'no' — 일정에 넣은 뒤 "오후에 노을 보러?"에 대한 답
-  const state = { companion: null, days: '2박 3일', scene: 'arrive', visited: new Set(), plan: [], current: null, history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 };
+  const state = { companion: null, days: '3박 4일', scene: 'arrive', visited: new Set(), plan: [], current: null, history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 };
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1110,7 +1116,7 @@
   function far(o) {
     if (!hasPos(o)) {
       const r = REGION_FAR[o.region]; if (!r) return { level: 2, text: '위치 확인 중', long: '지도 위치를 아직 몰라요' };
-      return { level: r[1], text: r[2], long: `지역(${o.region}) 기준으로 어림하면 숙소에서 ${r[2].replace(' · ', ' ')}` };
+      return { level: r[1], text: r[2], long: r[1] === 1 ? '숙소에서 조금 멀어요' : `섬 ${o.region === '동' ? '동' : '남'}쪽이라 숙소에서 멀어요` };
     }
     if (dist(o) < 80) return { level: 0, text: '숙소 근처', long: '숙소 근처예요' };
     if (POS[o.id][0] > 200) return { level: 2, text: '섬 동쪽 · 멀어요', long: '섬 동쪽이라 숙소에서 멀어요' };
@@ -1162,7 +1168,11 @@
     const planned = new Set(state.plan.map(p => p.id));
     const list = OREUMS.filter(o => !state.visited.has(o.id) && !planned.has(o.id));
     const shortFirst = state.scene === 'rain' || state.companion === 'kids' || state.companion === 'parents';
-    const base = state.scene !== 'rain'
+    // 셋째 날은 동쪽 오름 먼저, 마지막 날은 공항 쪽(북)의 짧은 오름 먼저
+    const regionFirst = r => (a, b) => ((b.region === r) - (a.region === r));
+    const base = state.scene === 'east' ? (a, b) => regionFirst('동')(a, b) || dist(a) - dist(b)
+      : state.scene === 'last' ? (a, b) => regionFirst('북')(a, b) || (a.summitMinutes.max - b.summitMinutes.max) || dist(a) - dist(b)
+      : state.scene !== 'rain'
       ? (a, b) => dist(a) - dist(b)
       : (a, b) => (far(a).level - far(b).level) || (shortFirst ? a.summitMinutes.max - b.summitMinutes.max : 0) || dist(a) - dist(b);
     list.sort((a, b) => (prefMiss(a) - prefMiss(b)) || base(a, b));
@@ -1171,6 +1181,10 @@
   function reason(o) {
     const c = COMP[state.companion || 'couple'], f = far(o);
     if (state.scene === 'sunset') return `${f.long}. 정상까지 ${range(o)}, 지금 나서면 노을에 맞아요.`;
+    if (state.scene === 'east') return o.region === '동'
+      ? `동쪽 오름은 가까이 모여 있어서 이어서 걷기 좋아요. 정상까지 ${range(o)}이에요.` : `${f.long}. 정상까지 ${range(o)}이에요.`;
+    if (state.scene === 'last') return o.region === '북'
+      ? `공항 쪽이라 마지막 날 시간 걱정이 적어요. 정상까지 ${range(o)}이에요.` : `정상까지 ${range(o)}이에요. 짧게 다녀와도 좋아요.`;
     if (state.scene === 'arrive') return `${f.long}. 정상까지 ${range(o)}이라 도착한 날 가볍게 들르기 좋아요. ${c.fit}.`;
     if (f.level === 0) return `숙소 근처라 비 그치는 4시에 바로 갈 수 있어요. 정상까지 ${range(o)}. ${c.fit}.`;
     return `${f.long}. 비 그치는 4시 뒤에 정상까지 ${range(o)}이에요.`;
@@ -1213,6 +1227,9 @@
     const b = e.target.closest('button'); if (!b) return;
     state.days = b.dataset.d;
     document.querySelectorAll('#days button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    // 2박 3일이면 넷째 날은 없어요
+    $('[data-scene=last]').hidden = state.days === '2박 3일';
+    if (state.days === '2박 3일' && state.scene === 'last') { state.scene = 'east'; document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x.dataset.scene === 'east')); }
   });
   $('#startBtn').addEventListener('click', () => {
     const c = COMP[state.companion];
@@ -1318,6 +1335,8 @@
     else if (rain) say = INDOOR.length
       ? `걱정 마요, <b>오후 4시엔 그쳐요.</b> 오전엔 실내에서 보내요.`
       : `오전엔 비가 와요. <b>숙소에서 쉬다가</b> 4시에 그치면 나가요. ${c.who} 가기 좋은 곳을 골라 뒀어요.`;
+    else if (state.scene === 'east') say = `날이 맑아서 멀리 가기 좋아요. <b>동쪽 오름은 한곳에 모여 있어서</b> 하루에 두세 곳 돌 수 있어요.`;
+    else if (state.scene === 'last') say = `마지막 날이에요. 공항 가기 전에 <b>가볍게 한 곳</b>만 들러요.${main && main.region === '북' ? ' ' + esc(main.name) + '은 공항 쪽이라 여유 있게 다녀올 수 있어요.' : ''}`;
     else if (state.scene === 'arrive') say = `먼 길 오느라 고생했어요. 오늘은 <b>가까운 곳 하나</b>만 가볍게 들러 봐요. ${c.who} 가기 좋은 곳으로 골랐어요.`;
     else say = `지금 출발하면 <b>노을에 딱 맞아요.</b> ${main && far(main).level === 0 ? esc(main.name) + '은 숙소 근처예요.' : ''}`;
     $('#homeSay').innerHTML = say;
@@ -1477,6 +1496,8 @@
     $('#discSay').textContent = state.scene === 'rain'
       ? '비 그친 뒤에 가기 좋은 순서예요. 숙소 근처부터 골랐어요.'
       : state.scene === 'arrive' ? '도착한 날이라 숙소에서 가까운 곳부터 골랐어요.'
+      : state.scene === 'east' ? '오늘은 동쪽 오름이 한곳에 모여 있어서 하루에 여러 곳 보기 좋아요.'
+      : state.scene === 'last' ? '마지막 날이라 짧게 다녀올 수 있는 곳이 좋아요.'
       : '노을 뒤에도 갈 곳이 남았어요. 처음 가 볼 만한 곳으로 골랐어요.';
     const list = OREUMS.filter(FILTERS[state.filter]);
     list.sort((a, b) => (state.visited.has(a.id) - state.visited.has(b.id))
@@ -1577,6 +1598,15 @@
 
   // ---------- 이야기 장면 바꾸기 ----------
   document.querySelectorAll('[data-scene]').forEach(b => b.addEventListener('click', () => {
+    // 다른 날로 넘어가면 어제 일정은 다녀온 곳으로 치고, 오늘 일정은 비웁니다
+    const from = SCENES[state.scene].day, to = SCENES[b.dataset.scene].day;
+    if (from !== to) {
+      if (DAY_ORDER.indexOf(to) > DAY_ORDER.indexOf(from) && state.plan.length) {
+        state.plan.forEach(p => state.visited.add(p.id));
+        toast(`${from} 일정의 ${state.plan.length}곳은 다녀온 걸로 칠게요.`);
+      }
+      Object.assign(state, { plan: [], confirmed: false, sunset: null });
+    }
     state.scene = b.dataset.scene;
     document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x === b));
     if (!state.companion) state.companion = 'couple';
@@ -1584,7 +1614,9 @@
     go('home', null, { replace: true });
   }));
   $('#restart').addEventListener('click', () => {
-    Object.assign(state, { companion: null, scene: 'arrive', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 });
+    document.querySelectorAll('#days button').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === '3박 4일'));
+    $('[data-scene=last]').hidden = false;
+    Object.assign(state, { companion: null, days: '3박 4일', scene: 'arrive', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 });
     document.querySelectorAll('#companions button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x.dataset.scene === 'arrive'));
     $('#startBtn').disabled = true;

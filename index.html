@@ -251,7 +251,8 @@
 <div class="app" id="app">
 
   <!-- 1. 첫 실행 · 동반자 선택 -->
-  <section class="screen sky-morning" id="s-start" aria-label="첫 실행">
+  <section class="screen on sky-morning" id="s-start" aria-label="첫 실행">
+    <noscript><p style="margin:12px 22px;padding:10px 12px;background:#fff1e8;border-radius:12px;font-size:14px">이 화면은 스크립트가 꺼져 있으면 움직이지 않아요. 브라우저에서 스크립트를 켜고 다시 열어 주세요.</p></noscript>
     <div class="status"><span id="startClock">08:00</span><span>● ● ●</span></div>
     <div class="scroll">
       <div class="olle" style="margin:6px 0 0;"><div class="av">올레</div><div class="bubble">제주에 사는 친구처럼 <b>지금 가기 좋은 곳</b>을 하나씩 알려 드릴게요.</div></div>
@@ -515,6 +516,11 @@
     document.getElementById('reloadBtn').onclick = () => location.reload();
   }
   let DATA;
+  // scripts/app_template.html은 원본이라 오름 데이터가 비어 있어요. 빌드된 index.html을 열어야 해요.
+  if (document.getElementById('oreum-data').textContent.trim() === '/*OREUMS' + '_JSON*/') {  // 글자를 둘로 나눈 건, 빌드가 이 표시를 통째로 바꿔서예요
+    showError('이 파일은 원본(템플릿)이라 오름 정보가 아직 안 들어 있어요. 폴더 맨 위의 index.html을 열어 주세요. (고친 뒤에는 scripts/build_app.ps1을 실행하면 index.html이 새로 만들어져요.)');
+    return;
+  }
   try { DATA = JSON.parse(document.getElementById('oreum-data').textContent); } catch (e) { DATA = null; }
   const okOreum = o => o && o.id && o.name && o.location && o.summitMinutes && Array.isArray(o.seasons);
   if (!DATA || !Array.isArray(DATA.oreums) || !DATA.oreums.some(okOreum)) {

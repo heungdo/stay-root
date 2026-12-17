@@ -33,7 +33,10 @@ $template = [IO.File]::ReadAllText((Join-Path $root 'scripts\app_template.html')
 if (-not $template.Contains('/*OREUMS_JSON*/')) { throw '템플릿에 /*OREUMS_JSON*/ 자리가 없습니다.' }
 # </script>가 데이터 안에 있어도 HTML이 깨지지 않게
 $safe = $json.Trim().Replace('</', '<\/')
-$out = $template.Replace('/*OREUMS_JSON*/', $safe)
+$tag = '<script id="oreum-data" type="application/json">/*OREUMS_JSON*/</script>'
+if (-not $template.Contains($tag)) { throw '템플릿의 oreum-data 스크립트 줄을 찾지 못했습니다.' }
+# 데이터 자리 표시는 이 한 줄만 바꿉니다 (코드 안에 같은 글자가 있어도 깨지지 않게)
+$out = $template.Replace($tag, $tag.Replace('/*OREUMS_JSON*/', $safe))
 
 [IO.File]::WriteAllText((Join-Path $root 'index.html'), $out, $utf8)
 Write-Output "index.html 생성 완료: 오름 $($parsed.oreums.Count)곳"

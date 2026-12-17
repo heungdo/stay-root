@@ -26,6 +26,7 @@
   .demo .demo-label { font-weight: 700; }
   .demo button { border: 1px solid #cfd8de; background: #fff; border-radius: 99px; padding: 0 14px; min-height: var(--tap); font-size: 13px; }
   .demo button[aria-pressed="true"] { background: var(--night); color: #fff; border-color: var(--night); }
+  .demo button b { font-weight: 800; margin-right: 2px; }   /* 몇째 날인지가 먼저 눈에 띄게 */
 
   /* 휴대폰 틀 */
   .phone { width: 390px; height: 844px; max-height: calc(100vh - 80px); min-height: 640px; border-radius: 46px; padding: 12px; background: #111; box-shadow: 0 24px 50px rgba(31,43,77,.25); margin-bottom: 20px; flex: none; }
@@ -279,11 +280,11 @@
 
 <div class="demo" role="group" aria-label="이야기 장면 바꾸기">
   <span class="demo-label">발표 시연용 · 장면</span>
-  <button data-scene="arrive" aria-pressed="true">첫날 도착</button>
-  <button data-scene="rain" aria-pressed="false">둘째 날 아침 · 비</button>
-  <button data-scene="sunset" aria-pressed="false">둘째 날 노을 40분 전</button>
-  <button data-scene="east" aria-pressed="false">셋째 날 동쪽으로</button>
-  <button data-scene="last" aria-pressed="false">넷째 날 마지막</button>
+  <button data-scene="arrive" aria-pressed="true"><b>첫째 날</b> 도착</button>
+  <button data-scene="rain" aria-pressed="false"><b>둘째 날</b> 아침 · 비</button>
+  <button data-scene="sunset" aria-pressed="false"><b>둘째 날</b> 노을 40분 전</button>
+  <button data-scene="east" aria-pressed="false"><b>셋째 날</b> 동쪽으로</button>
+  <button data-scene="last" aria-pressed="false"><b>넷째 날</b> 마지막</button>
   <button id="restart">처음부터</button>
 </div>
 
@@ -1239,13 +1240,13 @@
     solo:    { label: '혼자', who: '혼자서도', fit: '혼자 조용히 걷기 좋아요' }
   };
   const SCENES = {
-    arrive: { clock: '14:10', sky: 'sky-day',    day: '첫날', weather: '☀ 맑음 · 바람 약함', when: '오늘 노을 18:40', title: '제주에 도착했어요', best: '낮' },
+    arrive: { clock: '14:10', sky: 'sky-day',    day: '첫째 날', weather: '☀ 맑음 · 바람 약함', when: '오늘 노을 18:40', title: '제주에 도착했어요', best: '낮' },
     rain:   { clock: '08:00', sky: 'sky-rain',   day: '둘째 날', weather: '☔ 오전 비 · 오후 4시부터 갬', when: '오늘 노을 18:40 · 볼 수 있을 가능성 보통', title: '비 오는 아침이에요', best: '낮' },
     sunset: { clock: '17:58', sky: 'sky-sunset', day: '둘째 날', weather: '☀ 맑음 · 서쪽 바람 약함',      when: '노을까지',                             title: '42분 남았어요',     best: '노을' },
     east:   { clock: '09:00', sky: 'sky-day',    day: '셋째 날', weather: '☀ 맑음 · 멀리 가기 좋은 날', when: '오늘 노을 18:40', title: '오늘은 동쪽으로 가요', best: '낮' },
     last:   { clock: '09:30', sky: 'sky-last',   day: '넷째 날', weather: '☀ 맑음 · 마지막 날',        when: '공항 가기 전에',                       title: '마지막 날이에요',     best: '아침' }
   };
-  const DAY_ORDER = ['첫날', '둘째 날', '셋째 날', '넷째 날'];
+  const DAY_ORDER = ['첫째 날','둘째 날', '셋째 날', '넷째 날'];
   const PALETTE = ['#17808a', '#2f9aa0', '#5b8f6a', '#c8687a', '#6b7fb0', '#d07a45'];
 
   // sunset: null(아직 안 물음) | 'yes' | 'no' — 일정에 넣은 뒤 "오후에 노을 보러?"에 대한 답

@@ -60,7 +60,7 @@
     "walk": "short | mid | long",
     "time": "short | half | full",
     "view": "reed | sky | sea | forest",
-    "day": "첫날 | 둘째 날 | 셋째 날 | 넷째 날",
+    "day": "첫째 날 | 둘째 날 | 셋째 날 | 넷째 날",
     "scene": "arrive | rain | sunset | east | last"
   },
   "visitedIds": ["이미 가 본 오름 id"],

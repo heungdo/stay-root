@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지금 여기, 제주 친구 올레</title>
+<meta name="description" content="누구랑 왔는지, 얼마나 걸을 수 있는지만 알려 주세요. 제주에 사는 친구처럼, 지금 가기 좋은 오름 3곳을 골라 드려요.">
+<style>
+  :root {
+    --sky: #a9d8ee; --sea: #17808a; --sunset: #f0844f; --night: #1f2b4d; --rain: #8e979f;
+    --sunset-ink: #b8501f; --sea-ink: #11666e;
+    --ink: #1f2933; --muted: #56616b; --line: #e3e8ec; --paper: #f7f9fa;
+    --font: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.65 var(--font); color: var(--ink); background: #fff; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; }
+  .wrap { width: min(1040px, 100% - 40px); margin: 0 auto; }
+  h1, h2, h3 { line-height: 1.3; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-size: clamp(26px, 4vw, 36px); }
+  p { margin: 0; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 99px; font-weight: 800; font-size: 17px; text-decoration: none; border: 2px solid transparent; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--sunset-ink); color: #fff; box-shadow: 0 10px 24px rgba(184,80,31,.28); }
+  .btn.ghost { background: rgba(255,255,255,.75); color: var(--night); border-color: rgba(31,43,77,.25); }
+
+  /* 위쪽: 이름과 한 줄 소개 */
+  nav { position: absolute; inset: 0 0 auto 0; z-index: 5; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .brand { font-weight: 800; text-decoration: none; color: var(--night); }
+  nav a.cta { font-size: 15px; font-weight: 800; text-decoration: none; color: var(--night); border: 2px solid rgba(31,43,77,.3); border-radius: 99px; padding: 8px 18px; background: rgba(255,255,255,.6); }
+  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #cdeaf7 0%, var(--sky) 40%, #fdf1e6 100%); padding: 120px 0 0; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; align-items: end; }
+  .hero .copy { padding-bottom: 72px; }
+  .kicker { display: inline-block; background: #fff; color: var(--sea-ink); font-weight: 800; font-size: 14px; border-radius: 99px; padding: 5px 14px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 60px); color: var(--night); }
+  .hero h1 em { font-style: normal; color: var(--sunset-ink); }
+  .hero .lead { margin: 20px 0 30px; font-size: 19px; color: #2b3a4a; max-width: 30em; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .shot { position: relative; align-self: end; }
+  .hero .shot img { border-radius: 26px 26px 0 0; box-shadow: 0 -10px 50px rgba(31,43,77,.22); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .hero .shot small { position: absolute; right: 12px; bottom: 10px; background: rgba(20,26,36,.55); color: #fff; font-size: 12px; border-radius: 99px; padding: 2px 10px; }
+  .sea { height: 22px; background: var(--sea); }
+
+  section { padding: 84px 0; }
+  .eyebrow { color: var(--sunset-ink); font-weight: 800; font-size: 15px; margin-bottom: 10px; }
+  .sub { color: var(--muted); margin-top: 12px; max-width: 36em; }
+
+  /* 이럴 때 */
+  .pain { background: var(--paper); }
+  .pain ul { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pain li { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+  .pain li b { display: block; font-size: 18px; margin-bottom: 6px; }
+  .pain li span { color: var(--muted); font-size: 15px; }
+
+  /* 올레 */
+  .meet { background: linear-gradient(180deg, #fff 0%, #eaf6fb 100%); }
+  .meet .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+  .chat { display: grid; gap: 12px; }
+  .chat .row { display: flex; gap: 10px; align-items: flex-start; }
+  .chat .row.me { justify-content: flex-end; }
+  .av { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--sea); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .bubble { background: #fff7f2; border: 1px solid #f8d6c3; border-radius: 4px 18px 18px 18px; padding: 11px 15px; max-width: 24em; }
+  .bubble b { color: var(--sunset-ink); }
+  .me .bubble { background: var(--night); color: #fff; border: 0; border-radius: 18px 4px 18px 18px; }
+
+  /* 이렇게 써요 */
+  .steps { list-style: none; padding: 0; margin: 38px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+  .steps li { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 20px 22px; counter-increment: s; }
+  .steps li::before { content: counter(s); position: absolute; top: -16px; left: 20px; width: 34px; height: 34px; border-radius: 50%; background: var(--sunset-ink); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  .steps b { display: block; font-size: 18px; margin-bottom: 6px; }
+  .steps span { color: var(--muted); font-size: 15px; }
+
+  /* 장면 */
+  .moods { background: var(--night); color: #fff; }
+  .moods .eyebrow { color: #ffb58f; }
+  .moods .sub { color: #c9d3e6; }
+  .mood-grid { margin-top: 34px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .mood { border-radius: 22px; padding: 24px 20px; min-height: 176px; color: var(--night); }
+  .mood b { display: block; font-size: 19px; margin-bottom: 6px; }
+  .mood span { font-size: 15px; }
+  .mood.m1 { background: linear-gradient(160deg, #eaf6fb, var(--sky)); }
+  .mood.m2 { background: linear-gradient(160deg, #dfe4e8, var(--rain)); }
+  .mood.m3 { background: linear-gradient(160deg, #ffd5b8, #f59a8c); }
+  .mood.m4 { background: linear-gradient(160deg, #cdeaf7, #7fc6c9); }
+
+  /* 오름 그림 */
+  .gallery-grid { margin-top: 34px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .gallery-grid figure { margin: 0; }
+  .gallery-grid img { border-radius: 18px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .gallery-grid figcaption { font-size: 14px; font-weight: 700; margin-top: 8px; }
+  .note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+  /* 약속 */
+  .promise { background: var(--paper); }
+  .promise ul { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
+  .promise li { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+  .promise li b { color: var(--sea-ink); }
+
+  .final { text-align: center; background: linear-gradient(180deg, #fdf1e6, var(--sky)); }
+  .final h2 { color: var(--night); }
+  .final p { margin: 14px auto 28px; color: #2b3a4a; max-width: 28em; }
+  footer { background: var(--night); color: #c9d3e6; font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .meet .wrap { grid-template-columns: 1fr; }
+    .hero { padding-top: 96px; }
+    .hero .copy { padding-bottom: 28px; }
+    .pain ul, .steps, .mood-grid, .gallery-grid, .promise ul { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 540px) {
+    section { padding: 60px 0; }
+    .pain ul, .steps, .mood-grid, .gallery-grid, .promise ul { grid-template-columns: 1fr; }
+    .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="위쪽 메뉴">
+  <div class="wrap">
+    <a class="brand" href="#top">지금 여기, 제주 친구 · 올레</a>
+    <a class="cta" href="index.html">앱 열기</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <span class="kicker">오름 24곳 · 3곳만 추천해요</span>
+      <h1>제주에 사는 친구가<br><em>지금 가기 좋은 오름</em>을<br>골라 드려요</h1>
+      <p class="lead">누구랑 왔는지, 얼마나 걸을 수 있는지만 알려 주세요. 오늘 날씨와 시간에 맞는 오름 3곳을, 이유와 걷는 시간까지 붙여서 보여 드려요.</p>
+      <div class="actions">
+        <a class="btn primary" href="index.html">올레 만나러 가기</a>
+        <a class="btn ghost" href="#how">어떻게 쓰나요?</a>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="images/saebyeol-oreum.png" alt="노을빛 억새로 물든 새별오름을 그린 유화" width="1152" height="864">
+      <small>AI로 만든 이미지</small>
+    </div>
+  </div>
+</header>
+<div class="sea" aria-hidden="true"></div>
+
+<section class="pain" aria-labelledby="pain-h">
+  <div class="wrap">
+    <p class="eyebrow">이런 적 있나요?</p>
+    <h2 id="pain-h">검색만 30분 하다가, 노을을 놓쳤어요</h2>
+    <ul>
+      <li><b>유명한 곳은 이미 다 가 봤어요</b><span>검색하면 늘 같은 곳만 나와요. 이번엔 가까운 곳에서 천천히 걷고 싶어요.</span></li>
+      <li><b>아이나 부모님이 못 가는 곳일 수 있어요</b><span>도착해서야 계단이 많거나 너무 오래 걷는 길인 걸 알게 돼요.</span></li>
+      <li><b>비 오는 날은 어디를 가야 할지 몰라요</b><span>미끄러운 길, 센 바람… 날씨에 맞는 곳을 따로 찾아야 해요.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="meet" aria-labelledby="meet-h">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">안내 캐릭터 올레</p>
+      <h2 id="meet-h">짧고 다정하게,<br>이유와 숫자를 하나씩</h2>
+      <p class="sub">올레는 제주에 사는 또래 친구예요. 억지로 밀지 않고, 왜 그곳인지와 정상까지 걸리는 시간을 먼저 말해 줘요. 별점도, 협찬도 없어요.</p>
+    </div>
+    <div class="chat" role="img" aria-label="올레와 여행자의 대화 예시">
+      <div class="row"><div class="av" aria-hidden="true">올레</div><div class="bubble">반가워요, 저는 올레예요. <b>누구랑 왔어요?</b></div></div>
+      <div class="row me"><div class="bubble">연인이랑요. 이번엔 노을을 보고 싶어요.</div></div>
+      <div class="row"><div class="av" aria-hidden="true">올레</div><div class="bubble">좋아요. 정상까지 <b>5~10분</b>이라 가볍게 다녀오기 좋은 <b>수월봉</b>부터 보여 드릴게요.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="eyebrow">이렇게 써요</p>
+    <h2 id="how-h">1분이면 끝나요</h2>
+    <ol class="steps">
+      <li><b>누구랑 왔는지 알려 주세요</b><span>혼자, 연인, 아이, 부모님, 친구 중에 골라요.</span></li>
+      <li><b>질문 3개에 답해요</b><span>얼마나 걸을 수 있는지, 시간은 얼마나 있는지, 어떤 풍경을 보고 싶은지.</span></li>
+      <li><b>추천 3곳을 받아요</b><span>그림, 추천 이유, 오르는 시간, 난이도, 숙소에서 얼마나 먼지까지 보여 줘요.</span></li>
+      <li><b>친구에게 보내요</b><span>"결과 복사하기"로 카톡에 붙여 넣기 좋은 글이 만들어져요.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="moods" aria-labelledby="mood-h">
+  <div class="wrap">
+    <p class="eyebrow">지금에 맞춰서</p>
+    <h2 id="mood-h">시간과 날씨에 따라 달라져요</h2>
+    <p class="sub">같은 사람이라도 첫날 도착한 오후와 비 오는 아침, 노을 40분 전은 가기 좋은 곳이 달라요.</p>
+    <div class="mood-grid">
+      <div class="mood m1"><b>첫날 도착</b><span>멀리 가지 않고, 숙소 가까운 곳에서 가볍게.</span></div>
+      <div class="mood m2"><b>비 오는 아침</b><span>비 와도 갈 만한 곳과 비 그치는 시간을 먼저.</span></div>
+      <div class="mood m3"><b>노을 40분 전</b><span>지금 나서면 닿을 수 있는 곳만.</span></div>
+      <div class="mood m4"><b>동쪽으로·마지막 날</b><span>동쪽 오름을 이어 걷거나, 공항 가까운 짧은 오름.</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="gal-h">
+  <div class="wrap">
+    <p class="eyebrow">오름 24곳</p>
+    <h2 id="gal-h">동서남북, 걷기 좋은 오름만 모았어요</h2>
+    <div class="gallery-grid">
+      <figure><img src="images/seongsan-ilchulbong.png" alt="바다 위로 솟은 성산일출봉" loading="lazy"><figcaption>성산일출봉 · 해돋이</figcaption></figure>
+      <figure><img src="images/yongnuni-oreum.png" alt="곡선이 부드러운 용눈이오름" loading="lazy"><figcaption>용눈이오름 · 동쪽의 낮은 오름</figcaption></figure>
+      <figure><img src="images/abu-oreum.png" alt="삼나무가 둘러싼 아부오름 분화구" loading="lazy"><figcaption>아부오름 · 짧게 오르는 분화구</figcaption></figure>
+      <figure><img src="images/suwolbong.png" alt="바다로 해가 지는 수월봉 절벽" loading="lazy"><figcaption>수월봉 · 서쪽 끝 노을</figcaption></figure>
+    </div>
+    <p class="note">※ 위 그림은 모두 AI로 만든 이미지예요. 실제 풍경과 다를 수 있어요.</p>
+  </div>
+</section>
+
+<section class="promise" aria-labelledby="pr-h">
+  <div class="wrap">
+    <p class="eyebrow">올레의 약속</p>
+    <h2 id="pr-h">믿을 수 있게 말해요</h2>
+    <ul>
+      <li><b>자료에 있는 것만 말해요.</b> 오름 정보에 없는 시간이나 장소는 지어내지 않아요.</li>
+      <li><b>확실하지 않은 건 표시해요.</b> "확인 필요"가 붙은 정보는 가기 전에 한 번 더 확인하도록 알려 줘요.</li>
+      <li><b>협찬이 아니에요.</b> 별점도 광고도 없이 걷기 좋은 곳만 보여 드려요.</li>
+      <li><b>같이 가는 사람에 맞춰요.</b> 혼자, 연인, 아이, 부모님, 친구마다 어울리는 오름을 먼저 보여 드려요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="fin-h">
+  <div class="wrap">
+    <h2 id="fin-h">오늘 걸을 오름, 같이 골라 볼까요?</h2>
+    <p>질문 3개, 1분이면 돼요. 로그인도 필요 없어요.</p>
+    <a class="btn primary" href="index.html">올레 만나러 가기</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>지금 여기, 제주 친구 · 올레</span>
+    <span>오름 정보는 자료마다 조금씩 달라요. 가기 전에 공식 안내를 확인해 주세요.</span>
+  </div>
+</footer>
+
+</body>
+</html>

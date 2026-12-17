@@ -24,12 +24,65 @@
   nav .links a:hover { color: var(--basalt); }
   @media (max-width: 640px) { nav .links { display: none; } }
 
-  .hero { position: relative; min-height: 74vh; display: flex; align-items: flex-end; padding: clamp(24px, 6vw, 72px); color: #fff;
-    background: linear-gradient(180deg, #3b3530 0%, #6e4a37 42%, #b5582f 70%, #e0a46a 86%, #2A2622 86.2%, #2A2622 100%); overflow: hidden; }
-  .hero .sun { position: absolute; left: 74%; bottom: 13%; width: min(34vw, 260px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, #f6d29b 0%, #e9a35f 55%, rgba(233,163,95,0) 72%); }
-  .hero .inner { position: relative; max-width: 640px; text-shadow: 0 1px 12px rgba(42,38,34,.55); }
+  /* 메인 사진 + 날씨 효과 */
+  .hero { position: relative; min-height: min(82vh, 760px); display: flex; align-items: flex-end; padding: clamp(24px, 6vw, 72px); color: #fff; overflow: hidden; background: var(--basalt); }
+  .hero .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: filter 1.2s ease; }
+  .hero .tint { position: absolute; inset: 0; pointer-events: none; transition: background 1.2s ease, opacity 1.2s ease; }
+  .hero .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(42,38,34,.15) 0%, rgba(42,38,34,0) 35%, rgba(42,38,34,.35) 62%, rgba(42,38,34,.82) 100%); }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero .glow { position: absolute; top: -18%; right: -8%; width: 70%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+    background: radial-gradient(circle, rgba(255,226,170,.75) 0%, rgba(255,196,120,.32) 32%, rgba(255,196,120,0) 66%); animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .hero[data-sky="sun"] .glow { opacity: 1; }
+  .hero[data-sky="sun"] .photo { filter: saturate(1.12) brightness(1.06) contrast(1.02); }
+  .hero[data-sky="sun"] .tint { background: linear-gradient(200deg, rgba(255,190,110,.28), rgba(255,190,110,0) 55%); }
+  .hero[data-sky="cloud"] .photo { filter: saturate(.78) brightness(.92); }
+  .hero[data-sky="cloud"] .tint { background: rgba(150,150,155,.22); }
+  .hero[data-sky="rain"] .photo { filter: saturate(.55) brightness(.58) contrast(1.05); }
+  .hero[data-sky="rain"] .tint { background: linear-gradient(180deg, rgba(40,52,64,.55), rgba(40,52,64,.25)); }
+  .hero[data-sky="snow"] .photo { filter: saturate(.55) brightness(.9); }
+  .hero[data-sky="snow"] .tint { background: rgba(225,232,240,.22); }
+  .hero[data-night="1"] .photo { filter: saturate(.6) brightness(.45); }
+  .hero[data-night="1"] .glow { opacity: 0; }
+  .hero[data-night="1"] .tint { background: linear-gradient(180deg, rgba(20,24,40,.55), rgba(20,24,40,.2)); }
+  @media (prefers-reduced-motion: reduce) { .hero .glow { animation: none; } }
+
+  .hero .inner { position: relative; max-width: 640px; text-shadow: 0 1px 14px rgba(42,38,34,.6); }
   .hero .eyebrow { font-size: 13px; letter-spacing: .24em; color: var(--plaster); }
-  .hero h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.15; margin: 8px 0 12px; }
+  .hero h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.05; margin: 8px 0 4px; letter-spacing: .06em; }
+  .hero .sub { font-size: clamp(17px, 2.4vw, 22px); color: var(--linen); margin: 0 0 12px; font-weight: 600; }
+
+  /* 사진 위 날씨 카드 */
+  .wx-now { position: absolute; top: clamp(14px, 3vw, 28px); right: clamp(14px, 3vw, 28px); z-index: 2; width: min(300px, calc(100% - 28px)); padding: 14px 16px; border-radius: 16px; color: #fff;
+    background: rgba(42,38,34,.52); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.18); }
+  .wx-now .label { font-size: 12px; color: var(--plaster); letter-spacing: .06em; }
+  .wx-now .main { display: flex; align-items: center; gap: 10px; margin: 4px 0 2px; }
+  .wx-now .ico { font-size: 30px; line-height: 1; }
+  .wx-now .temp { font-size: 30px; font-weight: 700; }
+  .wx-now .desc { font-size: 15px; font-weight: 600; }
+  .wx-now .more { font-size: 13px; color: var(--linen); }
+  .wx-now .src { font-size: 11px; color: var(--clay); margin-top: 6px; line-height: 1.4; }
+  .wx-now .preview { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+  .wx-now .preview button { font: inherit; font-size: 12px; padding: 4px 9px; border-radius: 99px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; min-height: 28px; }
+  .wx-now .preview button[aria-pressed="true"] { background: #fff; color: var(--basalt); }
+  @media (max-width: 560px) { .wx-now { left: 14px; right: 14px; width: auto; } .hero { padding-top: 230px; } }
+
+  /* 시간대별 날씨 */
+  .weather { padding-top: clamp(32px, 5vw, 56px); padding-bottom: clamp(32px, 5vw, 56px); background: var(--linen); }
+  .weather .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .weather h2 { font-size: clamp(22px, 3vw, 30px); margin: 4px 0 4px; }
+  .weather .note { font-size: 13px; color: var(--muted); }
+  .hours { display: flex; gap: 10px; overflow-x: auto; padding: 16px 2px 8px; scroll-snap-type: x proximity; }
+  .hour { flex: 0 0 auto; width: 84px; scroll-snap-align: start; text-align: center; background: #fff; border: 1px solid var(--plaster); border-radius: 14px; padding: 10px 6px; }
+  .hour.now { border-color: var(--oak); box-shadow: 0 0 0 1px var(--oak) inset; }
+  .hour.rainy { background: #EEF1F4; }
+  .hour .t { font-size: 13px; color: var(--muted); }
+  .hour .day { display: block; font-size: 11px; color: var(--oak); }
+  .hour .i { font-size: 24px; margin: 4px 0; }
+  .hour .c { font-size: 17px; font-weight: 700; }
+  .hour .p { font-size: 12px; color: #3D6A8C; margin-top: 2px; min-height: 16px; }
+  .wx-summary { margin-top: 8px; font-size: 15px; }
+  .wx-error { color: var(--muted); font-size: 14px; padding: 12px 0; }
   .hero p { font-size: clamp(15px, 2vw, 18px); color: var(--linen); margin: 0 0 22px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 99px; padding: 12px 20px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; min-height: 46px; }
   .btn.light { background: var(--paper); color: var(--basalt); }
@@ -104,11 +157,30 @@
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="sun" aria-hidden="true"></div>
+<header class="hero" id="top" data-sky="sun">
+  <img class="photo" src="images/hero-garden.jpg" alt="현무암 돌담과 소나무, 이끼 정원 너머로 보이는 STAY ROOT 독채">
+  <div class="tint" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <canvas id="wxCanvas" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+
+  <aside class="wx-now" id="wxNow" aria-live="polite">
+    <div class="label">숙소 주변 지금 · 한림읍 협재리</div>
+    <div class="main"><span class="ico" id="wxIco">⏳</span><span class="temp" id="wxTemp">--°</span><span class="desc" id="wxDesc">날씨 불러오는 중</span></div>
+    <div class="more" id="wxMore"></div>
+    <div class="src" id="wxSrc"></div>
+    <div class="preview" role="group" aria-label="화면 미리보기">
+      <button type="button" data-preview="live" aria-pressed="true">실제 날씨</button>
+      <button type="button" data-preview="sun" aria-pressed="false">맑음</button>
+      <button type="button" data-preview="cloud" aria-pressed="false">흐림</button>
+      <button type="button" data-preview="rain" aria-pressed="false">비</button>
+    </div>
+  </aside>
+
   <div class="inner">
-    <div class="eyebrow">JEJU · HALLIM · STAY ROOT</div>
-    <h1>노을이 머무는 집</h1>
+    <div class="eyebrow">JEJU · HALLIM</div>
+    <h1>ROOT STAY</h1>
+    <div class="sub">노을이 머무는 집</div>
     <p>땅에서 온 재료로 지은 제주 서쪽 바닷가의 독채 두 채. 해 지는 시간에 맞춰 도착하고, 돌과 나무 사이에서 천천히 머무세요.</p>
     <div class="btns">
       <button class="btn light" type="button" data-chat="">노을지기에게 물어보기</button>
@@ -116,6 +188,21 @@
     </div>
   </div>
 </header>
+
+<section class="weather" id="weather" aria-labelledby="wxTitle">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker">Weather</div>
+        <h2 id="wxTitle">숙소 주변 시간대별 날씨</h2>
+      </div>
+      <div class="note" id="wxSunset"></div>
+    </div>
+    <div class="wx-summary" id="wxSummary"></div>
+    <div class="hours" id="wxHours" tabindex="0" aria-label="앞으로 24시간 날씨"></div>
+    <div class="note" id="wxFoot"></div>
+  </div>
+</section>
 
 <section id="concept">
   <div class="wrap">
@@ -231,6 +318,225 @@
   document.getElementById('chatClose').addEventListener('click', closeChat);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) closeChat(); });
   document.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => openChat(b.dataset.chat)));
+})();
+</script>
+
+<script>
+// ---------- 숙소 주변 날씨 ----------
+// 1순위: weather.json — GitHub Actions가 기상청 단기예보·초단기실황 API로 3시간마다 만들어 두는 파일 (기상청 키는 서버 쪽 비밀 값에만 있어요)
+// 2순위: weather.json이 없거나 오래됐으면 Open-Meteo 예보를 바로 불러와요 (키 없이 쓰는 공개 예보)
+(function () {
+  'use strict';
+  const LAT = 33.394, LON = 126.240;  // 예시 위치: 제주시 한림읍 협재리
+  const hero = document.getElementById('top');
+  const $ = id => document.getElementById(id);
+
+  const SKY = {
+    sun:   { label: '맑음', icon: '☀️' },
+    cloud: { label: '흐림', icon: '☁️' },
+    rain:  { label: '비', icon: '🌧️' },
+    snow:  { label: '눈', icon: '🌨️' }
+  };
+
+  // 기상청 코드 → 화면 상태 (PTY: 강수 형태, SKY: 하늘 상태)
+  function fromKma(pty, sky) {
+    pty = Number(pty); sky = Number(sky);
+    if ([1, 2, 4, 5, 6].includes(pty)) return { sky: 'rain', label: { 1: '비', 2: '비 또는 눈', 4: '소나기', 5: '빗방울', 6: '빗방울·눈날림' }[pty] };
+    if ([3, 7].includes(pty)) return { sky: 'snow', label: pty === 3 ? '눈' : '눈날림' };
+    if (sky === 1) return { sky: 'sun', label: '맑음' };
+    if (sky === 3) return { sky: 'cloud', label: '구름 많음' };
+    if (sky === 4) return { sky: 'cloud', label: '흐림' };
+    return { sky: 'cloud', label: '정보 없음' };
+  }
+  // WMO 날씨 코드 (Open-Meteo) → 화면 상태
+  function fromWmo(code) {
+    if (code === 0) return { sky: 'sun', label: '맑음' };
+    if (code === 1 || code === 2) return { sky: 'sun', label: code === 1 ? '대체로 맑음' : '구름 조금' };
+    if (code === 3) return { sky: 'cloud', label: '흐림' };
+    if (code === 45 || code === 48) return { sky: 'cloud', label: '안개' };
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { sky: 'rain', label: code >= 80 ? '소나기' : (code <= 57 ? '이슬비' : '비') };
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { sky: 'snow', label: '눈' };
+    if (code >= 95) return { sky: 'rain', label: '뇌우' };
+    return { sky: 'cloud', label: '정보 없음' };
+  }
+
+  // 해 뜨고 지는 시각 (간단한 천문 계산, 몇 분 오차)
+  function sunTimes(date) {
+    const rad = Math.PI / 180;
+    const start = Date.UTC(date.getFullYear(), 0, 0);
+    const day = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 864e5);
+    const g = 2 * Math.PI / 365 * (day - 1);
+    const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(LAT * rad) * Math.cos(decl)) - Math.tan(LAT * rad) * Math.tan(decl)) / rad;
+    const toKst = m => { const min = m + 540; return { h: Math.floor(min / 60), m: Math.round(min % 60) }; };
+    return { rise: toKst(720 - 4 * (LON + ha) - eqt), set: toKst(720 - 4 * (LON - ha) - eqt) };
+  }
+  const kstNow = () => new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000);  // 한국 시각
+  function isNightAt(d) {
+    const s = sunTimes(d), mins = d.getHours() * 60 + d.getMinutes();
+    return mins < s.rise.h * 60 + s.rise.m || mins >= s.set.h * 60 + s.set.m;
+  }
+  const pad = n => String(n).padStart(2, '0');
+
+  // ---------- 데이터 불러오기 ----------
+  async function loadKma() {
+    const res = await fetch('weather.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('no weather.json');
+    const j = await res.json();
+    if (j.source !== 'kma' || !Array.isArray(j.hourly) || !j.hourly.length) throw new Error('bad weather.json');
+    if (Date.now() - new Date(j.generatedAt).getTime() > 7 * 3600e3) throw new Error('old weather.json');
+    const hourly = j.hourly.map(h => {
+      const s = fromKma(h.pty, h.sky);
+      return { time: h.time, temp: h.tmp, sky: s.sky, label: s.label, pop: h.pop, pcp: h.pcp };
+    });
+    let current = null;
+    if (j.current) {
+      const base = hourly.find(h => h.time.slice(0, 13) === j.current.time.slice(0, 13)) || hourly[0];
+      const s = Number(j.current.pty) > 0 ? fromKma(j.current.pty, 0) : { sky: base.sky, label: base.label };
+      current = { temp: j.current.t1h, sky: s.sky, label: s.label, rain: j.current.rn1, humidity: j.current.reh, wind: j.current.wsd };
+    }
+    return { source: '기상청 단기예보·초단기실황', issued: j.issued, hourly, current };
+  }
+  async function loadOpenMeteo() {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+      '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m' +
+      '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code&timezone=Asia%2FSeoul&forecast_days=2&wind_speed_unit=ms';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('open-meteo ' + res.status);
+    const j = await res.json();
+    const h = j.hourly;
+    const hourly = h.time.map((t, i) => {
+      const s = fromWmo(h.weather_code[i]);
+      return { time: t, temp: h.temperature_2m[i], sky: s.sky, label: s.label, pop: h.precipitation_probability[i], pcp: h.precipitation[i] ? h.precipitation[i] + 'mm' : '' };
+    });
+    const c = j.current, s = fromWmo(c.weather_code);
+    return { source: 'Open-Meteo 공개 예보 (기상청 연결 전 임시)', issued: c.time, hourly,
+      current: { temp: c.temperature_2m, sky: s.sky, label: s.label, rain: c.precipitation, humidity: c.relative_humidity_2m, wind: c.wind_speed_10m } };
+  }
+
+  // ---------- 화면 그리기 ----------
+  let liveSky = 'sun', liveNight = false, preview = 'live';
+  function applySky() {
+    const sky = preview === 'live' ? liveSky : preview;
+    hero.dataset.sky = sky;
+    hero.dataset.night = preview === 'live' && liveNight ? '1' : '0';
+    startParticles(sky);
+  }
+
+  function render(w) {
+    const now = kstNow();
+    const nowKey = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + 'T' + pad(now.getHours());
+    let idx = w.hourly.findIndex(h => h.time.slice(0, 13) >= nowKey);
+    if (idx < 0) idx = 0;
+    const next = w.hourly.slice(idx, idx + 24);
+    const cur = w.current || { temp: next[0].temp, sky: next[0].sky, label: next[0].label };
+
+    liveSky = cur.sky;
+    liveNight = isNightAt(now);
+    applySky();
+
+    const icon = liveNight && cur.sky === 'sun' ? '🌙' : SKY[cur.sky].icon;
+    $('wxIco').textContent = icon;
+    $('wxTemp').textContent = Math.round(cur.temp) + '°';
+    $('wxDesc').textContent = cur.label;
+    const more = [];
+    if (cur.humidity != null) more.push('습도 ' + Math.round(cur.humidity) + '%');
+    if (cur.wind != null) more.push('바람 ' + Number(cur.wind).toFixed(1) + 'm/s');
+    if (next[0] && next[0].pop != null) more.push('강수확률 ' + next[0].pop + '%');
+    $('wxMore').textContent = more.join(' · ');
+    $('wxSrc').textContent = '출처: ' + w.source + (w.issued ? ' · ' + w.issued.replace('T', ' ').slice(0, 16) + ' 기준' : '');
+
+    const st = sunTimes(now);
+    $('wxSunset').textContent = '오늘 해 뜸 ' + st.rise.h + ':' + pad(st.rise.m) + ' · 해 짐 ' + st.set.h + ':' + pad(st.set.m) + ' (노을 체크인은 해 지기 40분 전)';
+
+    const box = $('wxHours');
+    box.textContent = '';
+    let lastDay = null;
+    next.forEach((h, i) => {
+      const d = new Date(h.time.slice(0, 16) + ':00+09:00');
+      const hr = Number(h.time.slice(11, 13));
+      const el = document.createElement('div');
+      el.className = 'hour' + (i === 0 ? ' now' : '') + (h.sky === 'rain' || h.sky === 'snow' ? ' rainy' : '');
+      const t = document.createElement('div'); t.className = 't';
+      const dayKey = h.time.slice(0, 10);
+      if (dayKey !== lastDay) { const dd = document.createElement('span'); dd.className = 'day'; dd.textContent = i === 0 ? '지금' : (Number(h.time.slice(8, 10)) + '일'); t.appendChild(dd); lastDay = dayKey; }
+      t.appendChild(document.createTextNode(hr + '시'));
+      const nightHere = (() => { const s = sunTimes(d); const m = hr * 60; return m < s.rise.h * 60 + s.rise.m || m >= s.set.h * 60 + s.set.m; })();
+      const ic = document.createElement('div'); ic.className = 'i'; ic.textContent = nightHere && h.sky === 'sun' ? '🌙' : SKY[h.sky].icon; ic.title = h.label;
+      const c = document.createElement('div'); c.className = 'c'; c.textContent = Math.round(h.temp) + '°';
+      const p = document.createElement('div'); p.className = 'p';
+      p.textContent = (h.pop != null && h.pop >= 10 ? '💧' + h.pop + '%' : '') + (h.pcp && h.pcp !== '강수없음' && h.pcp !== '0mm' ? ' ' + h.pcp : '');
+      el.append(t, ic, c, p);
+      el.setAttribute('aria-label', hr + '시 ' + h.label + ' ' + Math.round(h.temp) + '도' + (h.pop != null ? ' 강수확률 ' + h.pop + '퍼센트' : ''));
+      box.appendChild(el);
+    });
+
+    // 한 줄 요약
+    const wet = next.filter(h => h.sky === 'rain' || h.sky === 'snow');
+    let summary;
+    if (!wet.length) summary = '앞으로 24시간 동안 비 소식은 없어요. ' + (next.some(h => h.sky === 'sun') ? '노을 보기 좋은 날이에요.' : '구름이 끼는 시간이 있어요.');
+    else {
+      const first = Number(wet[0].time.slice(11, 13)), firstDay = wet[0].time.slice(0, 10) === next[0].time.slice(0, 10) ? '오늘' : '내일';
+      summary = (cur.sky === 'rain' ? '지금 비가 오고 있어요. ' : firstDay + ' ' + first + '시쯤부터 ' + wet[0].label + ' 소식이 있어요. ') + '비 오는 날엔 처마 아래 노천탕과 실내 미술관을 추천해요.';
+    }
+    $('wxSummary').textContent = summary;
+    $('wxFoot').textContent = '숙소 예시 위치(한림읍 협재리) 기준 예보예요. 실제 날씨와 다를 수 있어요.';
+  }
+
+  function renderError() {
+    liveSky = 'sun'; applySky();
+    $('wxIco').textContent = '🌤️'; $('wxTemp').textContent = '--°'; $('wxDesc').textContent = '날씨를 불러오지 못했어요';
+    $('wxSrc').textContent = '잠시 뒤 다시 열어 주세요.';
+    $('wxHours').innerHTML = '<div class="wx-error">시간대별 날씨를 불러오지 못했어요.</div>';
+  }
+
+  // ---------- 비·눈 효과 (캔버스) ----------
+  const canvas = $('wxCanvas'), ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let drops = [], raf = 0, mode = null;
+  function resize() { const r = hero.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = r.width * dpr; canvas.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function startParticles(sky) {
+    const m = sky === 'rain' || sky === 'snow' ? sky : null;
+    if (m === mode) return;
+    mode = m; cancelAnimationFrame(raf);
+    resize();
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    if (!mode) return;
+    const r = hero.getBoundingClientRect();
+    const n = mode === 'rain' ? Math.round(r.width / 4) : Math.round(r.width / 9);
+    drops = Array.from({ length: n }, () => ({ x: Math.random() * r.width, y: Math.random() * r.height, v: mode === 'rain' ? 9 + Math.random() * 8 : 0.6 + Math.random() * 1.2, l: 10 + Math.random() * 16, s: 1 + Math.random() * 2.2, o: Math.random() * Math.PI * 2 }));
+    const draw = () => {
+      ctx.clearRect(0, 0, r.width, r.height);
+      if (mode === 'rain') {
+        ctx.strokeStyle = 'rgba(210,225,240,.45)'; ctx.lineWidth = 1.1; ctx.beginPath();
+        for (const d of drops) { ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.l * 0.18, d.y + d.l); if (!reduce) { d.y += d.v; d.x -= d.v * 0.18; if (d.y > r.height) { d.y = -20; d.x = Math.random() * (r.width + 60); } } }
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,.85)';
+        for (const d of drops) { ctx.beginPath(); ctx.arc(d.x + Math.sin(d.o) * 6, d.y, d.s, 0, Math.PI * 2); ctx.fill(); if (!reduce) { d.y += d.v; d.o += 0.02; if (d.y > r.height) { d.y = -6; d.x = Math.random() * r.width; } } }
+      }
+      if (!reduce) raf = requestAnimationFrame(draw);
+    };
+    draw();
+  }
+  window.addEventListener('resize', () => { const m = mode; mode = null; startParticles(m || hero.dataset.sky); });
+
+  // 미리보기 버튼 (발표 때 비 오는 화면 / 맑은 화면을 바로 보여 주기)
+  document.querySelectorAll('[data-preview]').forEach(b => b.addEventListener('click', () => {
+    preview = b.dataset.preview;
+    document.querySelectorAll('[data-preview]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    applySky();
+  }));
+
+  (async () => {
+    try { render(await loadKma()); }
+    catch (e1) {
+      try { render(await loadOpenMeteo()); }
+      catch (e2) { renderError(); }
+    }
+  })();
 })();
 </script>
 </body>

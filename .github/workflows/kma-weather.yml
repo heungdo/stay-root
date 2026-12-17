@@ -1,0 +1,36 @@
+# 3시간마다 기상청 날씨를 받아 gh-pages 의 weather.json 을 바꿔요. (홈페이지 stay.html 이 읽어요)
+# 준비: 저장소 Settings → Secrets and variables → Actions 에 KMA_SERVICE_KEY (공공데이터포털 기상청 단기예보 인증키) 추가
+name: 기상청 날씨 갱신
+
+on:
+  schedule:
+    - cron: '20 2-23/3 * * *'   # UTC 기준. 한국 시각 02·05·08·11·14·17·20·23시 20분 (단기예보 발표 직후)
+  workflow_dispatch:            # Actions 화면에서 바로 실행하기
+
+permissions:
+  contents: write
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: 기상청 날씨 받기
+        shell: pwsh
+        env:
+          KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
+        run: ./scripts/fetch_kma_weather.ps1 -Out site/weather.json
+      - name: gh-pages 에 올리기
+        working-directory: site
+        run: |
+          if [ ! -f weather.json ]; then echo "weather.json 없음 (키 없음) - 건너뜀"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add weather.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "기상청 날씨 갱신"
+          git push

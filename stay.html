@@ -128,6 +128,31 @@
   .info dt { font-size: 13px; color: var(--clay); }
   .info dd { margin: 2px 0 0; font-size: 15px; }
 
+  /* 주변 지도 (카카오맵) */
+  .mapsec .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 14px; }
+  .mapsec .tabs button { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--oak); background: #fff; color: var(--oak); cursor: pointer; min-height: 40px; }
+  .mapsec .tabs button[aria-selected="true"] { background: var(--oak); color: #fff; }
+  .mapgrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 820px) { .mapgrid { grid-template-columns: 1fr; } }
+  #kakaoMap { width: 100%; height: 480px; border-radius: 18px; overflow: hidden; border: 1px solid var(--plaster); background: var(--linen); }
+  #kakaoMap.off { display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); font-size: 15px; height: auto; min-height: 200px; }
+  .plist { list-style: none; margin: 0; padding: 0; max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .plist li { background: #fff; border: 1px solid var(--plaster); border-radius: 14px; padding: 12px 14px; }
+  .plist li.active { border-color: var(--oak); box-shadow: 0 0 0 1px var(--oak) inset; }
+  .plist .pn { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .plist .pn button { font: inherit; font-weight: 700; font-size: 16px; color: var(--basalt); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  .plist .pn button:hover { text-decoration: underline; }
+  .plist .pk { font-size: 12px; color: var(--muted); background: var(--linen); border-radius: 99px; padding: 1px 8px; }
+  .plist .pd { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+  .plist .pl { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plist .pl a { font-size: 13px; text-decoration: none; padding: 5px 10px; border-radius: 99px; background: #FEE500; color: #191919; font-weight: 600; }
+  .plist .pl a.sub { background: var(--linen); color: var(--basalt); font-weight: 500; }
+  .mapnote { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .iw { padding: 10px 12px; font-size: 13px; line-height: 1.45; max-width: 240px; color: var(--basalt); background: #fff; border-radius: 12px; box-shadow: 0 6px 20px rgba(42,38,34,.25); position: relative; bottom: 46px; }
+  .iw b { font-size: 14px; display: block; }
+  .iw a { color: var(--oak); }
+  .home-pin { padding: 6px 12px; border-radius: 99px; background: var(--basalt); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 4px 14px rgba(42,38,34,.35); white-space: nowrap; }
+
   .ask { text-align: center; }
   .ask .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
 
@@ -153,7 +178,7 @@
 <nav>
   <a class="logo" href="#top"><img src="images/stay-root-logo.jpg" alt="">STAY ROOT</a>
   <div class="links">
-    <a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
+    <a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#map">주변 지도</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
   </div>
 </nav>
 
@@ -252,6 +277,24 @@
   </div>
 </section>
 
+<section class="mapsec" id="map" aria-labelledby="mapTitle">
+  <div class="wrap">
+    <div class="kicker">Around</div>
+    <h2 id="mapTitle">숙소 주변 지도</h2>
+    <p class="lead">가 볼 만한 곳과 주변 식당·카페를 카카오맵으로 보여 드려요. 이름을 누르면 지도가 그곳으로 움직여요.</p>
+    <div class="tabs" role="tablist" aria-label="지도에 보일 장소">
+      <button type="button" role="tab" data-tab="place" aria-selected="true">가 볼 만한 곳</button>
+      <button type="button" role="tab" data-tab="FD6" aria-selected="false">주변 식당</button>
+      <button type="button" role="tab" data-tab="CE7" aria-selected="false">주변 카페</button>
+    </div>
+    <div class="mapgrid">
+      <div id="kakaoMap" role="region" aria-label="카카오맵"></div>
+      <ul class="plist" id="plist" aria-live="polite"></ul>
+    </div>
+    <p class="mapnote" id="mapNote"></p>
+  </div>
+</section>
+
 <section class="info" id="info">
   <div class="wrap">
     <div class="kicker">Information</div>
@@ -297,7 +340,7 @@
   const fab = document.getElementById('chatFab');
   const panel = document.getElementById('chatPanel');
   const frame = document.getElementById('chatFrame');
-  const CHAT_VERSION = '2';  // 챗봇을 고치면 숫자를 올려요 (브라우저가 예전 파일을 쓰지 않게)
+  const CHAT_VERSION = '4';  // 챗봇을 고치면 숫자를 올려요 (브라우저가 예전 파일을 쓰지 않게)
   let loadedTopic = null;
   function openChat(topic) {
     const want = topic || '';
@@ -537,6 +580,149 @@
       catch (e2) { renderError(); }
     }
   })();
+})();
+</script>
+
+<script src="kakao-config.js"></script>
+<script>
+// ---------- 숙소 주변 지도 (카카오맵) ----------
+// kakao-config.js 에 JavaScript 키가 있으면 카카오맵을 불러오고,
+//   - '가 볼 만한 곳': 노을지기가 추천하는 실제 장소 11곳 (카카오 장소 검색으로 정확한 위치를 찾아 표시)
+//   - '주변 식당'·'주변 카페': 카카오가 숙소 반경 3km 안에서 찾은 실제 가게
+// 키가 없으면 지도 대신 목록과 '카카오맵에서 보기' 링크를 보여 줘요.
+(function () {
+  'use strict';
+  const HOME = { name: 'ROOT STAY (예시 위치)', lat: 33.3962, lng: 126.2438 };
+  // 대략 좌표 (카카오 검색이 안 될 때만 씀). q = 카카오맵에서 찾을 이름
+  const PLACES = [
+    { name: '협재해수욕장', q: '협재해수욕장', kind: '해변', dist: '걸어서 약 10분', line: '비양도가 보이는 얕은 바다, 노을 명소', lat: 33.3940, lng: 126.2397 },
+    { name: '금능해수욕장', q: '금능해수욕장', kind: '해변', dist: '차로 3분 · 걸어서 20분', line: '한적하고 물이 얕아 아이와 걷기 좋아요', lat: 33.3897, lng: 126.2353 },
+    { name: '한림공원', q: '한림공원', kind: '정원·동굴', dist: '차로 약 5분', line: '야자수 길과 용암동굴, 비 와도 좋아요', lat: 33.3892, lng: 126.2390 },
+    { name: '비양도', q: '비양도', kind: '섬', dist: '한림항에서 배로 약 15분', line: '섬 한 바퀴 해안길 (배 시간 확인)', lat: 33.4067, lng: 126.2272 },
+    { name: '금오름', q: '금오름', kind: '오름', dist: '차로 약 15분', line: '분화구 호수와 서쪽 노을', lat: 33.3539, lng: 126.3053 },
+    { name: '월령리 선인장 군락', q: '월령리 선인장군락', kind: '해안 산책', dist: '차로 약 10분', line: '바닷가 바위의 야생 선인장 길', lat: 33.3786, lng: 126.2137 },
+    { name: '판포포구', q: '판포포구', kind: '포구', dist: '차로 약 10분', line: '여름 스노클링·패들보드', lat: 33.3650, lng: 126.2010 },
+    { name: '제주현대미술관', q: '제주현대미술관', kind: '미술관', dist: '차로 약 15분', line: '저지문화예술인마을 안, 비 오는 날 추천', lat: 33.3384, lng: 126.2668 },
+    { name: '수월봉', q: '수월봉', kind: '지질 명소', dist: '차로 약 25분', line: '화산재 절벽과 차귀도 노을', lat: 33.2955, lng: 126.1630 },
+    { name: '한림민속오일시장', q: '한림민속오일시장', kind: '전통시장', dist: '차로 약 7분', line: '4·9일 장 (확인 필요)', lat: 33.4110, lng: 126.2640 },
+    { name: '올레 14코스 (협재~금능)', q: '협재해수욕장', kind: '걷기 길', dist: '숙소에서 바로', line: '돌담과 바다를 따라 걷는 구간', lat: 33.3925, lng: 126.2375 }
+  ];
+  const KEY = (window.KAKAO_MAP_KEY || '').trim();
+  const mapEl = document.getElementById('kakaoMap');
+  const list = document.getElementById('plist');
+  const note = document.getElementById('mapNote');
+  const enc = encodeURIComponent;
+  const linkSearch = q => 'https://map.kakao.com/link/search/' + enc(q);
+  const linkTo = (name, lat, lng) => 'https://map.kakao.com/link/to/' + enc(name) + ',' + lat + ',' + lng;
+
+  function a(href, text, cls) { const x = document.createElement('a'); x.href = href; x.target = '_blank'; x.rel = 'noopener'; x.textContent = text; if (cls) x.className = cls; return x; }
+  function item(p, onFocus) {
+    const li = document.createElement('li');
+    const pn = document.createElement('div'); pn.className = 'pn';
+    const nm = document.createElement('button'); nm.type = 'button'; nm.textContent = p.name;
+    if (onFocus) nm.addEventListener('click', () => onFocus(li)); else nm.disabled = true;
+    const k = document.createElement('span'); k.className = 'pk'; k.textContent = p.kind;
+    pn.append(nm, k);
+    const pd = document.createElement('div'); pd.className = 'pd'; pd.textContent = [p.dist, p.line].filter(Boolean).join(' · ');
+    const pl = document.createElement('div'); pl.className = 'pl';
+    pl.appendChild(a(p.url || linkSearch(p.q || p.name), '카카오맵에서 보기'));
+    if (p.exact) pl.appendChild(a(linkTo(p.name, p.lat, p.lng), '길찾기', 'sub'));
+    li.append(pn, pd, pl);
+    return li;
+  }
+
+  let currentTab = 'place';
+  const tabs = document.querySelectorAll('.mapsec [data-tab]');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    currentTab = b.dataset.tab;
+    tabs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    show(currentTab);
+  }));
+
+  // ---------- 키가 없을 때: 목록 + 링크 ----------
+  function showOffline(tab) {
+    list.textContent = '';
+    if (tab === 'place') PLACES.forEach(p => list.appendChild(item(p, null)));
+    else {
+      const word = tab === 'FD6' ? '맛집' : '카페';
+      ['협재 ' + word, '금능 ' + word, '한림 ' + word].forEach(q => list.appendChild(item({ name: q, kind: '카카오맵 검색', dist: '숙소 주변', line: '카카오맵에서 실제 가게를 찾아봐요', q }, null)));
+    }
+  }
+
+  let show = showOffline;
+  if (!KEY) {
+    mapEl.classList.add('off');
+    mapEl.textContent = '카카오맵 키를 연결하면 이 자리에 지도가 나타나요. 지금은 오른쪽 목록의 "카카오맵에서 보기"로 위치를 확인할 수 있어요.';
+    note.textContent = '거리는 숙소 예시 위치(한림읍 협재리) 기준 대략값이에요.';
+    showOffline('place');
+    return;
+  }
+
+  // ---------- 키가 있을 때: 카카오맵 ----------
+  const s = document.createElement('script');
+  s.src = 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=' + enc(KEY);
+  s.onerror = () => fail('카카오맵을 불러오지 못했어요. (키·등록한 사이트 도메인을 확인해 주세요)');
+  s.onload = () => kakao.maps.load(init);
+  document.head.appendChild(s);
+
+  function fail(msg) {
+    mapEl.classList.add('off'); mapEl.textContent = msg;
+    show = showOffline; showOffline(currentTab);
+  }
+
+  function init() {
+    const K = kakao.maps;
+    const home = new K.LatLng(HOME.lat, HOME.lng);
+    const map = new K.Map(mapEl, { center: home, level: 7 });
+    map.addControl(new K.ZoomControl(), K.ControlPosition.RIGHT);
+    new K.CustomOverlay({ map, position: home, content: '<div class="home-pin">⌂ ' + HOME.name + '</div>', yAnchor: 1.4 });
+    const ps = new K.services.Places();
+    let markers = [], overlay = null;
+
+    function clear() { markers.forEach(m => m.setMap(null)); markers = []; if (overlay) overlay.setMap(null); }
+    function popup(p, pos) {
+      if (overlay) overlay.setMap(null);
+      const box = document.createElement('div'); box.className = 'iw';
+      const b = document.createElement('b'); b.textContent = p.name; box.appendChild(b);
+      box.appendChild(document.createTextNode([p.kind, p.dist].filter(Boolean).join(' · ')));
+      box.appendChild(document.createElement('br'));
+      box.appendChild(a(p.url || linkSearch(p.q || p.name), '카카오맵에서 보기'));
+      overlay = new K.CustomOverlay({ map, position: pos, content: box, yAnchor: 1 });
+    }
+    function place(points) {
+      clear(); list.textContent = '';
+      const bounds = new K.LatLngBounds(); bounds.extend(home);
+      points.forEach(p => {
+        const pos = new K.LatLng(p.lat, p.lng);
+        const m = new K.Marker({ map, position: pos, title: p.name });
+        markers.push(m); bounds.extend(pos);
+        const li = item(p, li => { map.panTo(pos); popup(p, pos); list.querySelectorAll('li').forEach(x => x.classList.toggle('active', x === li)); });
+        K.event.addListener(m, 'click', () => li.querySelector('button').click());
+        list.appendChild(li);
+      });
+      map.setBounds(bounds);
+    }
+    // 우리 장소: 카카오 검색으로 정확한 위치 찾기 (못 찾으면 대략 좌표)
+    let placeCache = null;
+    async function ourPlaces() {
+      if (placeCache) return placeCache;
+      const find = p => new Promise(res => ps.keywordSearch(p.q, (data, status) => {
+        if (status === K.services.Status.OK && data[0]) res(Object.assign({}, p, { lat: +data[0].y, lng: +data[0].x, url: data[0].place_url, exact: true }));
+        else res(p);
+      }, { location: home, radius: 20000 }));
+      placeCache = await Promise.all(PLACES.map(find));
+      return placeCache;
+    }
+    show = async tab => {
+      if (tab === 'place') { place(await ourPlaces()); note.textContent = '노을지기가 추천하는 실제 장소예요. 운영 시간·요금은 방문 전에 확인해 주세요.'; return; }
+      ps.categorySearch(tab, (data, status) => {
+        if (status !== K.services.Status.OK) { clear(); list.textContent = ''; note.textContent = '주변에서 찾은 곳이 없어요.'; return; }
+        place(data.map(d => ({ name: d.place_name, kind: (d.category_name.split(' > ').pop()), dist: '숙소에서 약 ' + (d.distance >= 1000 ? (d.distance / 1000).toFixed(1) + 'km' : d.distance + 'm'), line: d.road_address_name || d.address_name, lat: +d.y, lng: +d.x, url: d.place_url, exact: true })));
+        note.textContent = '카카오 장소 검색으로 찾은 실제 ' + (tab === 'FD6' ? '식당' : '카페') + '이에요 (숙소 반경 3km, 가까운 순). 챗봇 노을지기의 맛집은 기획용 가상 가게라 지도에는 나오지 않아요.';
+      }, { location: home, radius: 3000, sort: K.services.SortBy.DISTANCE });
+    };
+    show(currentTab);
+  }
 })();
 </script>
 </body>

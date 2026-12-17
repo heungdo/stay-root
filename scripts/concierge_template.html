@@ -60,6 +60,7 @@
   .reason b { display: block; font-size: 12px; color: var(--moss); margin-bottom: 2px; letter-spacing: .02em; }
   .verify { font-size: 12px; color: var(--muted); margin-top: 6px; }
   .src { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .maplink { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; text-decoration: none; padding: 5px 11px; border-radius: 99px; background: #FEE500; color: #191919; }
 
   form { display: flex; gap: 8px; padding: 10px 12px 14px; border-top: 1px solid var(--plaster); background: var(--paper); }
   input[type=text] { flex: 1; font: inherit; font-size: 15px; padding: 11px 14px; border-radius: 99px; border: 1px solid var(--clay); background: #fff; color: var(--basalt); }
@@ -186,6 +187,12 @@
       reason.append(el('b', '', '추천 이유'), document.createTextNode(r.reason));
       card.appendChild(reason);
       if (p.verify && p.verify.length) card.appendChild(el('div', 'verify', '확인 필요 · ' + p.verify.join(' / ')));
+      if (!p.fictional) {
+        const link = el('a', 'maplink', '카카오맵에서 보기 ↗');
+        link.href = 'https://map.kakao.com/link/search/' + encodeURIComponent(p.mapQuery || p.name);
+        link.target = '_blank'; link.rel = 'noopener';
+        card.appendChild(link);
+      } else card.appendChild(el('div', 'verify', '기획용 가상 가게라 지도에는 없어요.'));
       box.appendChild(card);
     });
     wrap.appendChild(box);
@@ -380,6 +387,13 @@
   // 홈페이지의 "맛집 추천받기"·"가 볼 만한 곳 추천받기" 버튼으로 열리면 (#food, #place) 바로 그 질문부터 시작해요
   const startTopic = location.hash.slice(1);
   if (startTopic === 'food' || startTopic === 'place') log.querySelectorAll('.chip')[startTopic === 'food' ? 0 : 1].click();
+  // 이미 열린 대화에서 다른 추천 버튼을 누르면 (#food ↔ #place) 그 질문으로 이어서 시작해요
+  window.addEventListener('hashchange', () => {
+    const topic = location.hash.slice(1);
+    if ((topic !== 'food' && topic !== 'place') || busy) return;
+    log.querySelectorAll('.chips button').forEach(b => b.disabled = true);
+    startPick(topic);
+  });
 })();
 </script>
 </body>

@@ -409,6 +409,7 @@
       </div>
       <div id="aiCourse" style="display:none;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#eef7f8;font-size:15px;line-height:1.55"></div>
       <div class="cards" id="resList"></div>
+      <button class="btn secondary block" id="copyBtn" style="margin-top:12px">결과 복사하기</button>
     </div>
     <div class="pf-foot" style="background:#fff;border-top:1px solid var(--line)">
       <button class="btn secondary" id="resAgain">취향 다시 고를래요</button>
@@ -1404,6 +1405,34 @@
         </div></article>`;
     }).join('') || `<div class="nodata"><p class="empty">추천할 오름이 없어요. 가 본 곳을 다시 추천에 넣어 볼까요?</p><button class="btn secondary" data-go="discover">발견에서 볼래요</button></div>`;
   }
+  // ---------- 결과 복사하기: 친구에게 카톡으로 보내기 좋은 글 ----------
+  const SHARE_NAME = '지금 여기, 제주 친구 올레';
+  const SHARE_URL = 'https://heungdo.github.io/stay-root/app/';
+  const oneLineOf = s => { const m = String(s).trim().match(/^.*?[.!?](?=\s|$)/); return (m ? m[0] : String(s).trim()).replace(/\s+/g, ' '); };
+  function shareText() {
+    const c = COMP[state.companion || 'couple'];
+    const items = state.ai
+      ? state.ai.recs.map(({ o, reason }) => ({ o, why: oneLineOf(reason) }))
+      : pickTop3().map(({ o, s }) => {   // 걷는 시간은 따로 적으니 이유에서는 빼고, 풍경·날씨 이유를 앞에 둬요
+          const ps = s.parts.filter(x => !x.includes('정상까지')).reverse().slice(0, 2);
+          return { o, why: (ps.join(' · ') || '숙소에서 가까운 순으로 골랐어요') + (s.parts.length && !s.viewHit ? ' · 원하는 풍경과는 조금 달라요' : '') };
+        });
+    const lines = [`${c.who} 걷기 좋은 오늘의 오름 ${items.length}곳`, ''];
+    items.forEach(({ o, why }, i) => lines.push(`${i + 1}. ${o.name}`, `   이유: ${why.replace(/[.。]$/, '')}`, `   오르는 시간: 약 ${range(o)}`, ''));
+    lines.push(`${SHARE_NAME}`, SHARE_URL);
+    return lines.join('\n');
+  }
+  $('#copyBtn').addEventListener('click', async () => {
+    const text = shareText();
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {   // 클립보드 권한이 없을 때를 위한 예비 방법
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove(); if (!ok) return toast('복사가 안 됐어요. 글을 길게 눌러 직접 복사해 주세요.');
+    }
+    toast('복사했어요. 친구에게 붙여 넣어 보내 보세요.');
+  });
   // ---------- AI 추천 (설정은 config.js, 고정 지시는 prompts/system-prompt.md, 형식은 docs/AI연결구조.md) ----------
   const AI = Object.assign({ mode: 'off', endpoint: '', model: '', timeoutMs: 15000 }, window.OLLE_AI || {});
   const aiOn = () => (AI.mode === 'http' && !!AI.endpoint) || AI.mode === 'mock';

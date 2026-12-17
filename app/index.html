@@ -113,6 +113,32 @@
   .reason { font-size: 14px; margin: 8px 0 0; color: var(--ink); }
   .ai-title { margin: 4px 0 2px; font-size: 14px; color: var(--sea); }
   .ai-tip { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #fff7e6; font-size: 13px; }
+  /* 결과 카드: 오르는 시간·난이도 */
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .meta-row span { background: #eef7f8; color: var(--ink); border-radius: 99px; padding: 3px 10px; font-size: 13px; }
+  .meta-row b { color: var(--sea-ink); }
+  .meta-row .lv-쉬움 b { color: #2f7d4f; } .meta-row .lv-어려움 b { color: #b4492a; }
+  /* 추천 고르는 동안 로딩 화면: 바다 위로 해가 떠오르고 물결이 흘러요 */
+  .res-load { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: linear-gradient(180deg, var(--sky) 0%, #fdf1e6 55%, #fff 100%); }
+  .res-load[hidden], .res-empty[hidden], #copyBtn[hidden] { display: none !important; }
+  .rl-stage { position: relative; width: 220px; height: 130px; overflow: hidden; border-radius: 22px; background: linear-gradient(180deg, #cfe9f4, #fbe3cf); }
+  .rl-sun { position: absolute; left: 50%; bottom: 34px; width: 54px; height: 54px; margin-left: -27px; border-radius: 50%; background: var(--sunset); box-shadow: 0 0 28px rgba(240,132,79,.6); animation: rl-rise 1.6s ease-in-out infinite alternate; }
+  .rl-sea { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: var(--sea); }
+  .rl-sea::before, .rl-sea::after { content: ''; position: absolute; left: 0; right: 0; top: -9px; height: 18px; background: radial-gradient(circle at 18px 18px, var(--sea) 17px, transparent 18px) 0 0 / 36px 18px repeat-x; animation: rl-wave 2.4s linear infinite; }
+  .rl-sea::after { top: 6px; opacity: .55; animation-duration: 3.4s; animation-direction: reverse; }
+  @keyframes rl-rise { from { transform: translateY(18px); } to { transform: translateY(-14px); } }
+  @keyframes rl-wave { to { background-position-x: 36px; } }
+  .res-load .rl-say { font-size: 17px; font-weight: 800; margin: 0; color: var(--ink); }
+  .res-load .rl-sub { font-size: 14px; color: var(--muted); margin: 0; }
+  .rl-dots span { display: inline-block; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: var(--sea); animation: rl-dot 1s ease-in-out infinite; }
+  .rl-dots span:nth-child(2) { animation-delay: .15s; } .rl-dots span:nth-child(3) { animation-delay: .3s; }
+  @keyframes rl-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+  /* 조건에 맞는 오름이 없을 때 */
+  .res-empty { text-align: center; background: #fff; border: 1.5px dashed #9bb3b8; border-radius: 18px; padding: 22px 16px; margin: 4px 0 12px; }
+  .res-empty .big { font-size: 44px; line-height: 1; margin: 0 0 8px; }
+  .res-empty h3 { margin: 0 0 6px; font-size: 18px; }
+  .res-empty p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+  .res-empty .btn { margin-top: 8px; }
   .more { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 8px; font-size: 14px; font-weight: 800; color: var(--sea-ink); }
   .alts-h { font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
   .alts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -411,12 +437,21 @@
         <button class="btn secondary block" id="aiBtn"></button>
       </div>
       <div id="aiCourse" style="display:none;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#eef7f8;font-size:15px;line-height:1.55"></div>
+      <div class="res-empty" id="resEmpty" hidden></div>
       <div class="cards" id="resList"></div>
       <button class="btn secondary block" id="copyBtn" style="margin-top:12px">결과 복사하기</button>
+      <button class="btn secondary block" id="resHome" style="margin-top:8px">홈으로 갈래요</button>
     </div>
     <div class="pf-foot" style="background:#fff;border-top:1px solid var(--line)">
-      <button class="btn secondary" id="resAgain">취향 다시 고를래요</button>
-      <button class="btn primary" id="resHome">홈으로 갈래요</button>
+      <button class="btn secondary" id="resAgain">취향 바꾸기</button>
+      <button class="btn primary" id="resRedo">다시 추천 받기</button>
+    </div>
+    <!-- 추천을 고르는 동안 보이는 로딩 화면 -->
+    <div class="res-load" id="resLoad" role="status" aria-live="polite" hidden>
+      <div class="rl-stage" aria-hidden="true"><div class="rl-sun"></div><div class="rl-sea"></div></div>
+      <div class="olle" style="margin:0"><div class="av">올레</div><div class="bubble"><p class="rl-say" id="rlSay" style="margin:0"></p></div></div>
+      <p class="rl-sub">잠깐만 기다려 주세요</p>
+      <div class="rl-dots" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
   </section>
 
@@ -1214,7 +1249,7 @@
   const PALETTE = ['#17808a', '#2f9aa0', '#5b8f6a', '#c8687a', '#6b7fb0', '#d07a45'];
 
   // sunset: null(아직 안 물음) | 'yes' | 'no' — 일정에 넣은 뒤 "오후에 노을 보러?"에 대한 답
-  const state = { companion: null, days: '3박 4일', scene: 'arrive', visited: new Set(), plan: [], current: null, history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 };
+  const state = { companion: null, days: '3박 4일', scene: 'arrive', visited: new Set(), plan: [], current: null, history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0, seen: new Set() };
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1245,7 +1280,18 @@
   // 결과 카드용 그림: 이미지 파일이 있으면 그 그림을 쓰고(못 불러오면 기본 그림이 뒤에 깔려요), 없으면 기본 그림
   const cardArt = (o, h) => o.image ? art(o, h).replace('background: ', `background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35)), url('${o.image}') center/cover no-repeat, `) : art(o, h);
   const phClass = o => o.image ? 'ph img' : 'ph';
-  const aiCap = o => o.image ? '<span class="ai-cap">AI로 만든 이미지</span>' : '';
+  const metaRow = o => `<div class="meta-row"><span>⏱ 오르는 시간 <b>약 ${range(o)}</b></span><span class="lv-${esc(o.difficulty || '')}">난이도 <b>${esc(o.difficulty || '정보 없음')}</b></span><span>🚗 <b>${esc(far(o).long)}</b></span></div>`;
+  // 세 곳이 다 비슷해 보이지 않게, 셋 중 이 오름만의 점 하나를 말해 줘요 (자료에 있는 값끼리만 비교)
+  function edgeOf(o, all) {
+    const uniq = val => { const b = Math.min(...all.map(val)); return all.filter(x => val(x) === b).length === 1 && val(o) === b; };   // 값이 가장 작은 곳이 딱 하나이고 그게 이 오름일 때
+    if (all.length < 2) return '';
+    if (uniq(x => x.summitMinutes.max)) return '셋 중 가장 가볍게 걸어요';
+    if (uniq(x => far(x).level * 1000 + dist(x))) return '셋 중 숙소에서 가장 가까워요';
+    const others = new Set(all.filter(x => x !== o).flatMap(x => x.tags || []));
+    const mine = (o.tags || []).find(t => !others.has(t));
+    return mine ? `${mine} 분위기가 다른 곳과 달라요` : '';
+  }
+  const aiCap = o =>o.image ? '<span class="ai-cap">AI로 만든 이미지</span>' : '';
 
   // 숙소에서 얼마나 먼지: 데이터에 이동 시간이 없어서, 지도 위 대략 위치로 세 단계만 말합니다 (분은 지어내지 않음)
   function far(o) {
@@ -1294,7 +1340,7 @@
   // 홈 추천에서 쓰는 값: 점수가 높을수록 앞 (취향을 다 답했을 때만)
   const prefMiss = o => answered() ? -scoreOreum(o).total : 0;
   function pickTop3() {
-    return OREUMS.filter(o => !state.visited.has(o.id)).map(o => ({ o, s: scoreOreum(o) }))
+    return OREUMS.filter(o => !state.visited.has(o.id) && !state.seen.has(o.id)).map(o => ({ o, s: scoreOreum(o) }))   // seen = '다시 추천 받기'로 이미 보여 드린 곳
       .sort((a, b) => (b.s.total - a.s.total) || (b.s.viewHit - a.s.viewHit) || (dist(a.o) - dist(b.o)) || a.o.name.localeCompare(b.o.name, 'ko'))
       .slice(0, 3);
   }
@@ -1376,7 +1422,7 @@
   $('#whoBtn').addEventListener('click', () => go('start'));
 
   // ---------- 취향 입력: 질문 4개, 한 화면에 하나 ----------
-  const PF = [
+  const PF_ALL = [
     { key: 'who', q: '누구와 가나요?', say: '같이 가는 사람에 따라 걷기 좋은 길이 달라요.', opts: [
       ['solo', '🎒', '혼자'], ['couple', '💑', '연인·배우자랑'], ['kids', '🧒', '아이랑'], ['parents', '👵', '부모님이랑'], ['friends', '🧑‍🤝‍🧑', '친구랑']] },
     { key: 'walk', q: '얼마나 걸을 수 있나요?', say: '무리하지 않게, 걸을 수 있는 만큼만 알려 주세요.', opts: [
@@ -1386,15 +1432,18 @@
     { key: 'view', q: '어떤 풍경을 보고 싶나요?', say: '마지막이에요. 보고 싶은 풍경을 하나만 골라 주세요.', opts: [
       ['reed', '🌾', '억새 들판', '가을 억새가 흔들리는 곳'], ['sky', '🌅', '일출·노을', '하늘이 물드는 곳'], ['sea', '🌊', '바다 전망', '탁 트인 바다가 보이는 곳'], ['forest', '🌲', '숲길·분화구', '조용히 걷는 길']] }
   ];
+  // 첫 화면에서 이미 '누구랑 왔는지' 답했으면 같은 질문은 건너뛰고 3개만 물어요
+  const PFL = () => PF_ALL.filter(s => !(s.key === 'who' && state.companion));
   const PF_LABEL = { short: '가볍게', mid: '적당히', long: '오래', reed: '억새', sky: '일출·노을', sea: '바다 전망', forest: '숲길' };
   const pfValue = key => key === 'who' ? state.companion : state.prefs[key];
   const pfSet = (key, v) => { if (key === 'who') state.companion = v; else state.prefs[key] = v; };
   function renderPrefs() {
     state.ai = null; state.aiMsg = '';
     document.querySelectorAll('.clk').forEach(x => x.textContent = SCENES[state.scene].clock);
-    const s = PF[state.pfStep], last = state.pfStep === PF.length - 1, cur = pfValue(s.key);
+    const PF = PFL(), s = PF[state.pfStep], last = state.pfStep === PF.length - 1, cur = pfValue(s.key);
     $('#pfCount').textContent = `${state.pfStep + 1}/${PF.length}`;
     $('#pfBar').setAttribute('aria-valuenow', state.pfStep + 1);
+    $('#pfBar').setAttribute('aria-valuemax', PF.length);
     $('#pfBar').setAttribute('aria-label', `질문 ${PF.length}개 중 ${state.pfStep + 1}번째`);
     $('#pfBar i').style.width = ((state.pfStep + 1) / PF.length * 100) + '%';
     $('#pfSay').textContent = s.say; $('#pfQ').textContent = s.q;
@@ -1405,34 +1454,67 @@
   }
   $('#pfOpts').addEventListener('click', e => {
     const b = e.target.closest('button[data-v]'); if (!b) return;
-    pfSet(PF[state.pfStep].key, b.dataset.v); renderPrefs();
+    pfSet(PFL()[state.pfStep].key, b.dataset.v); renderPrefs();
   });
-  const pfPrev = () => { if (state.pfStep > 0) { state.pfStep--; renderPrefs(); } else back(); };
+  const pfPrev = () => { if (state.pfStep > 0) { state.pfStep--; renderPrefs(); } else if (!state.companion) go('start', null, { replace: true }); else back(); };   // 동행을 아직 안 골랐으면 첫 화면으로
   $('#pfPrev').addEventListener('click', pfPrev);
   $('#pfBack').addEventListener('click', pfPrev);
-  $('#pfSkip').addEventListener('click', () => { back(); toast('괜찮아요, 나중에 언제든 알려 주세요.'); });
+  $('#pfSkip').addEventListener('click', () => { if (!state.companion) { go('start', null, { replace: true }); return; } back(); toast('괜찮아요, 나중에 언제든 알려 주세요.'); });
   $('#pfNext').addEventListener('click', () => {
-    if (state.pfStep < PF.length - 1) { state.pfStep++; renderPrefs(); return; }
-    state.history = []; go('result', null, { replace: true });
+    if (state.pfStep < PFL().length - 1) { state.pfStep++; renderPrefs(); return; }
+    state.history = []; state.seen.clear(); go('result', null, { replace: true }); showLoading();
   });
+  // 추천을 고르는 동안 보여 주는 로딩 화면 (잠깐 보였다가 결과로 넘어가요)
+  let loadTimer = null, loadTick = null;
+  function hideLoading() { clearTimeout(loadTimer); clearInterval(loadTick); $('#resLoad').hidden = true; }
+  function showLoading() {
+    const msgs = state.scene === 'rain' ? ['비 그치는 시간에 맞는 길을 살피고 있어요', '젖지 않고 걸을 곳을 찾는 중이에요', '곧 보여 드릴게요']
+      : state.scene === 'sunset' ? ['노을 전에 닿을 오름을 살피고 있어요', '해 지는 시간과 걷는 시간을 맞춰 보는 중이에요', '곧 보여 드릴게요']
+      : ['올레가 오늘 걸을 길을 살피고 있어요', '걷는 시간과 풍경을 맞춰 보는 중이에요', '곧 보여 드릴게요'];
+    let i = 0; clearTimeout(loadTimer); clearInterval(loadTick);
+    $('#rlSay').textContent = msgs[0]; $('#resLoad').hidden = false;
+    loadTick = setInterval(() => { i = Math.min(i + 1, msgs.length - 1); $('#rlSay').textContent = msgs[i]; }, 600);
+    loadTimer = setTimeout(hideLoading, 1700);
+  }
   // 추천 결과: 점수 높은 3곳 + 고른 답에 맞춘 이유 한 줄
   function renderResult() {
     document.querySelectorAll('.clk').forEach(x => x.textContent = SCENES[state.scene].clock);
     const top = pickTop3(), mx = MAX_SCORE(), p = state.prefs;
     const TIME_LABEL = { short: '1~2시간', half: '반나절', full: '하루 종일' };
     const ans = [COMP[state.companion].label.replace(/와$|과$/, ''), PF_LABEL[p.walk], TIME_LABEL[p.time], PF_LABEL[p.view]].filter(Boolean).join(' · ');
-    $('#resSay').textContent = `고른 답(${ans})에 맞춰, 점수가 높은 순서로 골랐어요.`;
+    $('#resSay').textContent = `고른 답(${ans})에 잘 맞는 곳부터 보여 드릴게요.`;
     renderAiBox();
+    // 더 보여 드릴 곳이 남았는지 (다시 추천 받기 버튼)와, 하나도 없을 때의 안내 화면
+    const shownIds = state.ai ? state.ai.recs.map(r => r.o.id) : top.map(t => t.o.id);
+    const left = OREUMS.filter(o => !state.visited.has(o.id) && !state.seen.has(o.id) && !shownIds.includes(o.id)).length;
+    $('#resRedo').disabled = left === 0; $('#resRedo').textContent = left === 0 ? '더 보여 드릴 곳이 없어요' : '다시 추천 받기';
+    const empty = !state.ai && !top.length;
+    $('#resEmpty').hidden = !empty; $('#copyBtn').hidden = empty; $('#aiBox').style.display = (empty || (!aiOn() && !state.ai && !state.aiMsg)) ? 'none' : '';   // AI를 연결하지 않았으면 쓸 수 없는 칸은 숨겨요
+    if (empty) {
+      const more = state.seen.size > 0;
+      $('#resSay').textContent = more ? '조건에 맞는 곳을 다 보여 드렸어요.' : '지금은 보여 드릴 오름이 없어요.';
+      $('#aiCourse').style.display = 'none';
+      $('#resList').innerHTML = '';
+      $('#resEmpty').innerHTML = `<p class="big" aria-hidden="true">🌫</p>
+        <h3>${more ? '조건에 맞는 오름을 다 보여 드렸어요' : '조건에 맞는 오름이 없어요'}</h3>
+        <p>${more ? '처음 추천부터 다시 보거나, 취향을 바꿔서 새로 골라 볼 수 있어요.' : '가 본 곳을 빼고 나니 남은 오름이 없어요. 취향을 바꾸거나 발견에서 직접 둘러보세요.'}</p>
+        ${more ? '<button class="btn primary block" id="emptyRestart">처음 추천부터 다시 볼래요</button>' : ''}
+        <button class="btn secondary block" id="emptyPrefs">취향 바꾸기</button>
+        <button class="btn secondary block" data-go="discover">발견에서 볼래요</button>`;
+      return;
+    }
     if (state.ai) { renderAiCards(); return; }
     $('#aiCourse').style.display = 'none';
     $('#resList').innerHTML = top.map(({ o, s }, i) => {
       let why = s.parts.length ? s.parts.join(' · ') : '고른 답과 딱 맞는 곳이 없어서 가까운 순으로 골랐어요';
       if (s.parts.length && !s.viewHit) why += ' · 원하는 풍경과는 조금 달라요';
+      const edge = edgeOf(o, top.map(t => t.o)); if (edge) why += ' · ' + edge;
       return `<article class="card rcard">
         <button class="${phClass(o)}" style="${cardArt(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>${aiCap(o)}
         <div class="bd">
           <div class="head-row"><h4>${esc(o.name)}</h4><span class="score" aria-label="맞춤 점수 ${mx}점 만점에 ${s.total}점">맞춤 ${s.total}/${mx}점</span></div>
-          <p>정상까지 ${range(o)} · ${esc(o.oneLine || '')}</p>
+          <p>${esc(o.oneLine || '')}</p>
+          ${metaRow(o)}
           <p class="why"><b>왜 추천했냐면요</b> ${esc(why)}</p>
           <div class="acts"><button class="btn secondary" data-open="${o.id}">자세히 볼래요</button></div>
         </div></article>`;
@@ -1535,7 +1617,8 @@
         <div class="bd">
           <div class="head-row"><h4>${esc(o.name)}</h4><span class="score">${state.ai.source === 'mock' ? '시험용' : 'AI 추천'}</span></div>
           ${title ? `<p class="ai-title"><b>${esc(title)}</b></p>` : ''}
-          <p>정상까지 ${range(o)} · ${esc(o.oneLine || '')}</p>
+          <p>${esc(o.oneLine || '')}</p>
+          ${metaRow(o)}
           <p class="why"><b>왜 추천했냐면요</b> ${esc(reason)}</p>
           ${tip ? `<p class="ai-tip"><b>꿀팁</b> ${esc(tip)}</p>` : ''}
           <div class="acts"><button class="btn secondary" data-open="${o.id}">자세히 볼래요</button></div>
@@ -1551,7 +1634,18 @@
     state.aiBusy = false; renderResult();
   });
 
-  $('#resAgain').addEventListener('click', () => { state.pfStep = 0; state.ai = null; state.aiMsg = ''; go('prefs'); });
+  const changePrefs = () => { hideLoading(); state.pfStep = 0; state.ai = null; state.aiMsg = ''; state.seen.clear(); go('prefs'); };
+  $('#resAgain').addEventListener('click', changePrefs);                      // 취향 바꾸기
+  $('#resEmpty').addEventListener('click', e => {
+    if (e.target.closest('#emptyPrefs')) changePrefs();
+    else if (e.target.closest('#emptyRestart')) { state.seen.clear(); renderResult(); showLoading(); }
+  });
+  $('#resRedo').addEventListener('click', () => {                              // 다시 추천 받기: 지금 본 곳은 빼고 다음 3곳
+    (state.ai ? state.ai.recs.map(r => r.o) : pickTop3().map(t => t.o)).forEach(o => state.seen.add(o.id));
+    state.ai = null; state.aiMsg = '';
+    renderResult(); showLoading();
+    const sc = $('#s-result .scroll'); if (sc) sc.scrollTop = 0;
+  });
   $('#resHome').addEventListener('click', () => { state.history = []; go('home', null, { replace: true }); });
   $('#prefsLink').addEventListener('click', () => { state.pfStep = 0; go('prefs'); });
 
@@ -1567,7 +1661,7 @@
     const pv = ['walk', 'view'].map(k => PF_LABEL[state.prefs[k]]).filter(Boolean);
     $('#prefsLink').innerHTML = pv.length
       ? `<span>취향 바꾸기<small>${pv.join(' · ')}에 맞춰 골랐어요</small></span><span aria-hidden="true">›</span>`
-      : `<span>취향 알려 주기<small>질문 4개, 1분이면 돼요</small></span><span aria-hidden="true">›</span>`;
+      : `<span>취향 알려 주기<small>질문 3개, 1분이면 돼요</small></span><span aria-hidden="true">›</span>`;
     $('#weather').textContent = sc.weather;
     $('#whenLabel').textContent = `${sc.day} · ${sc.when}`;
     $('#bigTitle').textContent = sc.title;
@@ -1870,7 +1964,7 @@
   $('#restart').addEventListener('click', () => {
     document.querySelectorAll('#days button').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === '3박 4일'));
     $('[data-scene=last]').hidden = false;
-    Object.assign(state, { ai: null, aiMsg: '', companion: null, days: '3박 4일', scene: 'arrive', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 });
+    Object.assign(state, { ai: null, aiMsg: '', companion: null, days: '3박 4일', scene: 'arrive', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0, seen: new Set() });
     document.querySelectorAll('#companions button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x.dataset.scene === 'arrive'));
     $('#startBtn').disabled = true;
@@ -1878,6 +1972,8 @@
   });
 
   go('start', null, { replace: true });
+  // 랜딩페이지의 '지금 써 보기'(index.html#prefs)로 들어오면 첫 화면을 건너뛰고 바로 취향 질문부터 시작해요
+  if (location.hash === '#prefs') { state.pfStep = 0; go('prefs', null, { replace: true }); }
 })();
 </script>
 </body>

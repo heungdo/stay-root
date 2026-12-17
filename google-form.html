@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAY ROOT 구글폼 작업 파일</title>
+<style>
+  :root { --sand:#f6f1e8; --panel:#fffdf9; --ink:#2f2925; --muted:#7a6e64; --line:#e4d9c8; --clay:#b5633a; --code:#221e1b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--sand); color:var(--ink); font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.6; word-break:keep-all; }
+  .wrap { max-width:1120px; margin:0 auto; padding:40px 24px 64px; }
+  .kicker { font-size:13px; font-weight:700; letter-spacing:.14em; color:var(--clay); margin:0 0 6px; }
+  h1 { font-family:"Noto Serif KR","Batang",serif; font-weight:600; font-size:32px; margin:0 0 10px; }
+  .lead { color:var(--muted); margin:0 0 18px; }
+  .notice { background:#fbeee3; border:1px solid #efcfb6; border-radius:10px; padding:12px 16px; margin:0 0 20px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; }
+  .btn { display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:14px; font-weight:600; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); text-decoration:none; cursor:pointer; }
+  .btn:hover { border-color:var(--clay); }
+  .btn.main { background:var(--clay); border-color:var(--clay); color:#fff; }
+  .btn:focus-visible, [role=tab]:focus-visible { outline:3px solid #e8794a; outline-offset:2px; }
+  [role=tablist] { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+  [role=tab] { text-align:left; font:inherit; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; }
+  [role=tab] .t { display:block; font-weight:700; }
+  [role=tab] .n { display:block; font-size:12.5px; color:var(--muted); font-family:Consolas,"D2Coding",monospace; }
+  [role=tab][aria-selected=true] { border:2px solid var(--clay); background:#fff; }
+  [role=tabpanel] { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .phead { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:14px; }
+  .phead h2 { margin:0 0 4px; font-size:20px; font-family:Consolas,"D2Coding",monospace; }
+  .phead p { margin:0 0 8px; color:var(--muted); }
+  .acts { display:flex; gap:8px; flex:none; }
+  .pill { display:inline-block; font-size:12px; padding:2px 10px; border-radius:99px; background:#efe6d8; margin-right:6px; }
+  pre.code { margin:0; background:var(--code); color:#efe7dc; border-radius:10px; padding:14px 0; overflow:auto; max-height:70vh; font-size:13.5px; line-height:1.55; counter-reset:ln; }
+  pre.code code { font-family:Consolas,"D2Coding",monospace; }
+  .ln { white-space:pre; }
+  .ln::before { counter-increment:ln; content:counter(ln); display:inline-block; width:3.2em; margin-right:14px; padding-right:10px; text-align:right; color:#8a7e72; border-right:1px solid #3a332d; user-select:none; }
+  .note { margin:0 0 8px; color:var(--muted); font-size:14px; }
+  .tablewrap { overflow:auto; max-height:70vh; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; font-size:13px; background:#fff; }
+  th, td { padding:6px 10px; border-bottom:1px solid #eee5d8; border-right:1px solid #f3ece2; text-align:left; vertical-align:top; min-width:90px; max-width:280px; }
+  th { position:sticky; top:0; background:#efe6d8; font-family:Consolas,"D2Coding",monospace; font-weight:700; white-space:nowrap; }
+  td:first-child, th:first-child { position:sticky; left:0; background:#f7f1e7; min-width:44px; text-align:right; }
+  th:first-child { z-index:1; background:#e8dccb; }
+  footer { margin-top:28px; color:var(--muted); font-size:13px; }
+  @media (max-width:760px) { [role=tablist] { grid-template-columns:1fr 1fr; } .phead { flex-direction:column; } h1 { font-size:26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">STAY ROOT · GOOGLE FORM</p>
+  <h1>구글폼 작업 파일</h1>
+  <p class="lead">STAY ROOT 기획서 보완 설문을 구글폼으로 만들고, 연습용 가상 응답을 넣고, CSV로 저장한 과정의 파일들입니다. 위 탭을 순서대로 보면 작업 흐름을 따라갈 수 있어요.</p>
+  <p class="notice"><b>⚠ 연습용 가상 데이터입니다.</b> 응답은 실제 사람이 아니라 스크립트가 만든 것입니다.</p>
+  <div class="links">
+    <a class="btn main" href="https://docs.google.com/forms/d/e/1FAIpQLScpgP77Ij7p5JHg-SAjnUi21VgV21ibyT3TBq5coc7cn0hwnA/viewform">설문 페이지 열기 (구글폼)</a>
+    <a class="btn" href="report.html">설문 리포트 보기</a>
+    <a class="btn" href="presentation.html">발표자료 보기</a>
+    <a class="btn" href="https://github.com/heungdo/stay-root/tree/main/google-form">GitHub에서 보기</a>
+  </div>
+  <div role="tablist" aria-label="구글폼 작업 파일">
+<button role="tab" id="tab-f0" aria-controls="f0" aria-selected="true"><span class="t">1. 설문지 만들기</span><span class="n">build_survey.gs</span></button>
+<button role="tab" id="tab-f1" aria-controls="f1" aria-selected="false"><span class="t">2. 가상 응답 넣기</span><span class="n">fake_responses.gs</span></button>
+<button role="tab" id="tab-f2" aria-controls="f2" aria-selected="false"><span class="t">3. CSV로 저장</span><span class="n">export_fake_csv.js</span></button>
+<button role="tab" id="tab-f3" aria-controls="f3" aria-selected="false"><span class="t">4. 가상 응답 50건</span><span class="n">fake_responses_50.csv</span></button>
+  </div>
+<section role="tabpanel" id="f0" aria-labelledby="tab-f0">
+<div class="phead"><div><h2>build_survey.gs</h2><p>구글폼에 STAY ROOT 기획서 보완 설문 22문항을 만드는 Apps Script입니다. script.new에 붙여 넣고 buildSurvey를 실행합니다.</p><div><span class="pill">Apps Script</span><span class="pill">112줄</span><span class="pill">7.1 KB</span></div></div><div class="acts"><button class="btn copy" data-target="f0-src" data-label="코드 복사">코드 복사</button><a class="btn" href="google-form/build_survey.gs" download>파일 받기</a></div></div>
+<pre class="code" id="f0-src"><code><span class="ln">/**</span>
+<span class="ln"> * STAY ROOT 기획서 보완 설문지 (22문항) 를 구글폼에 만드는 스크립트</span>
+<span class="ln"> * 사용법: script.new 에서 이 코드 붙여넣기 → buildSurvey 실행</span>
+<span class="ln"> * 주의: 실행하면 폼에 있던 기존 문항을 모두 지우고 새로 만듭니다.</span>
+<span class="ln"> */</span>
+<span class="ln">var FORM_ID = &#39;11417yvH8Y1kililkEsTjSIOm580k4q4bkWWHRW4ADhw&#39;;</span>
+<span class="ln"></span>
+<span class="ln">function buildSurvey() {</span>
+<span class="ln">  var form = FormApp.openById(FORM_ID);</span>
+<span class="ln"></span>
+<span class="ln">  // 기존 문항 삭제</span>
+<span class="ln">  form.getItems().forEach(function (item) { form.deleteItem(item); });</span>
+<span class="ln"></span>
+<span class="ln">  form.setTitle(&#39;STAY ROOT 기획서 보완 설문지&#39;)</span>
+<span class="ln">    .setDescription(</span>
+<span class="ln">      &#39;제주 감성숙소 브랜드 STAY ROOT (노을이 머무는 집) 기획서를 더 좋게 다듬기 위한 설문입니다.\n&#39; +</span>
+<span class="ln">      &#39;문항은 22개이고, 응답에는 5~7분 정도 걸립니다.\n&#39; +</span>
+<span class="ln">      &#39;점수 문항은 1(전혀 아니다) ~ 5(매우 그렇다)로 골라 주세요. 응답은 기획서 수정에만 사용합니다.&#39;)</span>
+<span class="ln">    .setCollectEmail(false)</span>
+<span class="ln">    .setProgressBar(true)</span>
+<span class="ln">    .setConfirmationMessage(&#39;응답해 주셔서 감사합니다.&#39;);</span>
+<span class="ln"></span>
+<span class="ln">  var SCORE = [&#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;, &#39;5&#39;];</span>
+<span class="ln"></span>
+<span class="ln">  function choice(title, options, required) {</span>
+<span class="ln">    form.addMultipleChoiceItem().setTitle(title).setChoiceValues(options).setRequired(required !== false);</span>
+<span class="ln">  }</span>
+<span class="ln">  function checks(title, options, max, other) {</span>
+<span class="ln">    var item = form.addCheckboxItem().setTitle(title).setChoiceValues(options).setRequired(true);</span>
+<span class="ln">    if (other) item.showOtherOption(true);</span>
+<span class="ln">    if (max) {</span>
+<span class="ln">      item.setValidation(FormApp.createCheckboxValidation()</span>
+<span class="ln">        .setHelpText(&#39;최대 &#39; + max + &#39;개까지 고를 수 있어요.&#39;)</span>
+<span class="ln">        .requireSelectAtMost(max).build());</span>
+<span class="ln">    }</span>
+<span class="ln">  }</span>
+<span class="ln">  function grid(title, rows) {</span>
+<span class="ln">    form.addGridItem().setTitle(title).setHelpText(&#39;1 = 전혀 아니다, 5 = 매우 그렇다&#39;)</span>
+<span class="ln">      .setRows(rows).setColumns(SCORE).setRequired(true);</span>
+<span class="ln">  }</span>
+<span class="ln">  function text(title, help) {</span>
+<span class="ln">    var item = form.addParagraphTextItem().setTitle(title).setRequired(false);</span>
+<span class="ln">    if (help) item.setHelpText(help);</span>
+<span class="ln">  }</span>
+<span class="ln">  function section(title, desc) {</span>
+<span class="ln">    form.addPageBreakItem().setTitle(title).setHelpText(desc);</span>
+<span class="ln">  }</span>
+<span class="ln"></span>
+<span class="ln">  // A. 응답자 정보</span>
+<span class="ln">  form.addSectionHeaderItem().setTitle(&#39;A. 응답자 정보&#39;)</span>
+<span class="ln">    .setHelpText(&#39;응답자가 STAY ROOT의 타깃과 얼마나 가까운지 보기 위한 문항입니다.&#39;);</span>
+<span class="ln">  choice(&#39;Q1. 연령대를 골라 주세요.&#39;, [&#39;20대&#39;, &#39;30대&#39;, &#39;40대&#39;, &#39;50대 이상&#39;]);</span>
+<span class="ln">  choice(&#39;Q2. 제주에서 숙박한 경험이 있나요?&#39;, [&#39;없다&#39;, &#39;1~2번&#39;, &#39;3번 이상&#39;, &#39;제주에 살고 있다&#39;]);</span>
+<span class="ln">  checks(&#39;Q3. 숙소를 고를 때 가장 중요하게 보는 것은 무엇인가요? (최대 2개)&#39;,</span>
+<span class="ln">    [&#39;풍경&#183;전망&#39;, &#39;인테리어&#183;분위기&#39;, &#39;가격&#39;, &#39;위치&#183;교통&#39;, &#39;욕조&#183;스파 같은 부대시설&#39;, &#39;후기&#183;평점&#39;], 2);</span>
+<span class="ln"></span>
+<span class="ln">  // B. 브랜드&#183;컨셉</span>
+<span class="ln">  section(&#39;B. 브랜드&#183;컨셉&#39;,</span>
+<span class="ln">    &quot;STAY ROOT는 &#39;뿌리&#39;를 주제로 마당(흙), 거실(줄기), 침실(심연), 욕실(샘)을 잇고, 하루의 정점을 노을에 둡니다.&quot;);</span>
+<span class="ln">  grid(&#39;Q4. 이름과 메시지에 대한 인상을 점수로 매겨 주세요.&#39;, [</span>
+<span class="ln">    &quot;&#39;STAY ROOT&#39;라는 이름이 기억에 남는다&quot;,</span>
+<span class="ln">    &quot;&#39;노을이 머무는 집&#39;이 숙소의 분위기를 잘 전한다&quot;,</span>
+<span class="ln">    &#39;이름만 듣고 제주 숙소라는 것이 떠오른다&#39;]);</span>
+<span class="ln">  choice(&#39;Q5. 흙&#183;줄기&#183;심연&#183;샘으로 공간을 나눈 컨셉이 이해되나요?&#39;,</span>
+<span class="ln">    [&#39;바로 이해된다&#39;, &#39;설명을 들으면 이해된다&#39;, &#39;조금 어렵다&#39;, &#39;잘 모르겠다&#39;]);</span>
+<span class="ln">  form.addMultipleChoiceItem().setTitle(&#39;Q6. 숙소의 상징 나무로 어떤 것이 더 어울리나요?&#39;)</span>
+<span class="ln">    .setChoiceValues([&#39;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&#39;,</span>
+<span class="ln">      &#39;소나무 (무드보드 이미지에 나온 나무)&#39;, &#39;둘 다 괜찮다&#39;])</span>
+<span class="ln">    .showOtherOption(true).setRequired(true);</span>
+<span class="ln">  form.addTextItem().setTitle(&#39;Q7. STAY ROOT를 세 단어로 표현한다면?&#39;).setRequired(false);</span>
+<span class="ln"></span>
+<span class="ln">  // C. 공간 이미지&#183;무드보드</span>
+<span class="ln">  section(&#39;C. 공간 이미지&#183;무드보드&#39;,</span>
+<span class="ln">    &#39;기획서 7장의 AI 생성 이미지 4컷(마당, 거실, 침실, 욕실)을 보고 답해 주세요.&#39;);</span>
+<span class="ln">  grid(&quot;Q8. 공간별 이미지가 &#39;머물고 싶다&#39;는 느낌을 주나요?&quot;, [</span>
+<span class="ln">    &#39;외관&#183;마당 (흙)&#39;, &#39;거실&#183;주방 (줄기)&#39;, &#39;침실 (심연)&#39;, &#39;욕실&#183;스파 (샘)&#39;]);</span>
+<span class="ln">  choice(&#39;Q9. 가장 머물고 싶은 공간은 어디인가요?&#39;, [&#39;외관&#183;마당&#39;, &#39;거실&#183;주방&#39;, &#39;침실&#39;, &#39;욕실&#183;스파&#39;]);</span>
+<span class="ln">  checks(&#39;Q10. 이미지로 더 보고 싶은 장면을 골라 주세요. (여러 개 선택)&#39;,</span>
+<span class="ln">    [&#39;노을이 지는 테라스&#39;, &#39;바다를 향한 욕조의 노을&#39;, &#39;밤의 조명과 별&#39;, &#39;아침 식사와 소품 디테일&#39;, &#39;숙소 주변 동네와 길&#39;], 0, true);</span>
+<span class="ln">  text(&#39;Q11. 색감, 소재, 조명 가운데 바꾸면 좋을 점이 있다면 적어 주세요.&#39;);</span>
+<span class="ln"></span>
+<span class="ln">  // D. 타깃&#183;페르소나와 숙박 경험</span>
+<span class="ln">  section(&#39;D. 타깃&#183;페르소나와 숙박 경험&#39;,</span>
+<span class="ln">    &#39;기획서의 페르소나와 하루 타임라인이 실제 손님의 기대와 맞는지 확인하는 문항입니다.&#39;);</span>
+<span class="ln">  choice(&#39;Q12. STAY ROOT에 간다면 누구와 함께 가고 싶나요?&#39;,</span>
+<span class="ln">    [&#39;혼자&#39;, &#39;연인&#183;배우자&#39;, &#39;친구&#39;, &#39;가족 (아이 동반)&#39;, &#39;부모님과 함께&#39;]);</span>
+<span class="ln">  checks(&#39;Q13. 가장 기대되는 경험을 골라 주세요. (최대 2개)&#39;,</span>
+<span class="ln">    [&#39;노을 시간에 맞춘 체크인&#39;, &#39;마당에서 보내는 저녁&#39;, &#39;바다를 보며 하는 반신욕&#39;, &#39;깊은 잠을 위한 조용한 침실&#39;, &#39;아침 산책과 조식&#39;], 2);</span>
+<span class="ln">  choice(&#39;Q14. 이런 숙소라면 1박에 어느 정도까지 낼 수 있나요? (2인 기준)&#39;,</span>
+<span class="ln">    [&#39;15만 원 미만&#39;, &#39;15~25만 원&#39;, &#39;25~35만 원&#39;, &#39;35만 원 이상&#39;]);</span>
+<span class="ln">  text(&#39;Q15. 예약을 망설이게 만들 만한 점이 있다면 무엇인가요?&#39;);</span>
+<span class="ln"></span>
+<span class="ln">  // E. 결과물</span>
+<span class="ln">  section(&#39;E. 결과물&#39;,</span>
+<span class="ln">    &#39;기획서가 약속하는 결과물은 브랜드 키트, 공간 이미지, 노을 숏폼 영상(15초), 감성 매거진 1호 네 가지입니다.&#39;);</span>
+<span class="ln">  grid(&#39;Q16. 결과물마다 예약 결정에 얼마나 도움이 될지 점수를 매겨 주세요.&#39;, [</span>
+<span class="ln">    &#39;브랜드 키트 (로고&#183;컬러&#183;서체)&#39;, &#39;공간 이미지&#39;, &#39;노을 숏폼 영상 (15초)&#39;, &#39;감성 매거진 1호&#39;]);</span>
+<span class="ln">  choice(&#39;Q17. 숏폼 영상을 주로 어디서 보나요?&#39;, [&#39;인스타그램 릴스&#39;, &#39;유튜브 쇼츠&#39;, &#39;틱톡&#39;, &#39;거의 보지 않는다&#39;]);</span>
+<span class="ln">  text(&#39;Q18. 감성 매거진 1호에서 읽고 싶은 이야기가 있다면 적어 주세요.&#39;);</span>
+<span class="ln"></span>
+<span class="ln">  // F. 종합 평가와 자유 의견</span>
+<span class="ln">  section(&#39;F. 종합 평가와 자유 의견&#39;, &#39;기획서 전체를 두고 답해 주세요. 점수가 낮은 항목부터 먼저 고칩니다.&#39;);</span>
+<span class="ln">  grid(&#39;Q19. 기획서를 항목별로 평가해 주세요.&#39;, [</span>
+<span class="ln">    &#39;컨셉이 명확하다&#39;, &#39;다른 제주 숙소와 차별화된다&#39;, &#39;실제로 만들 수 있을 것 같다&#39;, &#39;발표 자료만 보고도 이해된다&#39;]);</span>
+<span class="ln">  text(&#39;Q20. 기획서에서 가장 좋았던 점은 무엇인가요?&#39;);</span>
+<span class="ln">  text(&#39;Q21. 가장 먼저 고쳤으면 하는 점은 무엇인가요?&#39;);</span>
+<span class="ln">  choice(&#39;Q22. STAY ROOT가 실제로 문을 연다면 지인에게 추천하겠습니까?&#39;,</span>
+<span class="ln">    [&#39;꼭 추천한다&#39;, &#39;추천하는 편이다&#39;, &#39;잘 모르겠다&#39;, &#39;추천하지 않는다&#39;]);</span>
+<span class="ln"></span>
+<span class="ln">  Logger.log(&#39;완료: 문항 &#39; + form.getItems().length + &#39;개&#39;);</span>
+<span class="ln">  Logger.log(&#39;응답 링크: &#39; + form.getPublishedUrl());</span>
+<span class="ln">}</span></code></pre>
+</section>
+<section role="tabpanel" id="f1" aria-labelledby="tab-f1" hidden>
+<div class="phead"><div><h2>fake_responses.gs</h2><p>만든 폼에 연습용 가상 응답 50건을 넣는 Apps Script입니다. 난수 시드를 고정해 몇 번을 실행해도 같은 50명이 나옵니다.</p><div><span class="pill">Apps Script</span><span class="pill">132줄</span><span class="pill">7.4 KB</span></div></div><div class="acts"><button class="btn copy" data-target="f1-src" data-label="코드 복사">코드 복사</button><a class="btn" href="google-form/fake_responses.gs" download>파일 받기</a></div></div>
+<pre class="code" id="f1-src"><code><span class="ln">/**</span>
+<span class="ln"> * STAY ROOT 설문지에 &#39;가상 응답&#39; 50건을 넣는 스크립트 (연습&#183;분석 실습용)</span>
+<span class="ln"> * buildSurvey 로 문항을 만든 뒤 generateFakeResponses 를 실행하세요.</span>
+<span class="ln"> * 실제 응답이 아니므로, 결과를 발표&#183;기획서에 쓸 때는 반드시 &#39;가상 데이터&#39;라고 밝혀 주세요.</span>
+<span class="ln"> * 같은 결과가 다시 나오도록 난수 시드를 고정했습니다 (SEED 값을 바꾸면 다른 50명이 나옵니다).</span>
+<span class="ln"> */</span>
+<span class="ln">var FAKE_COUNT = 50;</span>
+<span class="ln">var SEED = 20261215;</span>
+<span class="ln"></span>
+<span class="ln">function generateFakeResponses() {</span>
+<span class="ln">  var form = FormApp.openById(FORM_ID);</span>
+<span class="ln">  try { form.setPublished(true); } catch (e) { /* 구버전 폼은 게시 설정이 없음 */ }</span>
+<span class="ln">  form.setAcceptingResponses(true);</span>
+<span class="ln"></span>
+<span class="ln">  var rand = seededRandom(SEED);</span>
+<span class="ln">  function pick(options, weights) {</span>
+<span class="ln">    var total = weights.reduce(function (a, b) { return a + b; }, 0);</span>
+<span class="ln">    var r = rand() * total;</span>
+<span class="ln">    for (var i = 0; i &lt; options.length; i++) {</span>
+<span class="ln">      r -= weights[i];</span>
+<span class="ln">      if (r &lt; 0) return options[i];</span>
+<span class="ln">    }</span>
+<span class="ln">    return options[options.length - 1];</span>
+<span class="ln">  }</span>
+<span class="ln">  function pickSome(options, weights, max) {</span>
+<span class="ln">    var chosen = [];</span>
+<span class="ln">    var n = 1 + Math.floor(rand() * max);</span>
+<span class="ln">    var pool = options.slice(), w = weights.slice();</span>
+<span class="ln">    while (chosen.length &lt; n &amp;&amp; pool.length) {</span>
+<span class="ln">      var o = pick(pool, w);</span>
+<span class="ln">      var idx = pool.indexOf(o);</span>
+<span class="ln">      pool.splice(idx, 1); w.splice(idx, 1);</span>
+<span class="ln">      chosen.push(o);</span>
+<span class="ln">    }</span>
+<span class="ln">    return chosen;</span>
+<span class="ln">  }</span>
+<span class="ln">  // 평균 mean 근처의 1~5 점수</span>
+<span class="ln">  function score(mean) {</span>
+<span class="ln">    var v = Math.round(mean + (rand() + rand() + rand() - 1.5) * 1.4);</span>
+<span class="ln">    return String(Math.max(1, Math.min(5, v)));</span>
+<span class="ln">  }</span>
+<span class="ln">  function maybe(pool, p) { return rand() &lt; p ? pool[Math.floor(rand() * pool.length)] : null; }</span>
+<span class="ln"></span>
+<span class="ln">  var T = {</span>
+<span class="ln">    q7: [&#39;노을, 쉼, 온기&#39;, &#39;조용함, 바다, 흙냄새&#39;, &#39;따뜻함, 느림, 제주&#39;, &#39;감성, 힐링, 노을&#39;, &#39;뿌리, 머묾, 저녁&#39;,</span>
+<span class="ln">      &#39;고요, 돌담, 석양&#39;, &#39;편안함, 자연, 여유&#39;],</span>
+<span class="ln">    q11: [&#39;침실 조명이 조금 더 따뜻했으면 좋겠어요.&#39;, &#39;현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.&#39;,</span>
+<span class="ln">      &#39;전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.&#39;, &#39;욕실 이미지가 바다와 연결되는 느낌이 약해요.&#39;,</span>
+<span class="ln">      &#39;밤 장면이 없어서 저녁 분위기가 궁금해요.&#39;, &#39;마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.&#39;],</span>
+<span class="ln">    q15: [&#39;가격이 너무 비쌀까 봐 걱정돼요.&#39;, &#39;공항에서 거리가 멀면 망설일 것 같아요.&#39;, &#39;흐린 날에는 노을을 못 볼 수 있다는 점.&#39;,</span>
+<span class="ln">      &#39;아이와 함께 가기 좋은지 정보가 없어요.&#39;, &#39;후기가 없는 신규 숙소라 망설여져요.&#39;, &#39;주변에 식당이나 편의시설이 있는지 궁금해요.&#39;],</span>
+<span class="ln">    q18: [&#39;숙소를 지은 사람들의 이야기&#39;, &#39;노을이 예쁜 시간과 계절 정보&#39;, &#39;근처 동네 산책 코스&#39;, &#39;제주 재료로 만든 조식 레시피&#39;,</span>
+<span class="ln">      &#39;팽나무에 얽힌 마을 이야기&#39;, &#39;머물다 간 손님들의 하루 기록&#39;],</span>
+<span class="ln">    q20: [&#39;공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.&#39;, &#39;노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.&#39;,</span>
+<span class="ln">      &#39;이미지가 고급스럽고 분위기가 잘 느껴져요.&#39;, &#39;페르소나와 하루 타임라인이 구체적이에요.&#39;, &#39;숏폼까지 생각한 실행 계획이 좋아요.&#39;],</span>
+<span class="ln">    q21: [&#39;컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.&#39;, &#39;가격대와 수익 구조가 빠져 있어요.&#39;,</span>
+<span class="ln">      &#39;노을 장면 이미지가 아직 없어요.&#39;, &#39;다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.&#39;, &#39;위치 정보가 구체적이지 않아요.&#39;,</span>
+<span class="ln">      &#39;상징 나무를 하나로 정했으면 해요.&#39;]</span>
+<span class="ln">  };</span>
+<span class="ln"></span>
+<span class="ln">  // 문항 번호(Q1~Q22) → 문항</span>
+<span class="ln">  var items = {};</span>
+<span class="ln">  form.getItems().forEach(function (it) {</span>
+<span class="ln">    var m = it.getTitle().match(/^Q(\d+)\./);</span>
+<span class="ln">    if (m) items[m[1]] = it;</span>
+<span class="ln">  });</span>
+<span class="ln">  if (!items[&#39;22&#39;]) throw new Error(&#39;먼저 buildSurvey 를 실행해 문항을 만들어 주세요.&#39;);</span>
+<span class="ln"></span>
+<span class="ln">  for (var n = 0; n &lt; FAKE_COUNT; n++) {</span>
+<span class="ln">    var a = {};</span>
+<span class="ln">    a[1] = pick([&#39;20대&#39;, &#39;30대&#39;, &#39;40대&#39;, &#39;50대 이상&#39;], [28, 42, 20, 10]);</span>
+<span class="ln">    a[2] = pick([&#39;없다&#39;, &#39;1~2번&#39;, &#39;3번 이상&#39;, &#39;제주에 살고 있다&#39;], [8, 40, 44, 8]);</span>
+<span class="ln">    a[3] = pickSome([&#39;풍경&#183;전망&#39;, &#39;인테리어&#183;분위기&#39;, &#39;가격&#39;, &#39;위치&#183;교통&#39;, &#39;욕조&#183;스파 같은 부대시설&#39;, &#39;후기&#183;평점&#39;],</span>
+<span class="ln">      [30, 30, 22, 10, 12, 14], 2);</span>
+<span class="ln">    a[4] = [score(3.6), score(4.3), score(3.1)];</span>
+<span class="ln">    a[5] = pick([&#39;바로 이해된다&#39;, &#39;설명을 들으면 이해된다&#39;, &#39;조금 어렵다&#39;, &#39;잘 모르겠다&#39;], [22, 48, 22, 8]);</span>
+<span class="ln">    a[6] = pick([&#39;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&#39;, &#39;소나무 (무드보드 이미지에 나온 나무)&#39;, &#39;둘 다 괜찮다&#39;],</span>
+<span class="ln">      [46, 26, 28]);</span>
+<span class="ln">    a[7] = maybe(T.q7, 0.7);</span>
+<span class="ln">    a[8] = [score(4.0), score(3.8), score(3.7), score(4.4)];</span>
+<span class="ln">    a[9] = pick([&#39;외관&#183;마당&#39;, &#39;거실&#183;주방&#39;, &#39;침실&#39;, &#39;욕실&#183;스파&#39;], [26, 14, 20, 40]);</span>
+<span class="ln">    a[10] = pickSome([&#39;노을이 지는 테라스&#39;, &#39;바다를 향한 욕조의 노을&#39;, &#39;밤의 조명과 별&#39;, &#39;아침 식사와 소품 디테일&#39;, &#39;숙소 주변 동네와 길&#39;],</span>
+<span class="ln">      [36, 30, 18, 14, 12], 3);</span>
+<span class="ln">    a[11] = maybe(T.q11, 0.45);</span>
+<span class="ln">    a[12] = pick([&#39;혼자&#39;, &#39;연인&#183;배우자&#39;, &#39;친구&#39;, &#39;가족 (아이 동반)&#39;, &#39;부모님과 함께&#39;], [14, 48, 18, 12, 8]);</span>
+<span class="ln">    a[13] = pickSome([&#39;노을 시간에 맞춘 체크인&#39;, &#39;마당에서 보내는 저녁&#39;, &#39;바다를 보며 하는 반신욕&#39;, &#39;깊은 잠을 위한 조용한 침실&#39;, &#39;아침 산책과 조식&#39;],</span>
+<span class="ln">      [30, 18, 30, 12, 12], 2);</span>
+<span class="ln">    a[14] = pick([&#39;15만 원 미만&#39;, &#39;15~25만 원&#39;, &#39;25~35만 원&#39;, &#39;35만 원 이상&#39;], [16, 46, 28, 10]);</span>
+<span class="ln">    a[15] = maybe(T.q15, 0.55);</span>
+<span class="ln">    a[16] = [score(3.0), score(4.3), score(4.0), score(3.2)];</span>
+<span class="ln">    a[17] = pick([&#39;인스타그램 릴스&#39;, &#39;유튜브 쇼츠&#39;, &#39;틱톡&#39;, &#39;거의 보지 않는다&#39;], [52, 28, 8, 12]);</span>
+<span class="ln">    a[18] = maybe(T.q18, 0.4);</span>
+<span class="ln">    a[19] = [score(3.5), score(3.6), score(3.4), score(3.8)];</span>
+<span class="ln">    a[20] = maybe(T.q20, 0.6);</span>
+<span class="ln">    a[21] = maybe(T.q21, 0.6);</span>
+<span class="ln">    a[22] = pick([&#39;꼭 추천한다&#39;, &#39;추천하는 편이다&#39;, &#39;잘 모르겠다&#39;, &#39;추천하지 않는다&#39;], [24, 46, 24, 6]);</span>
+<span class="ln"></span>
+<span class="ln">    var resp = form.createResponse();</span>
+<span class="ln">    for (var q = 1; q &lt;= 22; q++) {</span>
+<span class="ln">      if (a[q] === null || a[q] === undefined) continue;</span>
+<span class="ln">      var it = items[String(q)];</span>
+<span class="ln">      var r;</span>
+<span class="ln">      switch (it.getType()) {</span>
+<span class="ln">        case FormApp.ItemType.MULTIPLE_CHOICE: r = it.asMultipleChoiceItem().createResponse(a[q]); break;</span>
+<span class="ln">        case FormApp.ItemType.CHECKBOX: r = it.asCheckboxItem().createResponse(a[q]); break;</span>
+<span class="ln">        case FormApp.ItemType.GRID: r = it.asGridItem().createResponse(a[q]); break;</span>
+<span class="ln">        case FormApp.ItemType.TEXT: r = it.asTextItem().createResponse(a[q]); break;</span>
+<span class="ln">        case FormApp.ItemType.PARAGRAPH_TEXT: r = it.asParagraphTextItem().createResponse(a[q]); break;</span>
+<span class="ln">      }</span>
+<span class="ln">      if (r) resp.withItemResponse(r);</span>
+<span class="ln">    }</span>
+<span class="ln">    resp.submit();</span>
+<span class="ln">  }</span>
+<span class="ln">  Logger.log(&#39;가상 응답 &#39; + FAKE_COUNT + &#39;건 제출 완료. 현재 총 응답 수: &#39; + form.getResponses().length);</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">// 시드 고정 난수 (mulberry32)</span>
+<span class="ln">function seededRandom(seed) {</span>
+<span class="ln">  var t = seed &gt;&gt;&gt; 0;</span>
+<span class="ln">  return function () {</span>
+<span class="ln">    t += 0x6D2B79F5;</span>
+<span class="ln">    var x = Math.imul(t ^ (t &gt;&gt;&gt; 15), 1 | t);</span>
+<span class="ln">    x ^= x + Math.imul(x ^ (x &gt;&gt;&gt; 7), 61 | x);</span>
+<span class="ln">    return ((x ^ (x &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296;</span>
+<span class="ln">  };</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">/** 문항 만들기 + 가상 응답 50건을 한 번에 실행 */</span>
+<span class="ln">function buildAndFill() {</span>
+<span class="ln">  buildSurvey();</span>
+<span class="ln">  generateFakeResponses();</span>
+<span class="ln">}</span></code></pre>
+</section>
+<section role="tabpanel" id="f2" aria-labelledby="tab-f2" hidden>
+<div class="phead"><div><h2>export_fake_csv.js</h2><p>2번과 같은 시드&#183;규칙으로 가상 응답 50건을 CSV 파일로 저장합니다. 윈도우에서 cscript로 실행합니다.</p><div><span class="pill">Windows JScript</span><span class="pill">95줄</span><span class="pill">6.8 KB</span></div></div><div class="acts"><button class="btn copy" data-target="f2-src" data-label="코드 복사">코드 복사</button><a class="btn" href="google-form/export_fake_csv.js" download>파일 받기</a></div></div>
+<pre class="code" id="f2-src"><code><span class="ln">// fake_responses.gs 와 같은 시드&#183;알고리즘으로 가상 응답 50건을 CSV로 저장 (Windows JScript)</span>
+<span class="ln">// 실행: cscript //nologo google-form\export_fake_csv.js google-form\fake_responses_50.csv</span>
+<span class="ln">function imul(a, b) {</span>
+<span class="ln">  var ah = (a &gt;&gt;&gt; 16) &amp; 0xffff, al = a &amp; 0xffff, bh = (b &gt;&gt;&gt; 16) &amp; 0xffff, bl = b &amp; 0xffff;</span>
+<span class="ln">  return ((al * bl) + (((ah * bl + al * bh) &lt;&lt; 16) &gt;&gt;&gt; 0) | 0);</span>
+<span class="ln">}</span>
+<span class="ln">function seededRandom(seed) {</span>
+<span class="ln">  var t = seed &gt;&gt;&gt; 0;</span>
+<span class="ln">  return function () {</span>
+<span class="ln">    t = (t + 0x6D2B79F5) &gt;&gt;&gt; 0;</span>
+<span class="ln">    var x = imul(t ^ (t &gt;&gt;&gt; 15), 1 | t);</span>
+<span class="ln">    x ^= x + imul(x ^ (x &gt;&gt;&gt; 7), 61 | x);</span>
+<span class="ln">    return ((x ^ (x &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296;</span>
+<span class="ln">  };</span>
+<span class="ln">}</span>
+<span class="ln">var rand = seededRandom(20261215);</span>
+<span class="ln">function sum(w) { var s = 0; for (var i = 0; i &lt; w.length; i++) s += w[i]; return s; }</span>
+<span class="ln">function idxOf(a, v) { for (var i = 0; i &lt; a.length; i++) if (a[i] === v) return i; return -1; }</span>
+<span class="ln">function pick(o, w) {</span>
+<span class="ln">  var r = rand() * sum(w);</span>
+<span class="ln">  for (var i = 0; i &lt; o.length; i++) { r -= w[i]; if (r &lt; 0) return o[i]; }</span>
+<span class="ln">  return o[o.length - 1];</span>
+<span class="ln">}</span>
+<span class="ln">function pickSome(o, w, max) {</span>
+<span class="ln">  var c = [], n = 1 + Math.floor(rand() * max), p = o.slice(0), ww = w.slice(0);</span>
+<span class="ln">  while (c.length &lt; n &amp;&amp; p.length) {</span>
+<span class="ln">    var x = pick(p, ww), i = idxOf(p, x);</span>
+<span class="ln">    p.splice(i, 1); ww.splice(i, 1); c.push(x);</span>
+<span class="ln">  }</span>
+<span class="ln">  return c;</span>
+<span class="ln">}</span>
+<span class="ln">function score(m) {</span>
+<span class="ln">  var v = Math.round(m + (rand() + rand() + rand() - 1.5) * 1.4);</span>
+<span class="ln">  return String(Math.max(1, Math.min(5, v)));</span>
+<span class="ln">}</span>
+<span class="ln">function maybe(pool, p) { return rand() &lt; p ? pool[Math.floor(rand() * pool.length)] : null; }</span>
+<span class="ln"></span>
+<span class="ln">var T = {</span>
+<span class="ln">  q7: [&#39;노을, 쉼, 온기&#39;, &#39;조용함, 바다, 흙냄새&#39;, &#39;따뜻함, 느림, 제주&#39;, &#39;감성, 힐링, 노을&#39;, &#39;뿌리, 머묾, 저녁&#39;, &#39;고요, 돌담, 석양&#39;, &#39;편안함, 자연, 여유&#39;],</span>
+<span class="ln">  q11: [&#39;침실 조명이 조금 더 따뜻했으면 좋겠어요.&#39;, &#39;현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.&#39;, &#39;전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.&#39;, &#39;욕실 이미지가 바다와 연결되는 느낌이 약해요.&#39;, &#39;밤 장면이 없어서 저녁 분위기가 궁금해요.&#39;, &#39;마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.&#39;],</span>
+<span class="ln">  q15: [&#39;가격이 너무 비쌀까 봐 걱정돼요.&#39;, &#39;공항에서 거리가 멀면 망설일 것 같아요.&#39;, &#39;흐린 날에는 노을을 못 볼 수 있다는 점.&#39;, &#39;아이와 함께 가기 좋은지 정보가 없어요.&#39;, &#39;후기가 없는 신규 숙소라 망설여져요.&#39;, &#39;주변에 식당이나 편의시설이 있는지 궁금해요.&#39;],</span>
+<span class="ln">  q18: [&#39;숙소를 지은 사람들의 이야기&#39;, &#39;노을이 예쁜 시간과 계절 정보&#39;, &#39;근처 동네 산책 코스&#39;, &#39;제주 재료로 만든 조식 레시피&#39;, &#39;팽나무에 얽힌 마을 이야기&#39;, &#39;머물다 간 손님들의 하루 기록&#39;],</span>
+<span class="ln">  q20: [&#39;공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.&#39;, &#39;노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.&#39;, &#39;이미지가 고급스럽고 분위기가 잘 느껴져요.&#39;, &#39;페르소나와 하루 타임라인이 구체적이에요.&#39;, &#39;숏폼까지 생각한 실행 계획이 좋아요.&#39;],</span>
+<span class="ln">  q21: [&#39;컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.&#39;, &#39;가격대와 수익 구조가 빠져 있어요.&#39;, &#39;노을 장면 이미지가 아직 없어요.&#39;, &#39;다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.&#39;, &#39;위치 정보가 구체적이지 않아요.&#39;, &#39;상징 나무를 하나로 정했으면 해요.&#39;]</span>
+<span class="ln">};</span>
+<span class="ln"></span>
+<span class="ln">var header = [&#39;id&#39;, &#39;q1_age&#39;, &#39;q2_jeju_stays&#39;, &#39;q3_priorities&#39;, &#39;q4_name_memorable&#39;, &#39;q4_tagline_mood&#39;, &#39;q4_evokes_jeju&#39;,</span>
+<span class="ln">  &#39;q5_concept_clarity&#39;, &#39;q6_symbol_tree&#39;, &#39;q7_three_words&#39;, &#39;q8_yard&#39;, &#39;q8_living&#39;, &#39;q8_bedroom&#39;, &#39;q8_bath&#39;,</span>
+<span class="ln">  &#39;q9_favorite_space&#39;, &#39;q10_more_scenes&#39;, &#39;q11_visual_feedback&#39;, &#39;q12_companion&#39;, &#39;q13_experiences&#39;, &#39;q14_price&#39;,</span>
+<span class="ln">  &#39;q15_hesitation&#39;, &#39;q16_brand_kit&#39;, &#39;q16_space_images&#39;, &#39;q16_shortform&#39;, &#39;q16_magazine&#39;, &#39;q17_platform&#39;,</span>
+<span class="ln">  &#39;q18_magazine_topic&#39;, &#39;q19_clear_concept&#39;, &#39;q19_differentiated&#39;, &#39;q19_feasible&#39;, &#39;q19_deck_clarity&#39;,</span>
+<span class="ln">  &#39;q20_best&#39;, &#39;q21_fix_first&#39;, &#39;q22_recommend&#39;];</span>
+<span class="ln">var lines = [header.join(&#39;,&#39;)];</span>
+<span class="ln">function cell(v) {</span>
+<span class="ln">  if (v === null || v === undefined) return &#39;&#39;;</span>
+<span class="ln">  if (v instanceof Array) v = v.join(&#39; | &#39;);</span>
+<span class="ln">  v = String(v);</span>
+<span class="ln">  return (/[&quot;,\n]/.test(v)) ? &#39;&quot;&#39; + v.replace(/&quot;/g, &#39;&quot;&quot;&#39;) + &#39;&quot;&#39; : v;</span>
+<span class="ln">}</span>
+<span class="ln">for (var n = 0; n &lt; 50; n++) {</span>
+<span class="ln">  var a = {};</span>
+<span class="ln">  a[1] = pick([&#39;20대&#39;, &#39;30대&#39;, &#39;40대&#39;, &#39;50대 이상&#39;], [28, 42, 20, 10]);</span>
+<span class="ln">  a[2] = pick([&#39;없다&#39;, &#39;1~2번&#39;, &#39;3번 이상&#39;, &#39;제주에 살고 있다&#39;], [8, 40, 44, 8]);</span>
+<span class="ln">  a[3] = pickSome([&#39;풍경&#183;전망&#39;, &#39;인테리어&#183;분위기&#39;, &#39;가격&#39;, &#39;위치&#183;교통&#39;, &#39;욕조&#183;스파 같은 부대시설&#39;, &#39;후기&#183;평점&#39;], [30, 30, 22, 10, 12, 14], 2);</span>
+<span class="ln">  a[4] = [score(3.6), score(4.3), score(3.1)];</span>
+<span class="ln">  a[5] = pick([&#39;바로 이해된다&#39;, &#39;설명을 들으면 이해된다&#39;, &#39;조금 어렵다&#39;, &#39;잘 모르겠다&#39;], [22, 48, 22, 8]);</span>
+<span class="ln">  a[6] = pick([&#39;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&#39;, &#39;소나무 (무드보드 이미지에 나온 나무)&#39;, &#39;둘 다 괜찮다&#39;], [46, 26, 28]);</span>
+<span class="ln">  a[7] = maybe(T.q7, 0.7);</span>
+<span class="ln">  a[8] = [score(4.0), score(3.8), score(3.7), score(4.4)];</span>
+<span class="ln">  a[9] = pick([&#39;외관&#183;마당&#39;, &#39;거실&#183;주방&#39;, &#39;침실&#39;, &#39;욕실&#183;스파&#39;], [26, 14, 20, 40]);</span>
+<span class="ln">  a[10] = pickSome([&#39;노을이 지는 테라스&#39;, &#39;바다를 향한 욕조의 노을&#39;, &#39;밤의 조명과 별&#39;, &#39;아침 식사와 소품 디테일&#39;, &#39;숙소 주변 동네와 길&#39;], [36, 30, 18, 14, 12], 3);</span>
+<span class="ln">  a[11] = maybe(T.q11, 0.45);</span>
+<span class="ln">  a[12] = pick([&#39;혼자&#39;, &#39;연인&#183;배우자&#39;, &#39;친구&#39;, &#39;가족 (아이 동반)&#39;, &#39;부모님과 함께&#39;], [14, 48, 18, 12, 8]);</span>
+<span class="ln">  a[13] = pickSome([&#39;노을 시간에 맞춘 체크인&#39;, &#39;마당에서 보내는 저녁&#39;, &#39;바다를 보며 하는 반신욕&#39;, &#39;깊은 잠을 위한 조용한 침실&#39;, &#39;아침 산책과 조식&#39;], [30, 18, 30, 12, 12], 2);</span>
+<span class="ln">  a[14] = pick([&#39;15만 원 미만&#39;, &#39;15~25만 원&#39;, &#39;25~35만 원&#39;, &#39;35만 원 이상&#39;], [16, 46, 28, 10]);</span>
+<span class="ln">  a[15] = maybe(T.q15, 0.55);</span>
+<span class="ln">  a[16] = [score(3.0), score(4.3), score(4.0), score(3.2)];</span>
+<span class="ln">  a[17] = pick([&#39;인스타그램 릴스&#39;, &#39;유튜브 쇼츠&#39;, &#39;틱톡&#39;, &#39;거의 보지 않는다&#39;], [52, 28, 8, 12]);</span>
+<span class="ln">  a[18] = maybe(T.q18, 0.4);</span>
+<span class="ln">  a[19] = [score(3.5), score(3.6), score(3.4), score(3.8)];</span>
+<span class="ln">  a[20] = maybe(T.q20, 0.6);</span>
+<span class="ln">  a[21] = maybe(T.q21, 0.6);</span>
+<span class="ln">  a[22] = pick([&#39;꼭 추천한다&#39;, &#39;추천하는 편이다&#39;, &#39;잘 모르겠다&#39;, &#39;추천하지 않는다&#39;], [24, 46, 24, 6]);</span>
+<span class="ln">  var row = [n + 1, a[1], a[2], a[3]].concat(a[4], [a[5], a[6], a[7]], a[8], [a[9], a[10], a[11], a[12], a[13], a[14], a[15]],</span>
+<span class="ln">    a[16], [a[17], a[18]], a[19], [a[20], a[21], a[22]]);</span>
+<span class="ln">  var out = [];</span>
+<span class="ln">  for (var k = 0; k &lt; row.length; k++) out.push(cell(row[k]));</span>
+<span class="ln">  lines.push(out.join(&#39;,&#39;));</span>
+<span class="ln">}</span>
+<span class="ln">var s = new ActiveXObject(&#39;ADODB.Stream&#39;);</span>
+<span class="ln">s.Type = 2; s.Charset = &#39;utf-8&#39;; s.Open();</span>
+<span class="ln">s.WriteText(lines.join(&#39;\n&#39;) + &#39;\n&#39;);</span>
+<span class="ln">s.SaveToFile(WScript.Arguments(0), 2);</span>
+<span class="ln">s.Close();</span>
+<span class="ln">WScript.Echo(&#39;rows: &#39; + (lines.length - 1));</span></code></pre>
+</section>
+<section role="tabpanel" id="f3" aria-labelledby="tab-f3" hidden>
+<div class="phead"><div><h2>fake_responses_50.csv</h2><p>3번이 만든 결과입니다. 이 데이터로 설문 리포트를 만들었습니다. 실제 사람의 응답이 아닌 연습용 가상 데이터입니다.</p><div><span class="pill">CSV</span><span class="pill">51줄</span><span class="pill">25.5 KB</span></div></div><div class="acts"><button class="btn copy" data-target="f3-src" data-label="CSV 복사">CSV 복사</button><a class="btn" href="google-form/fake_responses_50.csv" download>파일 받기</a></div></div>
+<p class="note">표는 응답 50건 × 항목 34개입니다. 옆으로 밀어서 볼 수 있어요.</p>
+<div class="tablewrap"><table><thead><tr><th>id</th><th>q1_age</th><th>q2_jeju_stays</th><th>q3_priorities</th><th>q4_name_memorable</th><th>q4_tagline_mood</th><th>q4_evokes_jeju</th><th>q5_concept_clarity</th><th>q6_symbol_tree</th><th>q7_three_words</th><th>q8_yard</th><th>q8_living</th><th>q8_bedroom</th><th>q8_bath</th><th>q9_favorite_space</th><th>q10_more_scenes</th><th>q11_visual_feedback</th><th>q12_companion</th><th>q13_experiences</th><th>q14_price</th><th>q15_hesitation</th><th>q16_brand_kit</th><th>q16_space_images</th><th>q16_shortform</th><th>q16_magazine</th><th>q17_platform</th><th>q18_magazine_topic</th><th>q19_clear_concept</th><th>q19_differentiated</th><th>q19_feasible</th><th>q19_deck_clarity</th><th>q20_best</th><th>q21_fix_first</th><th>q22_recommend</th></tr></thead><tbody><tr><td>1</td><td>30대</td><td>3번 이상</td><td>풍경&#183;전망</td><td>4</td><td>5</td><td>4</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>따뜻함, 느림, 제주</td><td>4</td><td>4</td><td>3</td><td>4</td><td>욕실&#183;스파</td><td>바다를 향한 욕조의 노을 | 노을이 지는 테라스</td><td></td><td>연인&#183;배우자</td><td>마당에서 보내는 저녁</td><td>25~35만 원</td><td>후기가 없는 신규 숙소라 망설여져요.</td><td>3</td><td>4</td><td>5</td><td>4</td><td>인스타그램 릴스</td><td></td><td>5</td><td>3</td><td>3</td><td>3</td><td></td><td>노을 장면 이미지가 아직 없어요.</td><td>추천하는 편이다</td></tr><tr><td>2</td><td>30대</td><td>1~2번</td><td>가격 | 욕조&#183;스파 같은 부대시설</td><td>3</td><td>5</td><td>3</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>3</td><td>5</td><td>3</td><td>5</td><td>외관&#183;마당</td><td>노을이 지는 테라스 | 밤의 조명과 별</td><td></td><td>부모님과 함께</td><td>마당에서 보내는 저녁 | 노을 시간에 맞춘 체크인</td><td>15만 원 미만</td><td>아이와 함께 가기 좋은지 정보가 없어요.</td><td>3</td><td>4</td><td>3</td><td>3</td><td>거의 보지 않는다</td><td>근처 동네 산책 코스</td><td>3</td><td>3</td><td>4</td><td>5</td><td>노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.</td><td></td><td>추천하지 않는다</td></tr><tr><td>3</td><td>20대</td><td>1~2번</td><td>풍경&#183;전망 | 인테리어&#183;분위기</td><td>2</td><td>4</td><td>4</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>고요, 돌담, 석양</td><td>3</td><td>5</td><td>4</td><td>5</td><td>욕실&#183;스파</td><td>바다를 향한 욕조의 노을 | 아침 식사와 소품 디테일</td><td>마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.</td><td>혼자</td><td>바다를 보며 하는 반신욕</td><td>15만 원 미만</td><td></td><td>3</td><td>3</td><td>3</td><td>3</td><td>틱톡</td><td></td><td>4</td><td>4</td><td>3</td><td>3</td><td>이미지가 고급스럽고 분위기가 잘 느껴져요.</td><td>다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.</td><td>잘 모르겠다</td></tr><tr><td>4</td><td>30대</td><td>3번 이상</td><td>풍경&#183;전망</td><td>4</td><td>5</td><td>2</td><td>설명을 들으면 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td></td><td>4</td><td>4</td><td>3</td><td>4</td><td>욕실&#183;스파</td><td>노을이 지는 테라스 | 바다를 향한 욕조의 노을</td><td>밤 장면이 없어서 저녁 분위기가 궁금해요.</td><td>혼자</td><td>노을 시간에 맞춘 체크인 | 바다를 보며 하는 반신욕</td><td>25~35만 원</td><td>공항에서 거리가 멀면 망설일 것 같아요.</td><td>3</td><td>5</td><td>4</td><td>3</td><td>유튜브 쇼츠</td><td></td><td>3</td><td>3</td><td>4</td><td>5</td><td>노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.</td><td></td><td>잘 모르겠다</td></tr><tr><td>5</td><td>50대 이상</td><td>1~2번</td><td>욕조&#183;스파 같은 부대시설 | 가격</td><td>3</td><td>2</td><td>3</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>편안함, 자연, 여유</td><td>3</td><td>4</td><td>3</td><td>3</td><td>거실&#183;주방</td><td>아침 식사와 소품 디테일</td><td></td><td>친구</td><td>깊은 잠을 위한 조용한 침실 | 노을 시간에 맞춘 체크인</td><td>25~35만 원</td><td></td><td>3</td><td>5</td><td>5</td><td>3</td><td>인스타그램 릴스</td><td></td><td>3</td><td>4</td><td>4</td><td>3</td><td>공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.</td><td>위치 정보가 구체적이지 않아요.</td><td>추천하는 편이다</td></tr><tr><td>6</td><td>30대</td><td>1~2번</td><td>가격 | 풍경&#183;전망</td><td>3</td><td>4</td><td>2</td><td>바로 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>고요, 돌담, 석양</td><td>4</td><td>4</td><td>4</td><td>4</td><td>침실</td><td>밤의 조명과 별 | 노을이 지는 테라스 | 바다를 향한 욕조의 노을</td><td>전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.</td><td>친구</td><td>아침 산책과 조식 | 바다를 보며 하는 반신욕</td><td>25~35만 원</td><td></td><td>4</td><td>4</td><td>4</td><td>3</td><td>유튜브 쇼츠</td><td>제주 재료로 만든 조식 레시피</td><td>3</td><td>5</td><td>4</td><td>5</td><td>숏폼까지 생각한 실행 계획이 좋아요.</td><td>가격대와 수익 구조가 빠져 있어요.</td><td>잘 모르겠다</td></tr><tr><td>7</td><td>30대</td><td>3번 이상</td><td>인테리어&#183;분위기</td><td>4</td><td>5</td><td>3</td><td>조금 어렵다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>4</td><td>4</td><td>3</td><td>5</td><td>침실</td><td>밤의 조명과 별</td><td></td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕 | 마당에서 보내는 저녁</td><td>15~25만 원</td><td>공항에서 거리가 멀면 망설일 것 같아요.</td><td>4</td><td>4</td><td>5</td><td>4</td><td>유튜브 쇼츠</td><td>노을이 예쁜 시간과 계절 정보</td><td>2</td><td>4</td><td>3</td><td>5</td><td>노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.</td><td>노을 장면 이미지가 아직 없어요.</td><td>추천하는 편이다</td></tr><tr><td>8</td><td>40대</td><td>1~2번</td><td>인테리어&#183;분위기 | 가격</td><td>5</td><td>4</td><td>1</td><td>설명을 들으면 이해된다</td><td>둘 다 괜찮다</td><td></td><td>5</td><td>4</td><td>4</td><td>5</td><td>침실</td><td>아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을</td><td>욕실 이미지가 바다와 연결되는 느낌이 약해요.</td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕 | 깊은 잠을 위한 조용한 침실</td><td>35만 원 이상</td><td></td><td>3</td><td>3</td><td>4</td><td>4</td><td>인스타그램 릴스</td><td>근처 동네 산책 코스</td><td>3</td><td>2</td><td>4</td><td>5</td><td></td><td>위치 정보가 구체적이지 않아요.</td><td>추천하는 편이다</td></tr><tr><td>9</td><td>40대</td><td>1~2번</td><td>풍경&#183;전망 | 위치&#183;교통</td><td>3</td><td>4</td><td>2</td><td>설명을 들으면 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td></td><td>4</td><td>3</td><td>3</td><td>4</td><td>외관&#183;마당</td><td>밤의 조명과 별 | 노을이 지는 테라스</td><td></td><td>가족 (아이 동반)</td><td>마당에서 보내는 저녁</td><td>25~35만 원</td><td>아이와 함께 가기 좋은지 정보가 없어요.</td><td>2</td><td>5</td><td>4</td><td>3</td><td>틱톡</td><td>숙소를 지은 사람들의 이야기</td><td>4</td><td>3</td><td>3</td><td>3</td><td>페르소나와 하루 타임라인이 구체적이에요.</td><td>위치 정보가 구체적이지 않아요.</td><td>추천하는 편이다</td></tr><tr><td>10</td><td>30대</td><td>3번 이상</td><td>인테리어&#183;분위기 | 가격</td><td>4</td><td>4</td><td>3</td><td>설명을 들으면 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>따뜻함, 느림, 제주</td><td>5</td><td>3</td><td>5</td><td>4</td><td>외관&#183;마당</td><td>아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을 | 밤의 조명과 별</td><td>현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.</td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕</td><td>15만 원 미만</td><td>주변에 식당이나 편의시설이 있는지 궁금해요.</td><td>4</td><td>5</td><td>3</td><td>4</td><td>틱톡</td><td>노을이 예쁜 시간과 계절 정보</td><td>3</td><td>4</td><td>3</td><td>4</td><td>공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.</td><td>가격대와 수익 구조가 빠져 있어요.</td><td>추천하는 편이다</td></tr><tr><td>11</td><td>40대</td><td>3번 이상</td><td>욕조&#183;스파 같은 부대시설 | 풍경&#183;전망</td><td>5</td><td>4</td><td>4</td><td>설명을 들으면 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>노을, 쉼, 온기</td><td>5</td><td>3</td><td>4</td><td>5</td><td>거실&#183;주방</td><td>노을이 지는 테라스 | 숙소 주변 동네와 길</td><td>마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.</td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕</td><td>15~25만 원</td><td></td><td>2</td><td>3</td><td>5</td><td>2</td><td>거의 보지 않는다</td><td></td><td>4</td><td>3</td><td>3</td><td>4</td><td></td><td>가격대와 수익 구조가 빠져 있어요.</td><td>추천하지 않는다</td></tr><tr><td>12</td><td>20대</td><td>3번 이상</td><td>후기&#183;평점</td><td>3</td><td>5</td><td>4</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>노을, 쉼, 온기</td><td>3</td><td>3</td><td>4</td><td>5</td><td>외관&#183;마당</td><td>바다를 향한 욕조의 노을</td><td></td><td>혼자</td><td>노을 시간에 맞춘 체크인 | 깊은 잠을 위한 조용한 침실</td><td>25~35만 원</td><td>가격이 너무 비쌀까 봐 걱정돼요.</td><td>3</td><td>5</td><td>5</td><td>4</td><td>유튜브 쇼츠</td><td></td><td>4</td><td>3</td><td>3</td><td>4</td><td>이미지가 고급스럽고 분위기가 잘 느껴져요.</td><td>상징 나무를 하나로 정했으면 해요.</td><td>추천하는 편이다</td></tr><tr><td>13</td><td>30대</td><td>3번 이상</td><td>위치&#183;교통 | 후기&#183;평점</td><td>4</td><td>4</td><td>2</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>4</td><td>3</td><td>4</td><td>5</td><td>거실&#183;주방</td><td>밤의 조명과 별 | 아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을</td><td></td><td>연인&#183;배우자</td><td>깊은 잠을 위한 조용한 침실 | 바다를 보며 하는 반신욕</td><td>15~25만 원</td><td>주변에 식당이나 편의시설이 있는지 궁금해요.</td><td>3</td><td>4</td><td>5</td><td>4</td><td>유튜브 쇼츠</td><td>근처 동네 산책 코스</td><td>3</td><td>4</td><td>4</td><td>4</td><td></td><td></td><td>추천하는 편이다</td></tr><tr><td>14</td><td>30대</td><td>1~2번</td><td>풍경&#183;전망 | 후기&#183;평점</td><td>4</td><td>4</td><td>3</td><td>설명을 들으면 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>뿌리, 머묾, 저녁</td><td>4</td><td>4</td><td>4</td><td>5</td><td>욕실&#183;스파</td><td>노을이 지는 테라스 | 밤의 조명과 별 | 아침 식사와 소품 디테일</td><td></td><td>혼자</td><td>바다를 보며 하는 반신욕 | 아침 산책과 조식</td><td>15~25만 원</td><td></td><td>3</td><td>4</td><td>5</td><td>3</td><td>인스타그램 릴스</td><td></td><td>4</td><td>3</td><td>4</td><td>2</td><td>공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.</td><td></td><td>추천하는 편이다</td></tr><tr><td>15</td><td>30대</td><td>제주에 살고 있다</td><td>가격</td><td>3</td><td>4</td><td>4</td><td>설명을 들으면 이해된다</td><td>둘 다 괜찮다</td><td>고요, 돌담, 석양</td><td>3</td><td>4</td><td>3</td><td>5</td><td>욕실&#183;스파</td><td>노을이 지는 테라스</td><td>밤 장면이 없어서 저녁 분위기가 궁금해요.</td><td>연인&#183;배우자</td><td>노을 시간에 맞춘 체크인</td><td>15~25만 원</td><td>흐린 날에는 노을을 못 볼 수 있다는 점.</td><td>4</td><td>4</td><td>4</td><td>4</td><td>유튜브 쇼츠</td><td></td><td>4</td><td>3</td><td>2</td><td>4</td><td></td><td>상징 나무를 하나로 정했으면 해요.</td><td>추천하는 편이다</td></tr><tr><td>16</td><td>50대 이상</td><td>없다</td><td>가격</td><td>5</td><td>4</td><td>4</td><td>조금 어렵다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>노을, 쉼, 온기</td><td>3</td><td>5</td><td>4</td><td>3</td><td>외관&#183;마당</td><td>바다를 향한 욕조의 노을 | 노을이 지는 테라스</td><td></td><td>혼자</td><td>아침 산책과 조식 | 마당에서 보내는 저녁</td><td>15~25만 원</td><td>아이와 함께 가기 좋은지 정보가 없어요.</td><td>4</td><td>4</td><td>5</td><td>2</td><td>거의 보지 않는다</td><td></td><td>4</td><td>5</td><td>3</td><td>3</td><td>페르소나와 하루 타임라인이 구체적이에요.</td><td></td><td>잘 모르겠다</td></tr><tr><td>17</td><td>30대</td><td>1~2번</td><td>위치&#183;교통 | 후기&#183;평점</td><td>4</td><td>4</td><td>3</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>노을, 쉼, 온기</td><td>3</td><td>5</td><td>3</td><td>5</td><td>침실</td><td>노을이 지는 테라스 | 아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을</td><td></td><td>연인&#183;배우자</td><td>노을 시간에 맞춘 체크인</td><td>15~25만 원</td><td></td><td>3</td><td>3</td><td>5</td><td>3</td><td>유튜브 쇼츠</td><td></td><td>4</td><td>4</td><td>3</td><td>2</td><td>페르소나와 하루 타임라인이 구체적이에요.</td><td></td><td>잘 모르겠다</td></tr><tr><td>18</td><td>30대</td><td>없다</td><td>풍경&#183;전망 | 위치&#183;교통</td><td>3</td><td>4</td><td>4</td><td>설명을 들으면 이해된다</td><td>둘 다 괜찮다</td><td>따뜻함, 느림, 제주</td><td>4</td><td>4</td><td>4</td><td>5</td><td>욕실&#183;스파</td><td>노을이 지는 테라스 | 밤의 조명과 별</td><td></td><td>혼자</td><td>바다를 보며 하는 반신욕 | 마당에서 보내는 저녁</td><td>15만 원 미만</td><td></td><td>3</td><td>4</td><td>4</td><td>4</td><td>인스타그램 릴스</td><td></td><td>3</td><td>3</td><td>5</td><td>4</td><td></td><td></td><td>꼭 추천한다</td></tr><tr><td>19</td><td>30대</td><td>1~2번</td><td>인테리어&#183;분위기 | 욕조&#183;스파 같은 부대시설</td><td>4</td><td>5</td><td>4</td><td>조금 어렵다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>고요, 돌담, 석양</td><td>5</td><td>4</td><td>3</td><td>5</td><td>욕실&#183;스파</td><td>노을이 지는 테라스 | 바다를 향한 욕조의 노을 | 밤의 조명과 별</td><td></td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕 | 아침 산책과 조식</td><td>15만 원 미만</td><td></td><td>2</td><td>5</td><td>4</td><td>5</td><td>유튜브 쇼츠</td><td>머물다 간 손님들의 하루 기록</td><td>5</td><td>4</td><td>4</td><td>3</td><td></td><td></td><td>꼭 추천한다</td></tr><tr><td>20</td><td>20대</td><td>3번 이상</td><td>욕조&#183;스파 같은 부대시설 | 인테리어&#183;분위기</td><td>4</td><td>5</td><td>3</td><td>설명을 들으면 이해된다</td><td>둘 다 괜찮다</td><td></td><td>5</td><td>5</td><td>4</td><td>5</td><td>침실</td><td>노을이 지는 테라스 | 아침 식사와 소품 디테일</td><td></td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕</td><td>15만 원 미만</td><td>가격이 너무 비쌀까 봐 걱정돼요.</td><td>3</td><td>4</td><td>3</td><td>3</td><td>인스타그램 릴스</td><td>근처 동네 산책 코스</td><td>5</td><td>3</td><td>3</td><td>3</td><td></td><td></td><td>추천하는 편이다</td></tr><tr><td>21</td><td>20대</td><td>제주에 살고 있다</td><td>인테리어&#183;분위기 | 위치&#183;교통</td><td>4</td><td>4</td><td>2</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>3</td><td>4</td><td>4</td><td>5</td><td>욕실&#183;스파</td><td>노을이 지는 테라스 | 바다를 향한 욕조의 노을 | 숙소 주변 동네와 길</td><td></td><td>가족 (아이 동반)</td><td>바다를 보며 하는 반신욕 | 노을 시간에 맞춘 체크인</td><td>15~25만 원</td><td>흐린 날에는 노을을 못 볼 수 있다는 점.</td><td>3</td><td>5</td><td>5</td><td>2</td><td>거의 보지 않는다</td><td></td><td>4</td><td>3</td><td>4</td><td>3</td><td>노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.</td><td></td><td>추천하는 편이다</td></tr><tr><td>22</td><td>30대</td><td>3번 이상</td><td>후기&#183;평점</td><td>4</td><td>5</td><td>4</td><td>바로 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>고요, 돌담, 석양</td><td>3</td><td>3</td><td>3</td><td>5</td><td>욕실&#183;스파</td><td>숙소 주변 동네와 길</td><td>욕실 이미지가 바다와 연결되는 느낌이 약해요.</td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕 | 노을 시간에 맞춘 체크인</td><td>15~25만 원</td><td>주변에 식당이나 편의시설이 있는지 궁금해요.</td><td>3</td><td>4</td><td>4</td><td>3</td><td>유튜브 쇼츠</td><td></td><td>4</td><td>4</td><td>3</td><td>4</td><td>페르소나와 하루 타임라인이 구체적이에요.</td><td></td><td>추천하는 편이다</td></tr><tr><td>23</td><td>30대</td><td>1~2번</td><td>인테리어&#183;분위기 | 풍경&#183;전망</td><td>3</td><td>4</td><td>3</td><td>조금 어렵다</td><td>둘 다 괜찮다</td><td>감성, 힐링, 노을</td><td>4</td><td>3</td><td>5</td><td>5</td><td>침실</td><td>숙소 주변 동네와 길 | 노을이 지는 테라스</td><td>전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.</td><td>혼자</td><td>마당에서 보내는 저녁 | 노을 시간에 맞춘 체크인</td><td>25~35만 원</td><td>공항에서 거리가 멀면 망설일 것 같아요.</td><td>3</td><td>4</td><td>5</td><td>2</td><td>유튜브 쇼츠</td><td></td><td>4</td><td>3</td><td>4</td><td>3</td><td>페르소나와 하루 타임라인이 구체적이에요.</td><td></td><td>꼭 추천한다</td></tr><tr><td>24</td><td>40대</td><td>3번 이상</td><td>인테리어&#183;분위기 | 풍경&#183;전망</td><td>4</td><td>4</td><td>2</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>노을, 쉼, 온기</td><td>3</td><td>3</td><td>3</td><td>5</td><td>외관&#183;마당</td><td>바다를 향한 욕조의 노을 | 밤의 조명과 별 | 숙소 주변 동네와 길</td><td></td><td>연인&#183;배우자</td><td>마당에서 보내는 저녁</td><td>15~25만 원</td><td></td><td>2</td><td>4</td><td>4</td><td>4</td><td>인스타그램 릴스</td><td></td><td>4</td><td>5</td><td>3</td><td>4</td><td>숏폼까지 생각한 실행 계획이 좋아요.</td><td></td><td>꼭 추천한다</td></tr><tr><td>25</td><td>50대 이상</td><td>3번 이상</td><td>가격 | 욕조&#183;스파 같은 부대시설</td><td>4</td><td>5</td><td>4</td><td>잘 모르겠다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>감성, 힐링, 노을</td><td>4</td><td>5</td><td>4</td><td>4</td><td>침실</td><td>밤의 조명과 별 | 바다를 향한 욕조의 노을</td><td>욕실 이미지가 바다와 연결되는 느낌이 약해요.</td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕 | 깊은 잠을 위한 조용한 침실</td><td>25~35만 원</td><td></td><td>4</td><td>5</td><td>4</td><td>3</td><td>인스타그램 릴스</td><td></td><td>5</td><td>3</td><td>2</td><td>4</td><td></td><td>다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.</td><td>추천하는 편이다</td></tr><tr><td>26</td><td>30대</td><td>1~2번</td><td>욕조&#183;스파 같은 부대시설</td><td>3</td><td>5</td><td>2</td><td>설명을 들으면 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td></td><td>3</td><td>3</td><td>5</td><td>5</td><td>욕실&#183;스파</td><td>바다를 향한 욕조의 노을</td><td>현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.</td><td>연인&#183;배우자</td><td>노을 시간에 맞춘 체크인 | 바다를 보며 하는 반신욕</td><td>35만 원 이상</td><td>아이와 함께 가기 좋은지 정보가 없어요.</td><td>3</td><td>4</td><td>4</td><td>3</td><td>인스타그램 릴스</td><td></td><td>4</td><td>3</td><td>4</td><td>3</td><td></td><td></td><td>잘 모르겠다</td></tr><tr><td>27</td><td>40대</td><td>1~2번</td><td>후기&#183;평점 | 위치&#183;교통</td><td>4</td><td>4</td><td>3</td><td>설명을 들으면 이해된다</td><td>둘 다 괜찮다</td><td>조용함, 바다, 흙냄새</td><td>5</td><td>4</td><td>4</td><td>4</td><td>욕실&#183;스파</td><td>아침 식사와 소품 디테일</td><td>전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.</td><td>연인&#183;배우자</td><td>마당에서 보내는 저녁 | 깊은 잠을 위한 조용한 침실</td><td>15~25만 원</td><td></td><td>3</td><td>4</td><td>4</td><td>2</td><td>인스타그램 릴스</td><td></td><td>3</td><td>3</td><td>4</td><td>3</td><td>숏폼까지 생각한 실행 계획이 좋아요.</td><td>다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.</td><td>추천하는 편이다</td></tr><tr><td>28</td><td>50대 이상</td><td>3번 이상</td><td>가격 | 인테리어&#183;분위기</td><td>4</td><td>4</td><td>3</td><td>조금 어렵다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>고요, 돌담, 석양</td><td>3</td><td>4</td><td>4</td><td>4</td><td>외관&#183;마당</td><td>노을이 지는 테라스</td><td></td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕</td><td>25~35만 원</td><td>공항에서 거리가 멀면 망설일 것 같아요.</td><td>3</td><td>4</td><td>5</td><td>2</td><td>인스타그램 릴스</td><td>팽나무에 얽힌 마을 이야기</td><td>3</td><td>4</td><td>2</td><td>4</td><td>이미지가 고급스럽고 분위기가 잘 느껴져요.</td><td>컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.</td><td>추천하는 편이다</td></tr><tr><td>29</td><td>30대</td><td>1~2번</td><td>위치&#183;교통 | 풍경&#183;전망</td><td>3</td><td>4</td><td>4</td><td>바로 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>노을, 쉼, 온기</td><td>5</td><td>5</td><td>5</td><td>4</td><td>욕실&#183;스파</td><td>아침 식사와 소품 디테일 | 노을이 지는 테라스</td><td>마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.</td><td>연인&#183;배우자</td><td>노을 시간에 맞춘 체크인</td><td>15만 원 미만</td><td></td><td>2</td><td>5</td><td>4</td><td>4</td><td>틱톡</td><td></td><td>4</td><td>4</td><td>3</td><td>3</td><td>숏폼까지 생각한 실행 계획이 좋아요.</td><td>노을 장면 이미지가 아직 없어요.</td><td>추천하는 편이다</td></tr><tr><td>30</td><td>30대</td><td>3번 이상</td><td>풍경&#183;전망</td><td>3</td><td>4</td><td>3</td><td>바로 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>편안함, 자연, 여유</td><td>4</td><td>4</td><td>4</td><td>5</td><td>거실&#183;주방</td><td>아침 식사와 소품 디테일 | 노을이 지는 테라스</td><td></td><td>부모님과 함께</td><td>노을 시간에 맞춘 체크인 | 바다를 보며 하는 반신욕</td><td>35만 원 이상</td><td></td><td>2</td><td>5</td><td>4</td><td>2</td><td>틱톡</td><td></td><td>4</td><td>4</td><td>4</td><td>3</td><td></td><td>컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.</td><td>꼭 추천한다</td></tr><tr><td>31</td><td>40대</td><td>1~2번</td><td>풍경&#183;전망 | 후기&#183;평점</td><td>4</td><td>5</td><td>4</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>3</td><td>5</td><td>3</td><td>4</td><td>침실</td><td>노을이 지는 테라스</td><td></td><td>부모님과 함께</td><td>바다를 보며 하는 반신욕 | 깊은 잠을 위한 조용한 침실</td><td>25~35만 원</td><td>주변에 식당이나 편의시설이 있는지 궁금해요.</td><td>3</td><td>3</td><td>5</td><td>3</td><td>인스타그램 릴스</td><td>제주 재료로 만든 조식 레시피</td><td>3</td><td>3</td><td>3</td><td>4</td><td></td><td></td><td>꼭 추천한다</td></tr><tr><td>32</td><td>30대</td><td>3번 이상</td><td>인테리어&#183;분위기</td><td>3</td><td>4</td><td>2</td><td>설명을 들으면 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>조용함, 바다, 흙냄새</td><td>4</td><td>4</td><td>3</td><td>3</td><td>욕실&#183;스파</td><td>바다를 향한 욕조의 노을 | 노을이 지는 테라스</td><td></td><td>부모님과 함께</td><td>노을 시간에 맞춘 체크인</td><td>25~35만 원</td><td></td><td>4</td><td>4</td><td>3</td><td>2</td><td>거의 보지 않는다</td><td></td><td>4</td><td>3</td><td>2</td><td>4</td><td></td><td></td><td>추천하는 편이다</td></tr><tr><td>33</td><td>40대</td><td>3번 이상</td><td>인테리어&#183;분위기</td><td>3</td><td>3</td><td>4</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>편안함, 자연, 여유</td><td>5</td><td>5</td><td>4</td><td>4</td><td>욕실&#183;스파</td><td>밤의 조명과 별 | 바다를 향한 욕조의 노을</td><td>욕실 이미지가 바다와 연결되는 느낌이 약해요.</td><td>혼자</td><td>바다를 보며 하는 반신욕 | 마당에서 보내는 저녁</td><td>15~25만 원</td><td>아이와 함께 가기 좋은지 정보가 없어요.</td><td>3</td><td>5</td><td>4</td><td>3</td><td>인스타그램 릴스</td><td>팽나무에 얽힌 마을 이야기</td><td>3</td><td>3</td><td>4</td><td>5</td><td>노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.</td><td>노을 장면 이미지가 아직 없어요.</td><td>추천하는 편이다</td></tr><tr><td>34</td><td>30대</td><td>1~2번</td><td>풍경&#183;전망 | 인테리어&#183;분위기</td><td>4</td><td>5</td><td>2</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>3</td><td>4</td><td>2</td><td>4</td><td>욕실&#183;스파</td><td>바다를 향한 욕조의 노을 | 아침 식사와 소품 디테일</td><td></td><td>부모님과 함께</td><td>바다를 보며 하는 반신욕 | 깊은 잠을 위한 조용한 침실</td><td>15~25만 원</td><td></td><td>3</td><td>5</td><td>5</td><td>2</td><td>인스타그램 릴스</td><td>제주 재료로 만든 조식 레시피</td><td>3</td><td>4</td><td>4</td><td>4</td><td>이미지가 고급스럽고 분위기가 잘 느껴져요.</td><td></td><td>추천하는 편이다</td></tr><tr><td>35</td><td>20대</td><td>3번 이상</td><td>풍경&#183;전망 | 인테리어&#183;분위기</td><td>3</td><td>5</td><td>4</td><td>조금 어렵다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>4</td><td>5</td><td>3</td><td>4</td><td>욕실&#183;스파</td><td>노을이 지는 테라스 | 숙소 주변 동네와 길 | 아침 식사와 소품 디테일</td><td>전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.</td><td>부모님과 함께</td><td>깊은 잠을 위한 조용한 침실</td><td>35만 원 이상</td><td>후기가 없는 신규 숙소라 망설여져요.</td><td>3</td><td>3</td><td>4</td><td>4</td><td>인스타그램 릴스</td><td>제주 재료로 만든 조식 레시피</td><td>4</td><td>3</td><td>3</td><td>3</td><td>공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.</td><td>위치 정보가 구체적이지 않아요.</td><td>잘 모르겠다</td></tr><tr><td>36</td><td>40대</td><td>3번 이상</td><td>인테리어&#183;분위기</td><td>4</td><td>5</td><td>3</td><td>조금 어렵다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td>뿌리, 머묾, 저녁</td><td>5</td><td>3</td><td>3</td><td>5</td><td>침실</td><td>노을이 지는 테라스</td><td>현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.</td><td>친구</td><td>깊은 잠을 위한 조용한 침실 | 마당에서 보내는 저녁</td><td>15~25만 원</td><td></td><td>3</td><td>3</td><td>4</td><td>3</td><td>인스타그램 릴스</td><td></td><td>4</td><td>4</td><td>4</td><td>3</td><td>노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.</td><td>상징 나무를 하나로 정했으면 해요.</td><td>꼭 추천한다</td></tr><tr><td>37</td><td>30대</td><td>1~2번</td><td>인테리어&#183;분위기</td><td>4</td><td>4</td><td>3</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>편안함, 자연, 여유</td><td>4</td><td>4</td><td>3</td><td>5</td><td>거실&#183;주방</td><td>바다를 향한 욕조의 노을</td><td></td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕</td><td>15~25만 원</td><td></td><td>3</td><td>4</td><td>4</td><td>3</td><td>인스타그램 릴스</td><td></td><td>2</td><td>4</td><td>3</td><td>4</td><td>숏폼까지 생각한 실행 계획이 좋아요.</td><td>노을 장면 이미지가 아직 없어요.</td><td>추천하는 편이다</td></tr><tr><td>38</td><td>20대</td><td>없다</td><td>가격 | 풍경&#183;전망</td><td>3</td><td>5</td><td>5</td><td>조금 어렵다</td><td>둘 다 괜찮다</td><td>고요, 돌담, 석양</td><td>5</td><td>3</td><td>3</td><td>5</td><td>침실</td><td>아침 식사와 소품 디테일 | 노을이 지는 테라스 | 밤의 조명과 별</td><td></td><td>가족 (아이 동반)</td><td>노을 시간에 맞춘 체크인</td><td>25~35만 원</td><td></td><td>3</td><td>3</td><td>4</td><td>3</td><td>인스타그램 릴스</td><td></td><td>4</td><td>3</td><td>3</td><td>4</td><td>페르소나와 하루 타임라인이 구체적이에요.</td><td></td><td>추천하는 편이다</td></tr><tr><td>39</td><td>40대</td><td>3번 이상</td><td>풍경&#183;전망 | 가격</td><td>3</td><td>4</td><td>3</td><td>바로 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>3</td><td>4</td><td>4</td><td>5</td><td>욕실&#183;스파</td><td>노을이 지는 테라스 | 숙소 주변 동네와 길</td><td>밤 장면이 없어서 저녁 분위기가 궁금해요.</td><td>연인&#183;배우자</td><td>노을 시간에 맞춘 체크인 | 바다를 보며 하는 반신욕</td><td>15만 원 미만</td><td></td><td>3</td><td>5</td><td>4</td><td>4</td><td>인스타그램 릴스</td><td>근처 동네 산책 코스</td><td>4</td><td>3</td><td>4</td><td>3</td><td>숏폼까지 생각한 실행 계획이 좋아요.</td><td>컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.</td><td>추천하지 않는다</td></tr><tr><td>40</td><td>50대 이상</td><td>1~2번</td><td>가격 | 풍경&#183;전망</td><td>3</td><td>5</td><td>2</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>뿌리, 머묾, 저녁</td><td>4</td><td>4</td><td>3</td><td>5</td><td>욕실&#183;스파</td><td>노을이 지는 테라스 | 바다를 향한 욕조의 노을 | 아침 식사와 소품 디테일</td><td>침실 조명이 조금 더 따뜻했으면 좋겠어요.</td><td>혼자</td><td>아침 산책과 조식</td><td>15~25만 원</td><td>가격이 너무 비쌀까 봐 걱정돼요.</td><td>4</td><td>4</td><td>4</td><td>2</td><td>인스타그램 릴스</td><td></td><td>3</td><td>3</td><td>3</td><td>3</td><td></td><td></td><td>추천하는 편이다</td></tr><tr><td>41</td><td>30대</td><td>1~2번</td><td>가격 | 풍경&#183;전망</td><td>3</td><td>4</td><td>3</td><td>조금 어렵다</td><td>둘 다 괜찮다</td><td>따뜻함, 느림, 제주</td><td>4</td><td>3</td><td>5</td><td>5</td><td>침실</td><td>노을이 지는 테라스 | 숙소 주변 동네와 길 | 바다를 향한 욕조의 노을</td><td></td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕</td><td>15~25만 원</td><td></td><td>3</td><td>4</td><td>4</td><td>2</td><td>거의 보지 않는다</td><td></td><td>4</td><td>3</td><td>4</td><td>4</td><td>페르소나와 하루 타임라인이 구체적이에요.</td><td>노을 장면 이미지가 아직 없어요.</td><td>추천하는 편이다</td></tr><tr><td>42</td><td>40대</td><td>3번 이상</td><td>가격 | 후기&#183;평점</td><td>4</td><td>4</td><td>5</td><td>잘 모르겠다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>3</td><td>5</td><td>4</td><td>4</td><td>거실&#183;주방</td><td>숙소 주변 동네와 길 | 밤의 조명과 별</td><td></td><td>연인&#183;배우자</td><td>노을 시간에 맞춘 체크인</td><td>25~35만 원</td><td>흐린 날에는 노을을 못 볼 수 있다는 점.</td><td>2</td><td>4</td><td>5</td><td>3</td><td>인스타그램 릴스</td><td></td><td>3</td><td>3</td><td>2</td><td>4</td><td>페르소나와 하루 타임라인이 구체적이에요.</td><td>컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.</td><td>추천하는 편이다</td></tr><tr><td>43</td><td>20대</td><td>제주에 살고 있다</td><td>풍경&#183;전망 | 인테리어&#183;분위기</td><td>5</td><td>3</td><td>3</td><td>바로 이해된다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td></td><td>4</td><td>5</td><td>4</td><td>4</td><td>욕실&#183;스파</td><td>밤의 조명과 별 | 숙소 주변 동네와 길 | 바다를 향한 욕조의 노을</td><td>전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.</td><td>가족 (아이 동반)</td><td>깊은 잠을 위한 조용한 침실 | 노을 시간에 맞춘 체크인</td><td>35만 원 이상</td><td></td><td>3</td><td>5</td><td>4</td><td>4</td><td>틱톡</td><td></td><td>3</td><td>4</td><td>4</td><td>3</td><td></td><td></td><td>추천하는 편이다</td></tr><tr><td>44</td><td>40대</td><td>3번 이상</td><td>위치&#183;교통</td><td>4</td><td>3</td><td>4</td><td>조금 어렵다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>4</td><td>4</td><td>3</td><td>5</td><td>외관&#183;마당</td><td>노을이 지는 테라스 | 아침 식사와 소품 디테일</td><td>마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.</td><td>연인&#183;배우자</td><td>아침 산책과 조식</td><td>15~25만 원</td><td></td><td>3</td><td>4</td><td>4</td><td>3</td><td>거의 보지 않는다</td><td></td><td>4</td><td>4</td><td>3</td><td>4</td><td>페르소나와 하루 타임라인이 구체적이에요.</td><td></td><td>잘 모르겠다</td></tr><tr><td>45</td><td>30대</td><td>1~2번</td><td>인테리어&#183;분위기</td><td>5</td><td>5</td><td>3</td><td>바로 이해된다</td><td>둘 다 괜찮다</td><td></td><td>3</td><td>4</td><td>4</td><td>4</td><td>침실</td><td>노을이 지는 테라스 | 아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을</td><td>전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.</td><td>부모님과 함께</td><td>마당에서 보내는 저녁 | 노을 시간에 맞춘 체크인</td><td>35만 원 이상</td><td>공항에서 거리가 멀면 망설일 것 같아요.</td><td>3</td><td>4</td><td>4</td><td>3</td><td>인스타그램 릴스</td><td>팽나무에 얽힌 마을 이야기</td><td>4</td><td>2</td><td>4</td><td>3</td><td></td><td></td><td>잘 모르겠다</td></tr><tr><td>46</td><td>40대</td><td>3번 이상</td><td>인테리어&#183;분위기</td><td>3</td><td>5</td><td>2</td><td>설명을 들으면 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td>감성, 힐링, 노을</td><td>4</td><td>5</td><td>4</td><td>4</td><td>거실&#183;주방</td><td>노을이 지는 테라스 | 바다를 향한 욕조의 노을 | 밤의 조명과 별</td><td></td><td>연인&#183;배우자</td><td>아침 산책과 조식</td><td>25~35만 원</td><td></td><td>4</td><td>5</td><td>4</td><td>4</td><td>유튜브 쇼츠</td><td></td><td>4</td><td>4</td><td>3</td><td>4</td><td></td><td></td><td>꼭 추천한다</td></tr><tr><td>47</td><td>50대 이상</td><td>3번 이상</td><td>가격 | 풍경&#183;전망</td><td>3</td><td>4</td><td>4</td><td>잘 모르겠다</td><td>소나무 (무드보드 이미지에 나온 나무)</td><td></td><td>4</td><td>4</td><td>4</td><td>5</td><td>외관&#183;마당</td><td>밤의 조명과 별 | 노을이 지는 테라스</td><td>밤 장면이 없어서 저녁 분위기가 궁금해요.</td><td>연인&#183;배우자</td><td>노을 시간에 맞춘 체크인</td><td>25~35만 원</td><td></td><td>3</td><td>4</td><td>4</td><td>3</td><td>틱톡</td><td>제주 재료로 만든 조식 레시피</td><td>3</td><td>4</td><td>3</td><td>4</td><td></td><td></td><td>꼭 추천한다</td></tr><tr><td>48</td><td>20대</td><td>1~2번</td><td>가격 | 인테리어&#183;분위기</td><td>3</td><td>4</td><td>3</td><td>설명을 들으면 이해된다</td><td>둘 다 괜찮다</td><td>따뜻함, 느림, 제주</td><td>3</td><td>4</td><td>4</td><td>3</td><td>욕실&#183;스파</td><td>노을이 지는 테라스 | 숙소 주변 동네와 길 | 밤의 조명과 별</td><td></td><td>연인&#183;배우자</td><td>노을 시간에 맞춘 체크인 | 아침 산책과 조식</td><td>25~35만 원</td><td></td><td>3</td><td>4</td><td>4</td><td>3</td><td>인스타그램 릴스</td><td></td><td>3</td><td>3</td><td>3</td><td>4</td><td>이미지가 고급스럽고 분위기가 잘 느껴져요.</td><td></td><td>잘 모르겠다</td></tr><tr><td>49</td><td>30대</td><td>1~2번</td><td>풍경&#183;전망</td><td>4</td><td>4</td><td>3</td><td>바로 이해된다</td><td>팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)</td><td></td><td>4</td><td>3</td><td>4</td><td>5</td><td>침실</td><td>바다를 향한 욕조의 노을</td><td></td><td>연인&#183;배우자</td><td>바다를 보며 하는 반신욕</td><td>15~25만 원</td><td>후기가 없는 신규 숙소라 망설여져요.</td><td>4</td><td>5</td><td>4</td><td>2</td><td>거의 보지 않는다</td><td></td><td>4</td><td>3</td><td>4</td><td>3</td><td>숏폼까지 생각한 실행 계획이 좋아요.</td><td></td><td>추천하는 편이다</td></tr><tr><td>50</td><td>20대</td><td>3번 이상</td><td>풍경&#183;전망 | 가격</td><td>4</td><td>5</td><td>4</td><td>설명을 들으면 이해된다</td><td>둘 다 괜찮다</td><td>고요, 돌담, 석양</td><td>5</td><td>4</td><td>4</td><td>4</td><td>거실&#183;주방</td><td>밤의 조명과 별 | 바다를 향한 욕조의 노을</td><td></td><td>연인&#183;배우자</td><td>아침 산책과 조식 | 마당에서 보내는 저녁</td><td>15~25만 원</td><td></td><td>3</td><td>5</td><td>3</td><td>4</td><td>유튜브 쇼츠</td><td></td><td>4</td><td>3</td><td>3</td><td>3</td><td></td><td>노을 장면 이미지가 아직 없어요.</td><td>추천하는 편이다</td></tr></tbody></table></div>
+<pre class="code" id="f3-src" hidden><code>id,q1_age,q2_jeju_stays,q3_priorities,q4_name_memorable,q4_tagline_mood,q4_evokes_jeju,q5_concept_clarity,q6_symbol_tree,q7_three_words,q8_yard,q8_living,q8_bedroom,q8_bath,q9_favorite_space,q10_more_scenes,q11_visual_feedback,q12_companion,q13_experiences,q14_price,q15_hesitation,q16_brand_kit,q16_space_images,q16_shortform,q16_magazine,q17_platform,q18_magazine_topic,q19_clear_concept,q19_differentiated,q19_feasible,q19_deck_clarity,q20_best,q21_fix_first,q22_recommend
+1,30대,3번 이상,풍경&#183;전망,4,5,4,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;따뜻함, 느림, 제주&quot;,4,4,3,4,욕실&#183;스파,바다를 향한 욕조의 노을 | 노을이 지는 테라스,,연인&#183;배우자,마당에서 보내는 저녁,25~35만 원,후기가 없는 신규 숙소라 망설여져요.,3,4,5,4,인스타그램 릴스,,5,3,3,3,,노을 장면 이미지가 아직 없어요.,추천하는 편이다
+2,30대,1~2번,가격 | 욕조&#183;스파 같은 부대시설,3,5,3,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,3,5,3,5,외관&#183;마당,노을이 지는 테라스 | 밤의 조명과 별,,부모님과 함께,마당에서 보내는 저녁 | 노을 시간에 맞춘 체크인,15만 원 미만,아이와 함께 가기 좋은지 정보가 없어요.,3,4,3,3,거의 보지 않는다,근처 동네 산책 코스,3,3,4,5,노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.,,추천하지 않는다
+3,20대,1~2번,풍경&#183;전망 | 인테리어&#183;분위기,2,4,4,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;고요, 돌담, 석양&quot;,3,5,4,5,욕실&#183;스파,바다를 향한 욕조의 노을 | 아침 식사와 소품 디테일,마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.,혼자,바다를 보며 하는 반신욕,15만 원 미만,,3,3,3,3,틱톡,,4,4,3,3,이미지가 고급스럽고 분위기가 잘 느껴져요.,다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.,잘 모르겠다
+4,30대,3번 이상,풍경&#183;전망,4,5,2,설명을 들으면 이해된다,소나무 (무드보드 이미지에 나온 나무),,4,4,3,4,욕실&#183;스파,노을이 지는 테라스 | 바다를 향한 욕조의 노을,밤 장면이 없어서 저녁 분위기가 궁금해요.,혼자,노을 시간에 맞춘 체크인 | 바다를 보며 하는 반신욕,25~35만 원,공항에서 거리가 멀면 망설일 것 같아요.,3,5,4,3,유튜브 쇼츠,,3,3,4,5,노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.,,잘 모르겠다
+5,50대 이상,1~2번,욕조&#183;스파 같은 부대시설 | 가격,3,2,3,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;편안함, 자연, 여유&quot;,3,4,3,3,거실&#183;주방,아침 식사와 소품 디테일,,친구,깊은 잠을 위한 조용한 침실 | 노을 시간에 맞춘 체크인,25~35만 원,,3,5,5,3,인스타그램 릴스,,3,4,4,3,공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.,위치 정보가 구체적이지 않아요.,추천하는 편이다
+6,30대,1~2번,가격 | 풍경&#183;전망,3,4,2,바로 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;고요, 돌담, 석양&quot;,4,4,4,4,침실,밤의 조명과 별 | 노을이 지는 테라스 | 바다를 향한 욕조의 노을,전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.,친구,아침 산책과 조식 | 바다를 보며 하는 반신욕,25~35만 원,,4,4,4,3,유튜브 쇼츠,제주 재료로 만든 조식 레시피,3,5,4,5,숏폼까지 생각한 실행 계획이 좋아요.,가격대와 수익 구조가 빠져 있어요.,잘 모르겠다
+7,30대,3번 이상,인테리어&#183;분위기,4,5,3,조금 어렵다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,4,4,3,5,침실,밤의 조명과 별,,연인&#183;배우자,바다를 보며 하는 반신욕 | 마당에서 보내는 저녁,15~25만 원,공항에서 거리가 멀면 망설일 것 같아요.,4,4,5,4,유튜브 쇼츠,노을이 예쁜 시간과 계절 정보,2,4,3,5,노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.,노을 장면 이미지가 아직 없어요.,추천하는 편이다
+8,40대,1~2번,인테리어&#183;분위기 | 가격,5,4,1,설명을 들으면 이해된다,둘 다 괜찮다,,5,4,4,5,침실,아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을,욕실 이미지가 바다와 연결되는 느낌이 약해요.,연인&#183;배우자,바다를 보며 하는 반신욕 | 깊은 잠을 위한 조용한 침실,35만 원 이상,,3,3,4,4,인스타그램 릴스,근처 동네 산책 코스,3,2,4,5,,위치 정보가 구체적이지 않아요.,추천하는 편이다
+9,40대,1~2번,풍경&#183;전망 | 위치&#183;교통,3,4,2,설명을 들으면 이해된다,소나무 (무드보드 이미지에 나온 나무),,4,3,3,4,외관&#183;마당,밤의 조명과 별 | 노을이 지는 테라스,,가족 (아이 동반),마당에서 보내는 저녁,25~35만 원,아이와 함께 가기 좋은지 정보가 없어요.,2,5,4,3,틱톡,숙소를 지은 사람들의 이야기,4,3,3,3,페르소나와 하루 타임라인이 구체적이에요.,위치 정보가 구체적이지 않아요.,추천하는 편이다
+10,30대,3번 이상,인테리어&#183;분위기 | 가격,4,4,3,설명을 들으면 이해된다,소나무 (무드보드 이미지에 나온 나무),&quot;따뜻함, 느림, 제주&quot;,5,3,5,4,외관&#183;마당,아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을 | 밤의 조명과 별,현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.,연인&#183;배우자,바다를 보며 하는 반신욕,15만 원 미만,주변에 식당이나 편의시설이 있는지 궁금해요.,4,5,3,4,틱톡,노을이 예쁜 시간과 계절 정보,3,4,3,4,공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.,가격대와 수익 구조가 빠져 있어요.,추천하는 편이다
+11,40대,3번 이상,욕조&#183;스파 같은 부대시설 | 풍경&#183;전망,5,4,4,설명을 들으면 이해된다,소나무 (무드보드 이미지에 나온 나무),&quot;노을, 쉼, 온기&quot;,5,3,4,5,거실&#183;주방,노을이 지는 테라스 | 숙소 주변 동네와 길,마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.,연인&#183;배우자,바다를 보며 하는 반신욕,15~25만 원,,2,3,5,2,거의 보지 않는다,,4,3,3,4,,가격대와 수익 구조가 빠져 있어요.,추천하지 않는다
+12,20대,3번 이상,후기&#183;평점,3,5,4,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;노을, 쉼, 온기&quot;,3,3,4,5,외관&#183;마당,바다를 향한 욕조의 노을,,혼자,노을 시간에 맞춘 체크인 | 깊은 잠을 위한 조용한 침실,25~35만 원,가격이 너무 비쌀까 봐 걱정돼요.,3,5,5,4,유튜브 쇼츠,,4,3,3,4,이미지가 고급스럽고 분위기가 잘 느껴져요.,상징 나무를 하나로 정했으면 해요.,추천하는 편이다
+13,30대,3번 이상,위치&#183;교통 | 후기&#183;평점,4,4,2,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,4,3,4,5,거실&#183;주방,밤의 조명과 별 | 아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을,,연인&#183;배우자,깊은 잠을 위한 조용한 침실 | 바다를 보며 하는 반신욕,15~25만 원,주변에 식당이나 편의시설이 있는지 궁금해요.,3,4,5,4,유튜브 쇼츠,근처 동네 산책 코스,3,4,4,4,,,추천하는 편이다
+14,30대,1~2번,풍경&#183;전망 | 후기&#183;평점,4,4,3,설명을 들으면 이해된다,소나무 (무드보드 이미지에 나온 나무),&quot;뿌리, 머묾, 저녁&quot;,4,4,4,5,욕실&#183;스파,노을이 지는 테라스 | 밤의 조명과 별 | 아침 식사와 소품 디테일,,혼자,바다를 보며 하는 반신욕 | 아침 산책과 조식,15~25만 원,,3,4,5,3,인스타그램 릴스,,4,3,4,2,공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.,,추천하는 편이다
+15,30대,제주에 살고 있다,가격,3,4,4,설명을 들으면 이해된다,둘 다 괜찮다,&quot;고요, 돌담, 석양&quot;,3,4,3,5,욕실&#183;스파,노을이 지는 테라스,밤 장면이 없어서 저녁 분위기가 궁금해요.,연인&#183;배우자,노을 시간에 맞춘 체크인,15~25만 원,흐린 날에는 노을을 못 볼 수 있다는 점.,4,4,4,4,유튜브 쇼츠,,4,3,2,4,,상징 나무를 하나로 정했으면 해요.,추천하는 편이다
+16,50대 이상,없다,가격,5,4,4,조금 어렵다,소나무 (무드보드 이미지에 나온 나무),&quot;노을, 쉼, 온기&quot;,3,5,4,3,외관&#183;마당,바다를 향한 욕조의 노을 | 노을이 지는 테라스,,혼자,아침 산책과 조식 | 마당에서 보내는 저녁,15~25만 원,아이와 함께 가기 좋은지 정보가 없어요.,4,4,5,2,거의 보지 않는다,,4,5,3,3,페르소나와 하루 타임라인이 구체적이에요.,,잘 모르겠다
+17,30대,1~2번,위치&#183;교통 | 후기&#183;평점,4,4,3,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;노을, 쉼, 온기&quot;,3,5,3,5,침실,노을이 지는 테라스 | 아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을,,연인&#183;배우자,노을 시간에 맞춘 체크인,15~25만 원,,3,3,5,3,유튜브 쇼츠,,4,4,3,2,페르소나와 하루 타임라인이 구체적이에요.,,잘 모르겠다
+18,30대,없다,풍경&#183;전망 | 위치&#183;교통,3,4,4,설명을 들으면 이해된다,둘 다 괜찮다,&quot;따뜻함, 느림, 제주&quot;,4,4,4,5,욕실&#183;스파,노을이 지는 테라스 | 밤의 조명과 별,,혼자,바다를 보며 하는 반신욕 | 마당에서 보내는 저녁,15만 원 미만,,3,4,4,4,인스타그램 릴스,,3,3,5,4,,,꼭 추천한다
+19,30대,1~2번,인테리어&#183;분위기 | 욕조&#183;스파 같은 부대시설,4,5,4,조금 어렵다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;고요, 돌담, 석양&quot;,5,4,3,5,욕실&#183;스파,노을이 지는 테라스 | 바다를 향한 욕조의 노을 | 밤의 조명과 별,,연인&#183;배우자,바다를 보며 하는 반신욕 | 아침 산책과 조식,15만 원 미만,,2,5,4,5,유튜브 쇼츠,머물다 간 손님들의 하루 기록,5,4,4,3,,,꼭 추천한다
+20,20대,3번 이상,욕조&#183;스파 같은 부대시설 | 인테리어&#183;분위기,4,5,3,설명을 들으면 이해된다,둘 다 괜찮다,,5,5,4,5,침실,노을이 지는 테라스 | 아침 식사와 소품 디테일,,연인&#183;배우자,바다를 보며 하는 반신욕,15만 원 미만,가격이 너무 비쌀까 봐 걱정돼요.,3,4,3,3,인스타그램 릴스,근처 동네 산책 코스,5,3,3,3,,,추천하는 편이다
+21,20대,제주에 살고 있다,인테리어&#183;분위기 | 위치&#183;교통,4,4,2,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,3,4,4,5,욕실&#183;스파,노을이 지는 테라스 | 바다를 향한 욕조의 노을 | 숙소 주변 동네와 길,,가족 (아이 동반),바다를 보며 하는 반신욕 | 노을 시간에 맞춘 체크인,15~25만 원,흐린 날에는 노을을 못 볼 수 있다는 점.,3,5,5,2,거의 보지 않는다,,4,3,4,3,노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.,,추천하는 편이다
+22,30대,3번 이상,후기&#183;평점,4,5,4,바로 이해된다,소나무 (무드보드 이미지에 나온 나무),&quot;고요, 돌담, 석양&quot;,3,3,3,5,욕실&#183;스파,숙소 주변 동네와 길,욕실 이미지가 바다와 연결되는 느낌이 약해요.,연인&#183;배우자,바다를 보며 하는 반신욕 | 노을 시간에 맞춘 체크인,15~25만 원,주변에 식당이나 편의시설이 있는지 궁금해요.,3,4,4,3,유튜브 쇼츠,,4,4,3,4,페르소나와 하루 타임라인이 구체적이에요.,,추천하는 편이다
+23,30대,1~2번,인테리어&#183;분위기 | 풍경&#183;전망,3,4,3,조금 어렵다,둘 다 괜찮다,&quot;감성, 힐링, 노을&quot;,4,3,5,5,침실,숙소 주변 동네와 길 | 노을이 지는 테라스,전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.,혼자,마당에서 보내는 저녁 | 노을 시간에 맞춘 체크인,25~35만 원,공항에서 거리가 멀면 망설일 것 같아요.,3,4,5,2,유튜브 쇼츠,,4,3,4,3,페르소나와 하루 타임라인이 구체적이에요.,,꼭 추천한다
+24,40대,3번 이상,인테리어&#183;분위기 | 풍경&#183;전망,4,4,2,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;노을, 쉼, 온기&quot;,3,3,3,5,외관&#183;마당,바다를 향한 욕조의 노을 | 밤의 조명과 별 | 숙소 주변 동네와 길,,연인&#183;배우자,마당에서 보내는 저녁,15~25만 원,,2,4,4,4,인스타그램 릴스,,4,5,3,4,숏폼까지 생각한 실행 계획이 좋아요.,,꼭 추천한다
+25,50대 이상,3번 이상,가격 | 욕조&#183;스파 같은 부대시설,4,5,4,잘 모르겠다,소나무 (무드보드 이미지에 나온 나무),&quot;감성, 힐링, 노을&quot;,4,5,4,4,침실,밤의 조명과 별 | 바다를 향한 욕조의 노을,욕실 이미지가 바다와 연결되는 느낌이 약해요.,연인&#183;배우자,바다를 보며 하는 반신욕 | 깊은 잠을 위한 조용한 침실,25~35만 원,,4,5,4,3,인스타그램 릴스,,5,3,2,4,,다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.,추천하는 편이다
+26,30대,1~2번,욕조&#183;스파 같은 부대시설,3,5,2,설명을 들으면 이해된다,소나무 (무드보드 이미지에 나온 나무),,3,3,5,5,욕실&#183;스파,바다를 향한 욕조의 노을,현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.,연인&#183;배우자,노을 시간에 맞춘 체크인 | 바다를 보며 하는 반신욕,35만 원 이상,아이와 함께 가기 좋은지 정보가 없어요.,3,4,4,3,인스타그램 릴스,,4,3,4,3,,,잘 모르겠다
+27,40대,1~2번,후기&#183;평점 | 위치&#183;교통,4,4,3,설명을 들으면 이해된다,둘 다 괜찮다,&quot;조용함, 바다, 흙냄새&quot;,5,4,4,4,욕실&#183;스파,아침 식사와 소품 디테일,전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.,연인&#183;배우자,마당에서 보내는 저녁 | 깊은 잠을 위한 조용한 침실,15~25만 원,,3,4,4,2,인스타그램 릴스,,3,3,4,3,숏폼까지 생각한 실행 계획이 좋아요.,다른 제주 숙소와 무엇이 다른지 비교가 있으면 좋겠어요.,추천하는 편이다
+28,50대 이상,3번 이상,가격 | 인테리어&#183;분위기,4,4,3,조금 어렵다,소나무 (무드보드 이미지에 나온 나무),&quot;고요, 돌담, 석양&quot;,3,4,4,4,외관&#183;마당,노을이 지는 테라스,,연인&#183;배우자,바다를 보며 하는 반신욕,25~35만 원,공항에서 거리가 멀면 망설일 것 같아요.,3,4,5,2,인스타그램 릴스,팽나무에 얽힌 마을 이야기,3,4,2,4,이미지가 고급스럽고 분위기가 잘 느껴져요.,컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.,추천하는 편이다
+29,30대,1~2번,위치&#183;교통 | 풍경&#183;전망,3,4,4,바로 이해된다,소나무 (무드보드 이미지에 나온 나무),&quot;노을, 쉼, 온기&quot;,5,5,5,4,욕실&#183;스파,아침 식사와 소품 디테일 | 노을이 지는 테라스,마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.,연인&#183;배우자,노을 시간에 맞춘 체크인,15만 원 미만,,2,5,4,4,틱톡,,4,4,3,3,숏폼까지 생각한 실행 계획이 좋아요.,노을 장면 이미지가 아직 없어요.,추천하는 편이다
+30,30대,3번 이상,풍경&#183;전망,3,4,3,바로 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;편안함, 자연, 여유&quot;,4,4,4,5,거실&#183;주방,아침 식사와 소품 디테일 | 노을이 지는 테라스,,부모님과 함께,노을 시간에 맞춘 체크인 | 바다를 보며 하는 반신욕,35만 원 이상,,2,5,4,2,틱톡,,4,4,4,3,,컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.,꼭 추천한다
+31,40대,1~2번,풍경&#183;전망 | 후기&#183;평점,4,5,4,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,3,5,3,4,침실,노을이 지는 테라스,,부모님과 함께,바다를 보며 하는 반신욕 | 깊은 잠을 위한 조용한 침실,25~35만 원,주변에 식당이나 편의시설이 있는지 궁금해요.,3,3,5,3,인스타그램 릴스,제주 재료로 만든 조식 레시피,3,3,3,4,,,꼭 추천한다
+32,30대,3번 이상,인테리어&#183;분위기,3,4,2,설명을 들으면 이해된다,소나무 (무드보드 이미지에 나온 나무),&quot;조용함, 바다, 흙냄새&quot;,4,4,3,3,욕실&#183;스파,바다를 향한 욕조의 노을 | 노을이 지는 테라스,,부모님과 함께,노을 시간에 맞춘 체크인,25~35만 원,,4,4,3,2,거의 보지 않는다,,4,3,2,4,,,추천하는 편이다
+33,40대,3번 이상,인테리어&#183;분위기,3,3,4,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;편안함, 자연, 여유&quot;,5,5,4,4,욕실&#183;스파,밤의 조명과 별 | 바다를 향한 욕조의 노을,욕실 이미지가 바다와 연결되는 느낌이 약해요.,혼자,바다를 보며 하는 반신욕 | 마당에서 보내는 저녁,15~25만 원,아이와 함께 가기 좋은지 정보가 없어요.,3,5,4,3,인스타그램 릴스,팽나무에 얽힌 마을 이야기,3,3,4,5,노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.,노을 장면 이미지가 아직 없어요.,추천하는 편이다
+34,30대,1~2번,풍경&#183;전망 | 인테리어&#183;분위기,4,5,2,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,3,4,2,4,욕실&#183;스파,바다를 향한 욕조의 노을 | 아침 식사와 소품 디테일,,부모님과 함께,바다를 보며 하는 반신욕 | 깊은 잠을 위한 조용한 침실,15~25만 원,,3,5,5,2,인스타그램 릴스,제주 재료로 만든 조식 레시피,3,4,4,4,이미지가 고급스럽고 분위기가 잘 느껴져요.,,추천하는 편이다
+35,20대,3번 이상,풍경&#183;전망 | 인테리어&#183;분위기,3,5,4,조금 어렵다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,4,5,3,4,욕실&#183;스파,노을이 지는 테라스 | 숙소 주변 동네와 길 | 아침 식사와 소품 디테일,전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.,부모님과 함께,깊은 잠을 위한 조용한 침실,35만 원 이상,후기가 없는 신규 숙소라 망설여져요.,3,3,4,4,인스타그램 릴스,제주 재료로 만든 조식 레시피,4,3,3,3,공간마다 흙&#183;줄기&#183;심연&#183;샘으로 이름을 붙인 점이 신선했어요.,위치 정보가 구체적이지 않아요.,잘 모르겠다
+36,40대,3번 이상,인테리어&#183;분위기,4,5,3,조금 어렵다,소나무 (무드보드 이미지에 나온 나무),&quot;뿌리, 머묾, 저녁&quot;,5,3,3,5,침실,노을이 지는 테라스,현무암 소재를 더 많이 보여주면 제주 느낌이 강해질 것 같아요.,친구,깊은 잠을 위한 조용한 침실 | 마당에서 보내는 저녁,15~25만 원,,3,3,4,3,인스타그램 릴스,,4,4,4,3,노을이라는 하나의 장면으로 브랜드를 묶은 점이 좋았어요.,상징 나무를 하나로 정했으면 해요.,꼭 추천한다
+37,30대,1~2번,인테리어&#183;분위기,4,4,3,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;편안함, 자연, 여유&quot;,4,4,3,5,거실&#183;주방,바다를 향한 욕조의 노을,,연인&#183;배우자,바다를 보며 하는 반신욕,15~25만 원,,3,4,4,3,인스타그램 릴스,,2,4,3,4,숏폼까지 생각한 실행 계획이 좋아요.,노을 장면 이미지가 아직 없어요.,추천하는 편이다
+38,20대,없다,가격 | 풍경&#183;전망,3,5,5,조금 어렵다,둘 다 괜찮다,&quot;고요, 돌담, 석양&quot;,5,3,3,5,침실,아침 식사와 소품 디테일 | 노을이 지는 테라스 | 밤의 조명과 별,,가족 (아이 동반),노을 시간에 맞춘 체크인,25~35만 원,,3,3,4,3,인스타그램 릴스,,4,3,3,4,페르소나와 하루 타임라인이 구체적이에요.,,추천하는 편이다
+39,40대,3번 이상,풍경&#183;전망 | 가격,3,4,3,바로 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,3,4,4,5,욕실&#183;스파,노을이 지는 테라스 | 숙소 주변 동네와 길,밤 장면이 없어서 저녁 분위기가 궁금해요.,연인&#183;배우자,노을 시간에 맞춘 체크인 | 바다를 보며 하는 반신욕,15만 원 미만,,3,5,4,4,인스타그램 릴스,근처 동네 산책 코스,4,3,4,3,숏폼까지 생각한 실행 계획이 좋아요.,컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.,추천하지 않는다
+40,50대 이상,1~2번,가격 | 풍경&#183;전망,3,5,2,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;뿌리, 머묾, 저녁&quot;,4,4,3,5,욕실&#183;스파,노을이 지는 테라스 | 바다를 향한 욕조의 노을 | 아침 식사와 소품 디테일,침실 조명이 조금 더 따뜻했으면 좋겠어요.,혼자,아침 산책과 조식,15~25만 원,가격이 너무 비쌀까 봐 걱정돼요.,4,4,4,2,인스타그램 릴스,,3,3,3,3,,,추천하는 편이다
+41,30대,1~2번,가격 | 풍경&#183;전망,3,4,3,조금 어렵다,둘 다 괜찮다,&quot;따뜻함, 느림, 제주&quot;,4,3,5,5,침실,노을이 지는 테라스 | 숙소 주변 동네와 길 | 바다를 향한 욕조의 노을,,연인&#183;배우자,바다를 보며 하는 반신욕,15~25만 원,,3,4,4,2,거의 보지 않는다,,4,3,4,4,페르소나와 하루 타임라인이 구체적이에요.,노을 장면 이미지가 아직 없어요.,추천하는 편이다
+42,40대,3번 이상,가격 | 후기&#183;평점,4,4,5,잘 모르겠다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,3,5,4,4,거실&#183;주방,숙소 주변 동네와 길 | 밤의 조명과 별,,연인&#183;배우자,노을 시간에 맞춘 체크인,25~35만 원,흐린 날에는 노을을 못 볼 수 있다는 점.,2,4,5,3,인스타그램 릴스,,3,3,2,4,페르소나와 하루 타임라인이 구체적이에요.,컨셉 설명이 조금 어려워서 한 문장으로 정리했으면 해요.,추천하는 편이다
+43,20대,제주에 살고 있다,풍경&#183;전망 | 인테리어&#183;분위기,5,3,3,바로 이해된다,소나무 (무드보드 이미지에 나온 나무),,4,5,4,4,욕실&#183;스파,밤의 조명과 별 | 숙소 주변 동네와 길 | 바다를 향한 욕조의 노을,전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.,가족 (아이 동반),깊은 잠을 위한 조용한 침실 | 노을 시간에 맞춘 체크인,35만 원 이상,,3,5,4,4,틱톡,,3,4,4,3,,,추천하는 편이다
+44,40대,3번 이상,위치&#183;교통,4,3,4,조금 어렵다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,4,4,3,5,외관&#183;마당,노을이 지는 테라스 | 아침 식사와 소품 디테일,마당 이미지에 사람이 있으면 쓰임새가 더 잘 보일 것 같아요.,연인&#183;배우자,아침 산책과 조식,15~25만 원,,3,4,4,3,거의 보지 않는다,,4,4,3,4,페르소나와 하루 타임라인이 구체적이에요.,,잘 모르겠다
+45,30대,1~2번,인테리어&#183;분위기,5,5,3,바로 이해된다,둘 다 괜찮다,,3,4,4,4,침실,노을이 지는 테라스 | 아침 식사와 소품 디테일 | 바다를 향한 욕조의 노을,전체적으로 색감이 비슷해서 공간마다 차이가 더 있으면 좋겠어요.,부모님과 함께,마당에서 보내는 저녁 | 노을 시간에 맞춘 체크인,35만 원 이상,공항에서 거리가 멀면 망설일 것 같아요.,3,4,4,3,인스타그램 릴스,팽나무에 얽힌 마을 이야기,4,2,4,3,,,잘 모르겠다
+46,40대,3번 이상,인테리어&#183;분위기,3,5,2,설명을 들으면 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,&quot;감성, 힐링, 노을&quot;,4,5,4,4,거실&#183;주방,노을이 지는 테라스 | 바다를 향한 욕조의 노을 | 밤의 조명과 별,,연인&#183;배우자,아침 산책과 조식,25~35만 원,,4,5,4,4,유튜브 쇼츠,,4,4,3,4,,,꼭 추천한다
+47,50대 이상,3번 이상,가격 | 풍경&#183;전망,3,4,4,잘 모르겠다,소나무 (무드보드 이미지에 나온 나무),,4,4,4,5,외관&#183;마당,밤의 조명과 별 | 노을이 지는 테라스,밤 장면이 없어서 저녁 분위기가 궁금해요.,연인&#183;배우자,노을 시간에 맞춘 체크인,25~35만 원,,3,4,4,3,틱톡,제주 재료로 만든 조식 레시피,3,4,3,4,,,꼭 추천한다
+48,20대,1~2번,가격 | 인테리어&#183;분위기,3,4,3,설명을 들으면 이해된다,둘 다 괜찮다,&quot;따뜻함, 느림, 제주&quot;,3,4,4,3,욕실&#183;스파,노을이 지는 테라스 | 숙소 주변 동네와 길 | 밤의 조명과 별,,연인&#183;배우자,노을 시간에 맞춘 체크인 | 아침 산책과 조식,25~35만 원,,3,4,4,3,인스타그램 릴스,,3,3,3,4,이미지가 고급스럽고 분위기가 잘 느껴져요.,,잘 모르겠다
+49,30대,1~2번,풍경&#183;전망,4,4,3,바로 이해된다,&quot;팽나무 (제주 마을 어귀의 큰 나무, 현재 기획안)&quot;,,4,3,4,5,침실,바다를 향한 욕조의 노을,,연인&#183;배우자,바다를 보며 하는 반신욕,15~25만 원,후기가 없는 신규 숙소라 망설여져요.,4,5,4,2,거의 보지 않는다,,4,3,4,3,숏폼까지 생각한 실행 계획이 좋아요.,,추천하는 편이다
+50,20대,3번 이상,풍경&#183;전망 | 가격,4,5,4,설명을 들으면 이해된다,둘 다 괜찮다,&quot;고요, 돌담, 석양&quot;,5,4,4,4,거실&#183;주방,밤의 조명과 별 | 바다를 향한 욕조의 노을,,연인&#183;배우자,아침 산책과 조식 | 마당에서 보내는 저녁,15~25만 원,,3,5,3,4,유튜브 쇼츠,,4,3,3,3,,노을 장면 이미지가 아직 없어요.,추천하는 편이다
+</code></pre>
+</section>
+
+  <footer>이 페이지는 scripts/build_google_form_page.ps1이 google-form 폴더의 파일로 자동으로 만듭니다.</footer>
+</div>
+<script>
+(function () {
+  const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+  function select(t) {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    history.replaceState(null, '', '#' + t.querySelector('.n').textContent);
+  }
+  tabs.forEach((t, i) => {
+    t.tabIndex = i === 0 ? 0 : -1;
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n); }
+    });
+  });
+  const want = decodeURIComponent(location.hash.slice(1));
+  const hit = tabs.find(t => t.querySelector('.n').textContent === want);
+  if (hit) select(hit);
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const text = document.getElementById(b.dataset.target).textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = '복사됨'; }
+    catch (e) { b.textContent = '복사 실패'; }
+    setTimeout(() => { b.textContent = b.dataset.label; }, 1500);
+  }));
+})();
+</script>
+</body>
+</html>

@@ -226,6 +226,11 @@
   .pf-opts button[aria-pressed="true"] { border-color: var(--sunset-ink); background: #fff; box-shadow: 0 0 0 3px rgba(184,80,31,.18); }
   .pf-foot { flex: none; display: flex; gap: 8px; padding: 10px 20px 18px; }
   .pf-foot .btn.primary { flex: 1.6; } .pf-foot .btn.secondary { flex: 1; }
+  .rcard .rank-pill { background: rgba(20,26,36,.55) !important; }
+  .rcard .score { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--sea-ink); white-space: nowrap; }
+  .rcard .head-row { display: flex; align-items: baseline; gap: 8px; }
+  .rcard .why { margin: 8px 0 0; padding: 8px 10px; border-radius: 12px; background: #fff7f2; border: 1px solid #f8d6c3; font-size: 14px; color: var(--ink); }
+  .rcard .why b { color: var(--sunset-ink); }
   .prefs-link { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
   .prefs-link small { display: block; font-weight: 500; color: var(--muted); }
 
@@ -382,6 +387,20 @@
     </div>
   </section>
 
+  <!-- 추천 결과: 취향에 맞는 오름 3곳 -->
+  <section class="screen" id="s-result" aria-label="추천 결과">
+    <div class="head">
+      <div class="status" style="padding:2px 4px 0;"><span class="clk">08:00</span><span>● ● ●</span></div>
+      <h2>이 3곳은 어때요?</h2>
+      <div class="olle"><div class="av">올레</div><div class="bubble" id="resSay"></div></div>
+    </div>
+    <div class="scroll"><div class="cards" id="resList"></div></div>
+    <div class="pf-foot" style="background:#fff;border-top:1px solid var(--line)">
+      <button class="btn secondary" id="resAgain">취향 다시 고를래요</button>
+      <button class="btn primary" id="resHome">홈으로 갈래요</button>
+    </div>
+  </section>
+
   <!-- 시간대 고르기 -->
   <div class="overlay" id="slotSheet" role="dialog" aria-modal="true" aria-labelledby="slotTitle">
     <div class="picker">
@@ -424,55 +443,109 @@
 
 <!-- 오름 데이터: scripts/build_app.ps1이 data/oreums.json을 그대로 넣습니다 -->
 <script id="oreum-data" type="application/json">{
-  "title": "설문대할망이 들려주는 제주 오름 6곳",
+  "title": "설문대할망이 들려주는 제주 오름 24곳",
   "intro": "어이구, 혼저 옵서예. 이 할망이 치마폭에 흙을 담아 나르다 떨어뜨린 게 다 오름이 됐주게.",
-  "notice": "근디 높이랑 걷는 시간은 책마다 조금씩 다르게 적혀 있으니, 가기 전에 공식 안내(비짓제주, 제주특별자치도 같은 데)로 한 번 더 확인허라이.",
+  "notice": "근디 높이랑 걷는 시간은 책마다 조금씩 다르게 적혀 있으니, 가기 전에 공식 안내(비짓제주, 제주특별자치도 같은 데)로 한 번 더 확인허라이. 출입 통제나 예약 여부도 철마다 바뀐다이.",
+  "verifyGuide": "verify 목록의 항목은 모두 '확인 필요'예요. 공식 자료(비짓제주, 제주특별자치도, 각 시설 안내)와 대조하기 전까지 사실로 쓰지 마세요. 목록에 없는 수치도 대조한 건 아니에요.",
+  "fieldGuide": {
+    "region": "동·서·남·북·중산간 중 하나 (중산간: 해안과 한라산 사이 높은 들판)",
+    "summitMinutes": "주차장·입구에서 정상까지 오르는 시간(분), 대략값",
+    "difficulty": "쉬움·보통·어려움 (경사와 계단, 오르는 시간 기준)",
+    "companions": "어울리는 동행: 혼자·커플·가족·친구",
+    "tags": "분위기 태그: 일출, 노을, 억새, 숲길, 바다 전망, 분화구, 습지, 한라산 전망 등",
+    "rainyOk": "비 오는 날 가 볼 만한지. true여도 약한 비일 때만이고, 바람이 세면 어디든 피하는 게 좋음",
+    "oneLine": "한 줄 소개 (앱 카드에 쓰는 짧은 문장)"
+  },
   "oreums": [
     {
       "id": "seongsan-ilchulbong",
+      "verify": [
+        { "field": "입장 정보", "reason": "입장료와 일출 시간대 개방 여부는 시기마다 달라질 수 있어요." },
+        { "field": "summitMinutes", "reason": "계단 구간 기준이라 자료마다 20~40분으로 다르게 적혀요." }
+      ],
       "name": "성산일출봉",
       "location": "서귀포시 성산읍 성산리",
+      "region": "동",
       "heightM": 182,
       "heightApprox": true,
       "summitMinutes": { "min": 25, "max": 30 },
       "roundTrip": "왕복 약 1시간",
+      "difficulty": "보통",
+      "companions": ["혼자", "커플", "가족", "친구"],
+      "tags": ["일출", "바다 전망", "분화구"],
+      "rainyOk": false,
+      "rainyNote": "계단이 길고 바닷바람이 세서 비 오는 날은 미끄러워요.",
       "seasons": ["봄(3~4월, 주변 유채꽃)", "일출은 사계절"],
+      "oneLine": "바다 위로 솟은 분화구에서 제주의 첫 해를 맞는 곳",
       "story": "이 할망이 저 분화구 위에 등잔을 올려놓고 밤새 바느질을 했주. 그 불빛이 아직도 해 뜰 때 비친다이.",
       "notes": []
     },
     {
       "id": "saebyeol-oreum",
+      "verify": [
+        { "field": "s", "reason": "e" },
+        { "field": "\"", "reason": "3" }
+      ],
       "name": "새별오름",
       "location": "제주시 애월읍 봉성리",
+      "region": "서",
       "heightM": 519,
       "heightApprox": false,
       "summitMinutes": { "min": 20, "max": 30 },
       "roundTrip": "왕복 약 1시간",
+      "difficulty": "보통",
+      "companions": ["커플", "친구", "혼자"],
+      "tags": ["억새", "노을", "들판 전망"],
+      "rainyOk": false,
+      "rainyNote": "그늘 없는 비탈길이라 비 오면 흙길이 미끄러워요.",
       "seasons": ["가을(10~11월 억새)", "봄(3월 들불축제)"],
+      "oneLine": "가을이면 오름 전체가 은빛 억새로 물드는 서쪽의 노을 명소",
       "story": "초저녁 샛별맹키로 혼자 덩그러니 서 있다고 '새별'이라 불렀주.",
       "notes": []
     },
     {
       "id": "darangshi-oreum",
+      "verify": [
+        { "field": "summitMinutes", "reason": "30분 하나로 적었지만 자료마다 25~40분으로 달라요." },
+        { "field": "roundTrip", "reason": "분화구 둘레를 도는 시간이 포함돼 있어 코스별 확인이 필요해요." }
+      ],
       "name": "다랑쉬오름",
       "location": "제주시 구좌읍 세화리",
+      "region": "동",
       "heightM": 382,
       "heightApprox": true,
       "summitMinutes": { "min": 30, "max": 30 },
       "roundTrip": "분화구 둘레 포함 왕복 약 1시간~1시간 30분",
+      "difficulty": "어려움",
+      "companions": ["혼자", "커플", "친구"],
+      "tags": ["분화구", "억새", "일출", "오름 군락 전망"],
+      "rainyOk": false,
+      "rainyNote": "지그재그 오르막이 가팔라서 비 오는 날은 피하세요.",
       "seasons": ["가을(억새)", "맑은 날 일출"],
+      "oneLine": "깊고 둥근 분화구와 동쪽 오름 군락이 한눈에 보이는 '오름의 여왕'",
       "story": "분화구가 달처럼 동글동글허다고 '다랑쉬(달랑쉬)'라 했주. 하도 고와서 '오름의 여왕'이라고들 해.",
       "notes": []
     },
     {
       "id": "yongnuni-oreum",
+      "verify": [
+        { "field": "n", "reason": "o" },
+        { "field": "출", "reason": "입" }
+      ],
       "name": "용눈이오름",
       "location": "제주시 구좌읍 종달리",
+      "region": "동",
       "heightM": 248,
       "heightApprox": true,
       "summitMinutes": { "min": 20, "max": 30 },
       "roundTrip": "분화구 둘레 포함 왕복 약 1시간",
+      "difficulty": "쉬움",
+      "companions": ["커플", "가족", "혼자"],
+      "tags": ["억새", "일출", "부드러운 능선"],
+      "rainyOk": false,
+      "rainyNote": "풀밭 길이라 비 오면 질척이고, 쉬는 기간엔 아예 못 들어가요.",
       "seasons": ["가을(억새)", "이른 아침 일출"],
+      "oneLine": "곡선이 부드러워 사진가들이 사랑한 동쪽의 낮은 오름",
       "story": "생긴 게 꼭 용이 드러누운 것 같다고 '용눈이'라 했댄 허여.",
       "notes": [
         { "type": "할망 당부 하나", "text": "이 오름은 쉬어야 헌다고 문을 닫은 적도 있어. 가기 전에 올라갈 수 있는지 꼭 알아보라이." },
@@ -481,27 +554,475 @@
     },
     {
       "id": "ttarabi-oreum",
+      "verify": [
+        { "field": "roundTrip", "reason": "굼부리 둘레 포함 시간은 코스에 따라 달라요." },
+        { "field": "story", "reason": "\"땅하래비 → 따라비\" 유래는 여러 설 중 하나예요." }
+      ],
       "name": "따라비오름",
       "location": "서귀포시 표선면 가시리",
+      "region": "중산간",
       "heightM": 342,
       "heightApprox": true,
       "summitMinutes": { "min": 20, "max": 30 },
       "roundTrip": "굼부리 둘레 포함 왕복 약 1시간",
+      "difficulty": "보통",
+      "companions": ["커플", "친구", "혼자"],
+      "tags": ["억새", "분화구", "능선길"],
+      "rainyOk": false,
+      "rainyNote": "능선 흙길이 미끄럽고 바람을 그대로 맞아요.",
       "seasons": ["가을(10~11월 억새)"],
+      "oneLine": "굼부리 세 개가 이어진 능선을 억새 사이로 걷는 '가을 억새의 왕'",
       "story": "근처 오름들을 한 식구로 치믄 이 오름이 할아방 격이라 '땅하래비'라 부르던 게 '따라비'가 됐주.",
       "notes": []
     },
     {
       "id": "abu-oreum",
+      "verify": [
+        { "field": "summitMinutes", "reason": "10~15분은 주차장 기준이고 자료마다 조금 달라요." },
+        { "field": "story", "reason": "\"아부(아버지)\" 유래는 여러 설 중 하나예요." }
+      ],
       "name": "아부오름",
       "location": "제주시 구좌읍 송당리",
+      "region": "동",
       "heightM": 301,
       "heightApprox": true,
       "summitMinutes": { "min": 10, "max": 15 },
       "roundTrip": "분화구 둘레 포함 왕복 약 40분",
+      "difficulty": "쉬움",
+      "companions": ["가족", "커플", "혼자", "친구"],
+      "tags": ["분화구", "숲길", "억새"],
+      "rainyOk": false,
+      "rainyNote": "짧지만 흙 계단이라 비 오면 미끄러워요.",
       "seasons": ["가을(억새)", "분화구 안 삼나무 숲은 사계절"],
+      "oneLine": "10분만 오르면 삼나무가 둥글게 둘러선 분화구를 내려다보는 곳",
       "story": "앞에서 보믄 아방이 듬직허게 앉아 있는 것 같다고 '아부(아버지)오름'이라 불렀주.",
       "notes": []
+    },
+    {
+      "id": "geum-oreum",
+      "verify": [
+        { "field": "story", "reason": "\"금/검은 신령스럽다는 뜻\" 풀이는 근거가 약해요. 확인이 필요해요." },
+        { "field": "seasons", "reason": "분화구에 물이 고이는 시기는 비 온 뒤 일시적이에요." },
+        { "field": "summitMinutes", "reason": "주차 위치에 따라 달라요." }
+      ],
+      "name": "금오름",
+      "location": "제주시 한림읍 금악리",
+      "region": "서",
+      "heightM": 428,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "분화구 둘레 포함 왕복 약 1시간",
+      "difficulty": "보통",
+      "companions": ["커플", "친구", "혼자"],
+      "tags": ["노을", "분화구", "습지", "바다 전망"],
+      "rainyOk": false,
+      "rainyNote": "포장된 오르막이지만 경사가 있고 정상은 바람이 세요.",
+      "seasons": ["사계절", "비 온 뒤 분화구 물웅덩이"],
+      "oneLine": "정상 분화구에 물이 고이는 날이 있어 거울처럼 하늘을 비추는 서쪽 오름",
+      "story": "옛말로 '금'이나 '검'은 신령스럽다는 뜻이라, 할망이 아끼는 오름이었주.",
+      "notes": []
+    },
+    {
+      "id": "gunsan-oreum",
+      "verify": [
+        { "field": "story", "reason": "\"군사 막사\" 유래는 확실하지 않아요. 확인이 필요해요." },
+        { "field": "summitMinutes", "reason": "진입로·주차장 위치에 따라 달라요." }
+      ],
+      "name": "군산오름",
+      "location": "서귀포시 안덕면 창천리",
+      "region": "남",
+      "heightM": 335,
+      "heightApprox": true,
+      "summitMinutes": { "min": 10, "max": 20 },
+      "roundTrip": "왕복 약 30~40분",
+      "difficulty": "쉬움",
+      "companions": ["커플", "가족", "친구"],
+      "tags": ["일출", "바다 전망", "한라산 전망"],
+      "rainyOk": false,
+      "rainyNote": "정상 근처까지 길이 좁고 가팔라서 비 오면 운전도 조심해야 해요.",
+      "seasons": ["사계절", "맑은 날 일출"],
+      "oneLine": "짧게 올라 남쪽 바다와 한라산을 한 번에 보는 서귀포의 전망대",
+      "story": "생긴 게 군사들 막사를 쳐 놓은 것 같다고 '군산'이라 했주.",
+      "notes": []
+    },
+    {
+      "id": "sangumburi",
+      "verify": [
+        { "field": "입장 정보", "reason": "입장료·운영 시간·휴무일 확인이 필요해요." },
+        { "field": "heightM", "reason": "분화구 바닥과 정상 기준에 따라 높이가 다르게 적혀요." }
+      ],
+      "name": "산굼부리",
+      "location": "제주시 조천읍 교래리",
+      "region": "중산간",
+      "heightM": 437,
+      "heightApprox": true,
+      "summitMinutes": { "min": 10, "max": 20 },
+      "roundTrip": "왕복 약 40분",
+      "difficulty": "쉬움",
+      "companions": ["가족", "커플", "혼자", "친구"],
+      "tags": ["억새", "분화구", "평지 산책"],
+      "rainyOk": true,
+      "rainyNote": "길이 넓고 완만해서 약한 비면 우산 쓰고 걸을 만해요.",
+      "seasons": ["가을(10~11월 억새)"],
+      "oneLine": "거의 평지를 걸어 커다란 분화구를 보는, 부모님과 가기 좋은 억새 명소",
+      "story": "'굼부리'는 제주말로 분화구란 뜻이여. 땅이 움푹 꺼진 데를 그리 불렀주.",
+      "notes": [
+        { "type": "할망 당부", "text": "여긴 들어갈 때 입장료를 받는 곳이여. 시간이랑 요금은 미리 알아보라이." }
+      ]
+    },
+    {
+      "id": "geomun-oreum",
+      "verify": [
+        { "field": "입장 정보", "reason": "사전 예약·탐방 시간·휴무 요일·코스별 시간 확인이 필요해요." },
+        { "field": "summitMinutes", "reason": "코스에 따라 40분~3시간 넘게 걸려요." }
+      ],
+      "name": "거문오름",
+      "location": "제주시 조천읍 선흘리",
+      "region": "중산간",
+      "heightM": 456,
+      "heightApprox": true,
+      "summitMinutes": { "min": 40, "max": 60 },
+      "roundTrip": "코스에 따라 약 1시간 30분~3시간 30분",
+      "difficulty": "보통",
+      "companions": ["가족", "친구", "혼자"],
+      "tags": ["숲길", "분화구", "세계자연유산"],
+      "rainyOk": false,
+      "rainyNote": "숲속 흙길이 오래 이어져서 비 오면 미끄럽고, 날씨에 따라 탐방이 막히기도 해요.",
+      "seasons": ["여름(울창한 숲)", "사계절"],
+      "oneLine": "해설사와 함께 깊은 숲과 용암길을 걷는 세계자연유산 오름",
+      "story": "숲이 하도 짙어서 멀리서 보믄 검게 보인다고 '거문(검은)오름'이라 했주.",
+      "notes": [
+        { "type": "할망 당부", "text": "여긴 아무 때나 못 들어가. 미리 예약허고 정해진 시간에 해설사 따라 걷는 데라, 가기 전에 꼭 확인허라이." }
+      ]
+    },
+    {
+      "id": "mulyeongari-oreum",
+      "verify": [
+        { "field": "summitMinutes", "reason": "자료마다 30~50분으로 달라요." },
+        { "field": "notes", "reason": "습지 보호 구역이라 출입 규칙이 바뀔 수 있어요." }
+      ],
+      "name": "물영아리오름",
+      "location": "서귀포시 남원읍 수망리",
+      "region": "남",
+      "heightM": 508,
+      "heightApprox": true,
+      "summitMinutes": { "min": 30, "max": 40 },
+      "roundTrip": "왕복 약 1시간 30분",
+      "difficulty": "어려움",
+      "companions": ["혼자", "친구"],
+      "tags": ["습지", "숲길", "분화구"],
+      "rainyOk": false,
+      "rainyNote": "끝없는 나무 계단이라 비 오면 미끄럽고 숨이 차요.",
+      "seasons": ["여름(습지에 물 찰 때)", "사계절 숲"],
+      "oneLine": "긴 계단 끝에 분화구 습지가 숨어 있는, 람사르 습지로 지정된 오름",
+      "story": "꼭대기 굼부리에 물이 고여 있다고 '물영아리'라 불렀주.",
+      "notes": []
+    },
+    {
+      "id": "songaksan",
+      "verify": [
+        { "field": "notes", "reason": "정상 출입 제한 여부가 바뀌어요. 둘레길만 열려 있을 수 있어요." },
+        { "field": "heightM", "reason": "정상까지 거의 평지라 \"오르는 시간\"이 짧고 자료마다 달라요." }
+      ],
+      "name": "송악산",
+      "location": "서귀포시 대정읍 상모리",
+      "region": "남",
+      "heightM": 104,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "둘레길 한 바퀴 약 1시간~1시간 30분",
+      "difficulty": "쉬움",
+      "companions": ["가족", "커플", "친구", "혼자"],
+      "tags": ["바다 전망", "노을", "해안 절벽"],
+      "rainyOk": false,
+      "rainyNote": "바닷가 절벽길이라 비바람이 치면 위험해요.",
+      "seasons": ["사계절", "맑은 날 마라도·가파도 전망"],
+      "oneLine": "해안 절벽 둘레길을 따라 산방산과 마라도를 바라보는 남쪽 끝 오름",
+      "story": "파도가 절벽에 부딪혀 운다고 '절울이'라고도 불렀주.",
+      "notes": [
+        { "type": "할망 당부", "text": "정상 쪽은 쉬라고 막아 둔 때가 있어. 둘레길로 걸으라이." }
+      ]
+    },
+    {
+      "id": "udobong",
+      "verify": [
+        { "field": "입장 정보", "reason": "배편 시간·우도 차량 반입 규칙은 시기마다 달라요." },
+        { "field": "summitMinutes", "reason": "자료마다 20~40분으로 달라요." }
+      ],
+      "name": "우도봉",
+      "location": "제주시 우도면 연평리",
+      "region": "동",
+      "heightM": 132,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "왕복 약 1시간",
+      "difficulty": "쉬움",
+      "companions": ["커플", "친구", "가족"],
+      "tags": ["바다 전망", "등대", "초원"],
+      "rainyOk": false,
+      "rainyNote": "배를 타고 들어가야 해서 비바람이 치면 배가 안 뜨기도 해요.",
+      "seasons": ["봄~가을"],
+      "oneLine": "배 타고 건너간 우도에서 초록 언덕과 성산일출봉을 마주 보는 곳",
+      "story": "섬이 소가 누운 모양이라 '우도', 그 머리 쪽이라 '쇠머리오름'이라고도 했주.",
+      "notes": [
+        { "type": "할망 당부", "text": "우도는 배 시간에 맞춰 다녀야 헌다. 마지막 배 놓치지 말라이." }
+      ]
+    },
+    {
+      "id": "jimibong",
+      "verify": [
+        { "field": "summitMinutes", "reason": "자료마다 20~40분으로 달라요." },
+        { "field": "difficulty", "reason": "짧지만 가팔라서 \"어려움\"으로 적었어요. 기준에 따라 \"보통\"일 수 있어요." }
+      ],
+      "name": "지미봉",
+      "location": "제주시 구좌읍 종달리",
+      "region": "동",
+      "heightM": 166,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "왕복 약 50분",
+      "difficulty": "어려움",
+      "companions": ["혼자", "친구"],
+      "tags": ["일출", "바다 전망", "우도 전망"],
+      "rainyOk": false,
+      "rainyNote": "낮아도 경사가 매우 가팔라서 비 오면 위험해요.",
+      "seasons": ["사계절", "맑은 날 일출"],
+      "oneLine": "짧고 가파르게 올라 우도와 성산일출봉을 한 화면에 담는 동쪽 끝 오름",
+      "story": "제주 섬의 꼬리 끝에 있다고 '땅끝 지(地), 꼬리 미(尾)', 지미봉이라 했주.",
+      "notes": []
+    },
+    {
+      "id": "jeoji-oreum",
+      "verify": [
+        { "field": "story", "reason": "\"닥모루 → 저지\" 어원은 확인이 필요해요." },
+        { "field": "roundTrip", "reason": "둘레길·분화구 코스에 따라 시간이 달라요." }
+      ],
+      "name": "저지오름",
+      "location": "제주시 한경면 저지리",
+      "region": "서",
+      "heightM": 239,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "둘레길·분화구 포함 약 1시간",
+      "difficulty": "쉬움",
+      "companions": ["혼자", "가족", "커플"],
+      "tags": ["숲길", "분화구", "그늘길"],
+      "rainyOk": false,
+      "rainyNote": "숲이 비를 조금 막아 주지만 흙길이 미끄러워요. 약한 비면 둘레길만 걸어요.",
+      "seasons": ["여름(그늘진 숲)", "사계절"],
+      "oneLine": "나무가 빽빽한 그늘길로 오르는, 한여름에도 걷기 좋은 숲 오름",
+      "story": "옛날 이 동네에 닥나무가 많아 '닥모루'라 불렀는디, 그게 '저지'가 됐주.",
+      "notes": []
+    },
+    {
+      "id": "nokkome-oreum",
+      "verify": [
+        { "field": "heightM", "reason": "큰노꼬메(약 834m)와 족은노꼬메(약 774m)가 따로 있어요. 어느 쪽인지 확인이 필요해요." },
+        { "field": "summitMinutes", "reason": "큰노꼬메 기준이라 코스에 따라 달라요." },
+        { "field": "story", "reason": "\"할망 무릎\" 풀이는 지어낸 비유예요. 사실이 아니에요." }
+      ],
+      "name": "노꼬메오름",
+      "location": "제주시 애월읍 유수암리",
+      "region": "중산간",
+      "heightM": 833,
+      "heightApprox": true,
+      "summitMinutes": { "min": 60, "max": 90 },
+      "roundTrip": "왕복 약 2시간~2시간 30분",
+      "difficulty": "어려움",
+      "companions": ["혼자", "친구"],
+      "tags": ["숲길", "한라산 전망", "노을"],
+      "rainyOk": false,
+      "rainyNote": "높고 길이 길어서 비 오면 안개가 끼고 미끄러워요.",
+      "seasons": ["가을(단풍·억새)", "겨울(눈 덮인 한라산 전망)"],
+      "oneLine": "제법 오래 올라야 하지만 정상에서 한라산과 서쪽 바다를 다 보는 큰 오름",
+      "story": "이 할망 무릎쯤 오는 높은 오름이라, 다리 튼튼한 사람만 오라이.",
+      "notes": []
+    },
+    {
+      "id": "baekyagi-oreum",
+      "verify": [
+        { "field": "summitMinutes", "reason": "자료마다 15~30분으로 달라요." },
+        { "field": "story", "reason": "\"약초 백 가지\" 유래는 여러 설 중 하나예요." }
+      ],
+      "name": "백약이오름",
+      "location": "서귀포시 표선면 성읍리",
+      "region": "동",
+      "heightM": 357,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "분화구 둘레 포함 왕복 약 1시간",
+      "difficulty": "보통",
+      "companions": ["커플", "친구", "혼자"],
+      "tags": ["분화구", "노을", "오름 군락 전망"],
+      "rainyOk": false,
+      "rainyNote": "나무 계단과 풀길이라 비 오면 미끄러워요.",
+      "seasons": ["봄~가을", "맑은 날 노을"],
+      "oneLine": "둥근 분화구 둘레를 걸으며 동쪽 오름들을 빙 둘러보는 곳",
+      "story": "약초가 백 가지나 난다고 '백약이'라 불렀주.",
+      "notes": []
+    },
+    {
+      "id": "nopeun-oreum",
+      "verify": [
+        { "field": "name", "reason": "\"높은오름\"은 제주에 여러 곳 있어요. 구좌 송당리 것이 맞는지 위치 확인이 필요해요." },
+        { "field": "summitMinutes", "reason": "자료마다 달라요." }
+      ],
+      "name": "높은오름",
+      "location": "제주시 구좌읍 송당리",
+      "region": "동",
+      "heightM": 405,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "왕복 약 1시간",
+      "difficulty": "어려움",
+      "companions": ["혼자", "친구"],
+      "tags": ["일출", "오름 군락 전망", "조용한 길"],
+      "rainyOk": false,
+      "rainyNote": "가파른 흙길이라 비 오면 오르기 힘들어요.",
+      "seasons": ["사계절", "맑은 날 일출"],
+      "oneLine": "사람이 적고 가파르지만 동쪽 오름 군락을 가장 높게 내려다보는 곳",
+      "story": "송당 오름 식구들 중에 키가 제일 크다고 그냥 '높은오름'이라 불렀주.",
+      "notes": []
+    },
+    {
+      "id": "yeongjusan",
+      "verify": [
+        { "field": "story", "reason": "이름 유래는 여러 설이 있어요. 확인이 필요해요." },
+        { "field": "summitMinutes", "reason": "계단 구간 기준이라 자료마다 달라요." }
+      ],
+      "name": "영주산",
+      "location": "서귀포시 표선면 성읍리",
+      "region": "동",
+      "heightM": 326,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "왕복 약 1시간",
+      "difficulty": "보통",
+      "companions": ["커플", "혼자", "친구"],
+      "tags": ["계단길", "들판 전망", "성읍마을 전망"],
+      "rainyOk": false,
+      "rainyNote": "긴 나무 계단이 비에 젖으면 미끄러워요.",
+      "seasons": ["봄~가을"],
+      "oneLine": "하늘로 이어지는 듯한 나무 계단을 올라 성읍민속마을을 내려다보는 곳",
+      "story": "신선이 산다는 '영주산' 이름을 빌려 왔주. 그만큼 곱다는 말이여.",
+      "notes": []
+    },
+    {
+      "id": "gogeunsan",
+      "verify": [
+        { "field": "story", "reason": "\"할망이 앉아 쉬던 곳\"은 지어낸 비유예요. 사실이 아니에요." },
+        { "field": "summitMinutes", "reason": "코스에 따라 달라요." }
+      ],
+      "name": "고근산",
+      "location": "서귀포시 서호동",
+      "region": "남",
+      "heightM": 396,
+      "heightApprox": true,
+      "summitMinutes": { "min": 20, "max": 30 },
+      "roundTrip": "분화구 둘레 포함 왕복 약 1시간",
+      "difficulty": "보통",
+      "companions": ["가족", "혼자", "커플"],
+      "tags": ["바다 전망", "한라산 전망", "숲길"],
+      "rainyOk": false,
+      "rainyNote": "숲속 계단길이 비에 젖으면 미끄러워요.",
+      "seasons": ["사계절"],
+      "oneLine": "서귀포 시내 가까이서 범섬 바다와 한라산을 함께 보는 동네 오름",
+      "story": "서귀포 바다를 지켜보는 자리라, 할망이 앉아 쉬던 데주.",
+      "notes": []
+    },
+    {
+      "id": "suwolbong",
+      "verify": [
+        { "field": "summitMinutes", "reason": "주차 위치에 따라 5~15분으로 달라요." },
+        { "field": "story", "reason": "수월·녹고 남매 전설은 판본마다 내용이 달라요." }
+      ],
+      "name": "수월봉",
+      "location": "제주시 한경면 고산리",
+      "region": "서",
+      "heightM": 77,
+      "heightApprox": true,
+      "summitMinutes": { "min": 5, "max": 10 },
+      "roundTrip": "정상과 해안 지질 길 포함 약 40분",
+      "difficulty": "쉬움",
+      "companions": ["가족", "커플", "혼자", "친구"],
+      "tags": ["노을", "바다 전망", "해안 절벽", "지질공원"],
+      "rainyOk": true,
+      "rainyNote": "정상까지 짧고 길이 넓어서 약한 비면 잠깐 들를 만해요. 바람은 세요.",
+      "seasons": ["사계절", "맑은 날 노을"],
+      "oneLine": "제주 서쪽 끝에서 바다로 지는 해를 보는, 화산재 절벽이 멋진 노을 명소",
+      "story": "약초 캐던 수월이랑 녹고 남매 이야기가 서린 데라, 절벽에서 떨어지는 물을 '녹고의 눈물'이라 했주.",
+      "notes": []
+    },
+    {
+      "id": "dodubong",
+      "verify": [
+        { "field": "story", "reason": "\"섬의 머리\"라는 이름 풀이는 확인이 필요해요." },
+        { "field": "summitMinutes", "reason": "자료마다 10~20분으로 달라요." }
+      ],
+      "name": "도두봉",
+      "location": "제주시 도두일동",
+      "region": "북",
+      "heightM": 65,
+      "heightApprox": true,
+      "summitMinutes": { "min": 10, "max": 15 },
+      "roundTrip": "왕복 약 30분",
+      "difficulty": "쉬움",
+      "companions": ["가족", "커플", "혼자", "친구"],
+      "tags": ["바다 전망", "노을", "비행기 전망"],
+      "rainyOk": true,
+      "rainyNote": "짧은 데크·계단길이라 약한 비면 우산 쓰고 다녀올 만해요.",
+      "seasons": ["사계절", "맑은 날 노을"],
+      "oneLine": "공항 가까이 10분 산책으로 바다와 뜨고 내리는 비행기를 보는 곳",
+      "story": "섬의 머리 쪽에 툭 튀어나와 있다고 '도두'라 했주. 마지막 날 공항 가기 전에 들르라이.",
+      "notes": []
+    },
+    {
+      "id": "sarabong",
+      "verify": [
+        { "field": "summitMinutes", "reason": "코스에 따라 15~25분으로 달라요." },
+        { "field": "story", "reason": "\"사봉낙조\" 표현의 출처 확인이 필요해요." }
+      ],
+      "name": "사라봉",
+      "location": "제주시 건입동",
+      "region": "북",
+      "heightM": 148,
+      "heightApprox": true,
+      "summitMinutes": { "min": 15, "max": 20 },
+      "roundTrip": "왕복 약 40분",
+      "difficulty": "쉬움",
+      "companions": ["가족", "커플", "혼자"],
+      "tags": ["노을", "바다 전망", "도심 산책"],
+      "rainyOk": true,
+      "rainyNote": "포장된 산책로라 약한 비면 걸을 만해요.",
+      "seasons": ["사계절", "맑은 날 노을"],
+      "oneLine": "제주 시내에서 가볍게 올라 바다로 지는 해를 보는 노을 산책길",
+      "story": "여기서 보는 노을을 '사봉낙조'라 해서 옛날부터 제주에서 손꼽는 경치였주.",
+      "notes": []
+    },
+    {
+      "id": "eoseungsaengak",
+      "verify": [
+        { "field": "입장 정보", "reason": "한라산 탐방 통제와 겨울철 장비 규정은 날씨에 따라 바뀌어요." },
+        { "field": "heightM", "reason": "해발고도(약 1169m) 기준이고, 오르는 높이는 약 130m예요." }
+      ],
+      "name": "어승생악",
+      "location": "제주시 해안동 (한라산 어리목)",
+      "region": "중산간",
+      "heightM": 1169,
+      "heightApprox": true,
+      "summitMinutes": { "min": 30, "max": 40 },
+      "roundTrip": "왕복 약 1시간~1시간 30분",
+      "difficulty": "보통",
+      "companions": ["가족", "커플", "친구", "혼자"],
+      "tags": ["한라산 전망", "숲길", "구름 위 전망"],
+      "rainyOk": false,
+      "rainyNote": "한라산 쪽이라 날씨가 빨리 바뀌고, 궂은 날엔 탐방이 막힐 수 있어요.",
+      "seasons": ["가을(단풍)", "겨울(눈꽃)"],
+      "oneLine": "한라산 어리목에서 짧게 올라 구름 아래 제주 북쪽을 내려다보는 곳",
+      "story": "임금이 탈 만한 좋은 말이 여기서 났다고 '어승생'이라 했주.",
+      "notes": [
+        { "type": "할망 당부", "text": "한라산 자락이라 겨울엔 눈이 많이 와. 아이젠 챙기고, 통제되는지 먼저 알아보라이." }
+      ]
     }
   ]
 }</script>
@@ -563,7 +1084,9 @@
   const height = o => `${o.heightApprox ? '약 ' : ''}${o.heightM}m`;
   const town = o => (o.location.split(' ')[1] || o.location).replace(/[읍면동리]$/, '');
   const hasPos = o => !!POS[o.id];
-  const dist = o => hasPos(o) ? Math.hypot(POS[o.id][0] - HOME[0], POS[o.id][1] - HOME[1]) : 9999;
+  // 지도에 점을 안 찍은 오름은 지역(동·서·남·북·중산간)으로만 숙소(서쪽 애월)와의 거리를 어림합니다
+  const REGION_FAR = { '서': [95, 1, '조금 멀어요'], '북': [110, 1, '조금 멀어요'], '중산간': [140, 1, '조금 멀어요'], '남': [200, 2, '멀어요 · 섬 남쪽'], '동': [250, 2, '섬 동쪽 · 멀어요'] };
+  const dist = o => hasPos(o) ? Math.hypot(POS[o.id][0] - HOME[0], POS[o.id][1] - HOME[1]) : (REGION_FAR[o.region] || [300])[0];
   const color = o => PALETTE[OREUMS.indexOf(o) % PALETTE.length];
   const has = (o, word) => o.seasons.some(s => s.includes(word));
   // 오름 실루엣: 높이·분화구 여부에 따라 모양이 조금씩 달라요 (사진 대신)
@@ -582,7 +1105,10 @@
 
   // 숙소에서 얼마나 먼지: 데이터에 이동 시간이 없어서, 지도 위 대략 위치로 세 단계만 말합니다 (분은 지어내지 않음)
   function far(o) {
-    if (!hasPos(o)) return { level: 2, text: '위치 확인 중', long: '지도 위치를 아직 몰라요' };
+    if (!hasPos(o)) {
+      const r = REGION_FAR[o.region]; if (!r) return { level: 2, text: '위치 확인 중', long: '지도 위치를 아직 몰라요' };
+      return { level: r[1], text: r[2], long: `지역(${o.region}) 기준으로 어림하면 숙소에서 ${r[2].replace(' · ', ' ')}` };
+    }
     if (dist(o) < 80) return { level: 0, text: '숙소 근처', long: '숙소 근처예요' };
     if (POS[o.id][0] > 200) return { level: 2, text: '섬 동쪽 · 멀어요', long: '섬 동쪽이라 숙소에서 멀어요' };
     return { level: 1, text: '조금 멀어요', long: '숙소에서 조금 멀어요' };
@@ -594,13 +1120,38 @@
   const io = o => isIndoor(o) ? '🏠 실내' : '';
 
   // 취향과 안 맞는 정도 (작을수록 잘 맞음). 오름 정보에 있는 것(걷는 시간, 억새·일출 계절)만 반영합니다.
-  function prefMiss(o) {
-    const p = state.prefs; let n = 0;
-    if (p.walk === 'short' && o.summitMinutes.max > 15) n += 2;
-    if (p.walk === 'mid' && o.summitMinutes.max > 30) n += 2;
-    if (p.view === 'reed' && !has(o, '억새')) n += 1;
-    if (p.view === 'sky' && !(has(o, '일출') || has(o, '노을'))) n += 1;
-    return n;
+  // 규칙 추천: 맞을 때마다 점수를 더합니다. 규칙표는 docs/추천규칙.md와 같아야 해요.
+  const COMP_MAP = { solo: '혼자', couple: '커플', kids: '가족', parents: '가족', friends: '친구' };
+  const VIEW_TAGS = { reed: ['억새'], sky: ['일출', '노을'], sea: ['바다 전망'], forest: ['숲길', '분화구'] };
+  const VIEW_WHY = { reed: '억새를 볼 수 있어요', sky: '일출·노을을 볼 수 있어요', sea: '바다 전망이 좋아요', forest: '숲길·분화구를 걸어요' };
+  function scoreOreum(o) {
+    const p = state.prefs, mx = o.summitMinutes.max, tags = o.tags || [], parts = [];
+    let total = 0, viewHit = false;
+    const add = (pts, why) => { total += pts; parts.push(why); };
+    // 동행 +3
+    if (state.companion && (o.companions || []).includes(COMP_MAP[state.companion])) add(3, `${COMP[state.companion].who} 가기 좋아요`);
+    // 체력 +3 (조금 넘으면 +1)
+    if (p.walk === 'short') { if (mx <= 15) add(3, `정상까지 ${range(o)}이라 가볍게 걸어요`); else if (mx <= 20) add(1, `정상까지 ${range(o)}이라 부담이 적어요`); }
+    if (p.walk === 'mid') { if (mx <= 30) add(3, `정상까지 ${range(o)}으로 적당히 걸어요`); else if (mx <= 40) add(1, `정상까지 ${range(o)}으로 조금 길지만 괜찮아요`); }
+    if (p.walk === 'long') { if (mx >= 30) add(3, `정상까지 ${range(o)}이라 걷는 맛이 있어요`); else add(1, '짧아서 부담은 없어요'); }
+    // 시간 +2 (하루 종일은 짧은 곳도 +1)
+    if (p.time === 'short' && mx <= 20) add(2, '1~2시간이면 다녀와요');
+    if (p.time === 'half' && mx <= 40) add(2, '반나절 안에 다녀올 수 있어요');
+    if (p.time === 'full') { if (mx >= 30) add(2, '하루 일정으로 넉넉히 즐겨요'); else add(1, '하루 중 잠깐 들르기 좋아요'); }
+    // 풍경 +3
+    if (p.view && (VIEW_TAGS[p.view] || []).some(t => tags.includes(t))) { add(3, VIEW_WHY[p.view]); viewHit = true; }
+    // 오늘 비 올 때만 +2
+    if (state.scene === 'rain' && o.rainyOk === true) add(2, '비 와도 걸을 만해요');
+    return { total, parts, viewHit };
+  }
+  const MAX_SCORE = () => 3 + 3 + 2 + 3 + (state.scene === 'rain' ? 2 : 0);
+  const answered = () => !!(state.prefs.walk && state.prefs.time && state.prefs.view);
+  // 홈 추천에서 쓰는 값: 점수가 높을수록 앞 (취향을 다 답했을 때만)
+  const prefMiss = o => answered() ? -scoreOreum(o).total : 0;
+  function pickTop3() {
+    return OREUMS.filter(o => !state.visited.has(o.id)).map(o => ({ o, s: scoreOreum(o) }))
+      .sort((a, b) => (b.s.total - a.s.total) || (b.s.viewHit - a.s.viewHit) || (dist(a.o) - dist(b.o)) || a.o.name.localeCompare(b.o.name, 'ko'))
+      .slice(0, 3);
   }
 
   // 지금 장면에 맞는 추천: 큰 카드 1 + 다른 곳 2 (일정에 넣은 곳·가 본 곳은 뺌)
@@ -627,7 +1178,7 @@
     if (now && !(opts && opts.replace)) state.history.push({ name: now.id.slice(2), id: state.current });
     if (id) state.current = id;
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
-    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart, prefs: renderPrefs })[name]();
+    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart, prefs: renderPrefs, result: renderResult })[name]();
     const sc = $('#s-' + name + ' .scroll'); if (sc) sc.scrollTop = 0;
   }
   function back() {
@@ -704,10 +1255,30 @@
   $('#pfSkip').addEventListener('click', () => { back(); toast('괜찮아요, 나중에 언제든 알려 주세요.'); });
   $('#pfNext').addEventListener('click', () => {
     if (state.pfStep < PF.length - 1) { state.pfStep++; renderPrefs(); return; }
-    const v = state.prefs.view, noData = v === 'sea' || v === 'forest';
-    state.history = []; go('home', null, { replace: true });
-    toast(noData ? `취향대로 골랐어요. ${v === 'sea' ? '바다 전망' : '숲길'}은 오름 정보에 아직 없어서 걷는 시간만 맞췄어요.` : '취향대로 다시 골랐어요.');
+    state.history = []; go('result', null, { replace: true });
   });
+  // 추천 결과: 점수 높은 3곳 + 고른 답에 맞춘 이유 한 줄
+  function renderResult() {
+    document.querySelectorAll('.clk').forEach(x => x.textContent = SCENES[state.scene].clock);
+    const top = pickTop3(), mx = MAX_SCORE(), p = state.prefs;
+    const TIME_LABEL = { short: '1~2시간', half: '반나절', full: '하루 종일' };
+    const ans = [COMP[state.companion].label.replace(/와$|과$/, ''), PF_LABEL[p.walk], TIME_LABEL[p.time], PF_LABEL[p.view]].filter(Boolean).join(' · ');
+    $('#resSay').textContent = `고른 답(${ans})에 맞춰, 점수가 높은 순서로 골랐어요.`;
+    $('#resList').innerHTML = top.map(({ o, s }, i) => {
+      let why = s.parts.length ? s.parts.join(' · ') : '고른 답과 딱 맞는 곳이 없어서 가까운 순으로 골랐어요';
+      if (s.parts.length && !s.viewHit) why += ' · 원하는 풍경과는 조금 달라요';
+      return `<article class="card rcard">
+        <button class="ph" style="${art(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>
+        <div class="bd">
+          <div class="head-row"><h4>${esc(o.name)}</h4><span class="score" aria-label="맞춤 점수 ${mx}점 만점에 ${s.total}점">맞춤 ${s.total}/${mx}점</span></div>
+          <p>정상까지 ${range(o)} · ${esc(o.oneLine || '')}</p>
+          <p class="why"><b>왜 추천했냐면요</b> ${esc(why)}</p>
+          <div class="acts"><button class="btn secondary" data-open="${o.id}">자세히 볼래요</button></div>
+        </div></article>`;
+    }).join('') || `<div class="nodata"><p class="empty">추천할 오름이 없어요. 가 본 곳을 다시 추천에 넣어 볼까요?</p><button class="btn secondary" data-go="discover">발견에서 볼래요</button></div>`;
+  }
+  $('#resAgain').addEventListener('click', () => { state.pfStep = 0; go('prefs'); });
+  $('#resHome').addEventListener('click', () => { state.history = []; go('home', null, { replace: true }); });
   $('#prefsLink').addEventListener('click', () => { state.pfStep = 0; go('prefs'); });
 
   // ---------- 2. 홈 ----------
@@ -929,6 +1500,13 @@
     });
   }
 
+  // 이름 유래 이야기: 데이터에서 "사실이 아니에요"로 표시한 건 숨기고, 확인이 필요한 건 그렇다고 알려 줍니다
+  function storyBlock(o) {
+    const sv = (o.verify || []).filter(v => v.field === 'story');
+    if (!o.story || sv.some(v => v.reason.includes('사실이 아니에요'))) return '';
+    return `<div class="story"><span>설문대할망이 들려주는 이야기${sv.length ? ' · 확인 필요' : ''}</span><p>“${esc(o.story)}”</p></div>`;
+  }
+
   // ---------- 5. 장소 상세 ----------
   function renderDetail() {
     const o = byId[state.current], c = COMP[state.companion || 'couple'];
@@ -949,7 +1527,7 @@
         <div class="fact wide"><span>좋은 때</span><b style="font-size:14px">${o.seasons.map(esc).join(' · ')}</b></div>
         <div class="fact wide"><span>위치</span><b style="font-size:14px">${esc(o.location)}</b></div>
       </div>
-      <div class="story"><span>설문대할망이 들려주는 이야기</span><p>“${esc(o.story)}”</p></div>
+      ${storyBlock(o)}
       ${o.notes.map(n => `<div class="note"><b>${esc(n.type)}</b> ${esc(n.text)}</div>`).join('')}
       <div class="check">✓ 협찬 아니에요 · 높이와 걷는 시간은 자료마다 조금씩 달라요. 가기 전에 공식 안내로 한 번 더 확인하세요.</div>
       <button class="btn ${state.visited.has(o.id) ? 'secondary' : 'quiet'} block" style="margin-bottom:16px" id="dVisit">${state.visited.has(o.id) ? '다시 볼래요' : '가 봤어요'}</button>`;

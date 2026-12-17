@@ -111,6 +111,8 @@
   .meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--muted); align-items: center; }
   .meta b { color: var(--ink); }
   .reason { font-size: 14px; margin: 8px 0 0; color: var(--ink); }
+  .ai-title { margin: 4px 0 2px; font-size: 14px; color: var(--sea); }
+  .ai-tip { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #fff7e6; font-size: 13px; }
   .more { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 8px; font-size: 14px; font-weight: 800; color: var(--sea-ink); }
   .alts-h { font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
   .alts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1074,6 +1076,14 @@
 - "10분만 오르면 삼나무가 둥글게 서 있어요. 쉬엄쉬엄 가도 괜찮아요."
 - "억새는 없어서 조금 달라요. 그래도 공항에서 가까워서 첫날 가볍게 걷기 좋아요."
 
+## 동행별 규칙 (`preferences.companion`에 따라, 먼저 말할 것이 다릅니다)
+`title`, `reason`, `tip`에서 아래 "먼저 말할 것"을 가장 앞에 둡니다. 모든 말은 요청 데이터(`difficulty`, `tags`, `oneLine`, `rainyOk`, `summitMinutes`)에서만 끌어옵니다.
+- **가족** (`kids`, `parents`): 안전과 쉬는 곳, 아이나 어른이 힘들지 않은지를 먼저 말합니다. 난이도(`difficulty`)가 쉬움이거나 `평지 산책` 태그가 있으면 그 점을 앞세웁니다. 걷는 시간이 길면 힘들 수 있다고 솔직히 말합니다. 쉬는 곳이 어디 있는지는 데이터에 없으니 "쉬엄쉬엄 걸어요"처럼 걷는 방식으로만 권합니다.
+- **커플** (`couple`): 노을, 사진 찍기 좋은 곳, 분위기를 먼저 말합니다. `노을`, `일출`, `바다 전망`, `분화구` 같은 `tags`와 `oneLine`의 풍경을 씁니다.
+- **혼자** (`solo`): 조용히 걷기 좋은 점과 안전 팁을 먼저 말합니다. 안전 팁은 장소 정보가 아니라 일반적인 조언("해가 지기 전에 내려오는 일정으로 잡아요", "물을 챙겨요")만 씁니다. 길 상태나 사람 수는 데이터에 없으면 말하지 않습니다.
+- **친구** (`friends`): 같이 즐길 거리를 먼저 말하고(`tags`의 억새, 노을, 분화구 등), 근처 먹을 곳을 이어서 말합니다. 단 먹을 곳은 데이터에 없으니 식당, 카페 이름은 절대 쓰지 않습니다. 대신 `tip`에 "근처 먹을 곳은 지도 앱에서 찾아보세요" 정도로만 안내합니다.
+- `companion`이 없거나 이 넷에 맞지 않으면 이 규칙은 쓰지 않습니다.
+
 ## 추천 이유 예시 (입력: 부모님과 · 가볍게 · 반나절 · 억새, 오름: 산굼부리)
 **좋은 예** — 이렇게 씁니다.
 - title: "평지 억새 산책, 산굼부리"
@@ -1426,7 +1436,8 @@
       if (seen.has(r.id)) throw new Error('같은 오름이 겹쳤어요');
       if (typeof r.reason !== 'string' || !r.reason.trim()) throw new Error('추천 이유가 없어요');
       seen.add(r.id);
-      return { o: OREUMS.find(x => x.id === r.id), reason: r.reason.trim().slice(0, 200) };
+      const text = (v, n) => typeof v === 'string' ? v.trim().slice(0, n) : '';   // 제목·꿀팁은 없어도 돼요
+      return { o: OREUMS.find(x => x.id === r.id), reason: r.reason.trim().slice(0, 200), title: text(r.title, 60), tip: text(r.tip, 120) };
     });
     if (typeof a.course !== 'string' || !a.course.trim()) throw new Error('코스 설명이 없어요');
     return { recs, course: a.course.trim().slice(0, 600) };
@@ -1457,12 +1468,14 @@
   function renderAiCards() {
     $('#aiCourse').style.display = 'block';
     $('#aiCourse').innerHTML = `<b>코스 설명</b><br>${esc(state.ai.course)}`;
-    $('#resList').innerHTML = state.ai.recs.map(({ o, reason }, i) => `<article class="card rcard">
+    $('#resList').innerHTML = state.ai.recs.map(({ o, reason, title, tip }, i) => `<article class="card rcard">
         <button class="ph" style="${art(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>
         <div class="bd">
           <div class="head-row"><h4>${esc(o.name)}</h4><span class="score">${state.ai.source === 'mock' ? '시험용' : 'AI 추천'}</span></div>
+          ${title ? `<p class="ai-title"><b>${esc(title)}</b></p>` : ''}
           <p>정상까지 ${range(o)} · ${esc(o.oneLine || '')}</p>
           <p class="why"><b>왜 추천했냐면요</b> ${esc(reason)}</p>
+          ${tip ? `<p class="ai-tip"><b>꿀팁</b> ${esc(tip)}</p>` : ''}
           <div class="acts"><button class="btn secondary" data-open="${o.id}">자세히 볼래요</button></div>
         </div></article>`).join('');
   }

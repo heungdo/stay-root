@@ -111,6 +111,8 @@
   .meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--muted); align-items: center; }
   .meta b { color: var(--ink); }
   .reason { font-size: 14px; margin: 8px 0 0; color: var(--ink); }
+  .ai-title { margin: 4px 0 2px; font-size: 14px; color: var(--sea); }
+  .ai-tip { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #fff7e6; font-size: 13px; }
   .more { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 8px; font-size: 14px; font-weight: 800; color: var(--sea-ink); }
   .alts-h { font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
   .alts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -762,7 +764,8 @@
       if (seen.has(r.id)) throw new Error('같은 오름이 겹쳤어요');
       if (typeof r.reason !== 'string' || !r.reason.trim()) throw new Error('추천 이유가 없어요');
       seen.add(r.id);
-      return { o: OREUMS.find(x => x.id === r.id), reason: r.reason.trim().slice(0, 200) };
+      const text = (v, n) => typeof v === 'string' ? v.trim().slice(0, n) : '';   // 제목·꿀팁은 없어도 돼요
+      return { o: OREUMS.find(x => x.id === r.id), reason: r.reason.trim().slice(0, 200), title: text(r.title, 60), tip: text(r.tip, 120) };
     });
     if (typeof a.course !== 'string' || !a.course.trim()) throw new Error('코스 설명이 없어요');
     return { recs, course: a.course.trim().slice(0, 600) };
@@ -793,12 +796,14 @@
   function renderAiCards() {
     $('#aiCourse').style.display = 'block';
     $('#aiCourse').innerHTML = `<b>코스 설명</b><br>${esc(state.ai.course)}`;
-    $('#resList').innerHTML = state.ai.recs.map(({ o, reason }, i) => `<article class="card rcard">
+    $('#resList').innerHTML = state.ai.recs.map(({ o, reason, title, tip }, i) => `<article class="card rcard">
         <button class="ph" style="${art(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>
         <div class="bd">
           <div class="head-row"><h4>${esc(o.name)}</h4><span class="score">${state.ai.source === 'mock' ? '시험용' : 'AI 추천'}</span></div>
+          ${title ? `<p class="ai-title"><b>${esc(title)}</b></p>` : ''}
           <p>정상까지 ${range(o)} · ${esc(o.oneLine || '')}</p>
           <p class="why"><b>왜 추천했냐면요</b> ${esc(reason)}</p>
+          ${tip ? `<p class="ai-tip"><b>꿀팁</b> ${esc(tip)}</p>` : ''}
           <div class="acts"><button class="btn secondary" data-open="${o.id}">자세히 볼래요</button></div>
         </div></article>`).join('');
   }

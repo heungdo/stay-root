@@ -261,26 +261,7 @@
 <div class="app" id="app">
 
   <!-- 1. 첫 실행 · 동반자 선택 -->
-  <!-- 0. 로그인 (시연용: 서버 없이 화면만 넘어가요. 입력값은 저장·전송하지 않아요) -->
-  <section class="screen on sky-morning" id="s-login" aria-label="로그인">
-    <div class="status"><span>14:10</span><span>● ● ●</span></div>
-    <div class="scroll" style="padding:26px 22px 20px;display:flex;flex-direction:column;">
-      <div class="olle" style="margin:6px 0 0;"><div class="av">올레</div><div class="bubble">어서 와요. <b>제주 친구</b> 올레예요.</div></div>
-      <h1 class="hello">로그인하고 시작해요</h1>
-      <form id="loginForm" novalidate>
-        <label class="q" for="lgEmail" style="display:block">이메일</label>
-        <input id="lgEmail" type="email" autocomplete="off" placeholder="name@example.com" style="width:100%;min-height:48px;padding:0 14px;font-size:16px;border:1.5px solid #9bb3b8;border-radius:12px;box-sizing:border-box">
-        <label class="q" for="lgPw" style="display:block">비밀번호</label>
-        <input id="lgPw" type="password" autocomplete="off" placeholder="8자 이상" style="width:100%;min-height:48px;padding:0 14px;font-size:16px;border:1.5px solid #9bb3b8;border-radius:12px;box-sizing:border-box">
-        <p id="lgErr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px;margin:8px 0 0"></p>
-        <button type="submit" class="btn primary block" style="margin-top:8px">로그인</button>
-      </form>
-      <button class="btn block" id="lgGuest" style="margin-top:10px">로그인 없이 둘러보기</button>
-      <p class="hint">시연용 화면이에요. 입력한 내용은 어디에도 저장하거나 보내지 않아요.</p>
-    </div>
-  </section>
-
-  <section class="screen sky-morning" id="s-start" aria-label="첫 실행">
+  <section class="screen on sky-morning" id="s-start" aria-label="첫 실행">
     <noscript><p style="margin:12px 22px;padding:10px 12px;background:#fff1e8;border-radius:12px;font-size:14px">이 화면은 스크립트가 꺼져 있으면 움직이지 않아요. 브라우저에서 스크립트를 켜고 다시 열어 주세요.</p></noscript>
     <div class="status"><span id="startClock">08:00</span><span>● ● ●</span></div>
     <div class="scroll">
@@ -1216,7 +1197,7 @@
     if (now && !(opts && opts.replace)) state.history.push({ name: now.id.slice(2), id: state.current });
     if (id) state.current = id;
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
-    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart, login: () => {}, prefs: renderPrefs, result: renderResult })[name]();
+    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart, prefs: renderPrefs, result: renderResult })[name]();
     const sc = $('#s-' + name + ' .scroll'); if (sc) sc.scrollTop = 0;
   }
   function back() {
@@ -1633,28 +1614,17 @@
     state.history = [];
     go('home', null, { replace: true });
   }));
-  // ---------- 로그인 (시연용) ----------
-  const loginNext = () => go('start', null, { replace: true });
-  $('#loginForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const em = $('#lgEmail').value.trim(), pw = $('#lgPw').value;
-    const err = !/^\S+@\S+\.\S+$/.test(em) ? '이메일 모양이 맞는지 확인해 주세요.' : pw.length < 8 ? '비밀번호는 8자 이상이에요.' : '';
-    $('#lgErr').textContent = err;
-    if (!err) { $('#lgPw').value = ''; loginNext(); }
-  });
-  $('#lgGuest').addEventListener('click', loginNext);
   $('#restart').addEventListener('click', () => {
-    $('#lgErr').textContent = ''; $('#lgEmail').value = ''; $('#lgPw').value = '';
     document.querySelectorAll('#days button').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === '3박 4일'));
     $('[data-scene=last]').hidden = false;
     Object.assign(state, { companion: null, days: '3박 4일', scene: 'arrive', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 });
     document.querySelectorAll('#companions button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x.dataset.scene === 'arrive'));
     $('#startBtn').disabled = true;
-    go('login', null, { replace: true });
+    go('start', null, { replace: true });
   });
 
-  go('login', null, { replace: true });
+  go('start', null, { replace: true });
 })();
 </script>
 </body>

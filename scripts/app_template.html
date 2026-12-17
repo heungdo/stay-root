@@ -166,6 +166,8 @@
   .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
   .card .ph { height: 96px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: flex-start; color: #fff; font-size: 13px; font-weight: 800; border: 0; width: 100%; text-align: left; }
   .card .ph span { background: rgba(20,26,36,.45); padding: 3px 9px; border-radius: 99px; }
+  .card .ph.img { height: auto; aspect-ratio: 4 / 3; }
+  .card .ai-cap { display: block; padding: 3px 12px 0; font-size: 11px; color: var(--muted); text-align: right; }
   .card .bd { padding: 10px 14px 12px; }
   .card h4 { margin: 0; font-size: 17px; }
   .card p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
@@ -542,6 +544,11 @@
   }
   const art = (o, h) => `background: ${hill(o)} bottom/100% 70% no-repeat, linear-gradient(180deg, ${state.scene === 'sunset' ? '#f7b27c, #e9785a' : '#bfe3f2, #9fd0e6'});` + (h ? `height:${h}px;` : '');
 
+  // 결과 카드용 그림: 이미지 파일이 있으면 그 그림을 쓰고(못 불러오면 기본 그림이 뒤에 깔려요), 없으면 기본 그림
+  const cardArt = o => o.image ? art(o).replace('background: ', `background: url('${o.image}') center/cover no-repeat, `) : art(o);
+  const phClass = o => o.image ? 'ph img' : 'ph';
+  const aiCap = o => o.image ? '<span class="ai-cap">AI로 만든 이미지</span>' : '';
+
   // 숙소에서 얼마나 먼지: 데이터에 이동 시간이 없어서, 지도 위 대략 위치로 세 단계만 말합니다 (분은 지어내지 않음)
   function far(o) {
     if (!hasPos(o)) {
@@ -724,7 +731,7 @@
       let why = s.parts.length ? s.parts.join(' · ') : '고른 답과 딱 맞는 곳이 없어서 가까운 순으로 골랐어요';
       if (s.parts.length && !s.viewHit) why += ' · 원하는 풍경과는 조금 달라요';
       return `<article class="card rcard">
-        <button class="ph" style="${art(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>
+        <button class="${phClass(o)}" style="${cardArt(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>${aiCap(o)}
         <div class="bd">
           <div class="head-row"><h4>${esc(o.name)}</h4><span class="score" aria-label="맞춤 점수 ${mx}점 만점에 ${s.total}점">맞춤 ${s.total}/${mx}점</span></div>
           <p>정상까지 ${range(o)} · ${esc(o.oneLine || '')}</p>
@@ -826,7 +833,7 @@
     $('#aiCourse').style.display = 'block';
     $('#aiCourse').innerHTML = `<b>코스 설명</b><br>${esc(state.ai.course)}`;
     $('#resList').innerHTML = state.ai.recs.map(({ o, reason, title, tip }, i) => `<article class="card rcard">
-        <button class="ph" style="${art(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>
+        <button class="${phClass(o)}" style="${cardArt(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>${aiCap(o)}
         <div class="bd">
           <div class="head-row"><h4>${esc(o.name)}</h4><span class="score">${state.ai.source === 'mock' ? '시험용' : 'AI 추천'}</span></div>
           ${title ? `<p class="ai-title"><b>${esc(title)}</b></p>` : ''}

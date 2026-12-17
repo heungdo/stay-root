@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAY ROOT · 노을이 머무는 집 (가상 숙소 홈페이지)</title>
+<style>
+  :root {
+    --basalt: #2A2622; --oak: #7A5A3C; --moss: #5E6B45; --clay: #B8A58C;
+    --plaster: #DDD4C6; --linen: #ECE7DF; --paper: #F7F4EF; --sunset: #B5582F; --muted: #6B6158;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; color: var(--basalt); background: var(--paper); line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+  a { color: inherit; }
+  .demo-bar { background: var(--basalt); color: var(--plaster); font-size: 13px; text-align: center; padding: 7px 14px; }
+  .demo-bar b { color: #fff; }
+
+  nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 4vw, 48px); background: rgba(247,244,239,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--plaster); }
+  nav .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .12em; text-decoration: none; }
+  nav .logo img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+  nav .links { display: flex; gap: 18px; font-size: 14px; }
+  nav .links a { text-decoration: none; color: var(--muted); }
+  nav .links a:hover { color: var(--basalt); }
+  @media (max-width: 640px) { nav .links { display: none; } }
+
+  .hero { position: relative; min-height: 74vh; display: flex; align-items: flex-end; padding: clamp(24px, 6vw, 72px); color: #fff;
+    background: linear-gradient(180deg, #3b3530 0%, #6e4a37 42%, #b5582f 70%, #e0a46a 86%, #2A2622 86.2%, #2A2622 100%); overflow: hidden; }
+  .hero .sun { position: absolute; left: 74%; bottom: 13%; width: min(34vw, 260px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, #f6d29b 0%, #e9a35f 55%, rgba(233,163,95,0) 72%); }
+  .hero .inner { position: relative; max-width: 640px; text-shadow: 0 1px 12px rgba(42,38,34,.55); }
+  .hero .eyebrow { font-size: 13px; letter-spacing: .24em; color: var(--plaster); }
+  .hero h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.15; margin: 8px 0 12px; }
+  .hero p { font-size: clamp(15px, 2vw, 18px); color: var(--linen); margin: 0 0 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 99px; padding: 12px 20px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; min-height: 46px; }
+  .btn.light { background: var(--paper); color: var(--basalt); }
+  .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); }
+  .btn.dark { background: var(--basalt); color: #fff; }
+  .btn.line { background: #fff; color: var(--oak); border: 1px solid var(--oak); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  section { padding: clamp(48px, 8vw, 96px) clamp(16px, 5vw, 64px); }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .kicker { font-size: 12px; letter-spacing: .22em; color: var(--oak); text-transform: uppercase; }
+  h2 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.25; margin: 6px 0 14px; }
+  .lead { font-size: 17px; color: var(--muted); max-width: 680px; }
+
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
+  .principles div { background: #fff; border: 1px solid var(--plaster); border-radius: 16px; padding: 20px; }
+  .principles b { display: block; font-size: 13px; letter-spacing: .14em; color: var(--moss); }
+  .principles h3 { margin: 4px 0 6px; font-size: 19px; }
+  .principles p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .spaces { background: var(--linen); }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 28px; }
+  .space { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--plaster); }
+  .space img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .space div { padding: 14px 16px 18px; }
+  .space h3 { margin: 0 0 4px; font-size: 18px; }
+  .space p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 28px; }
+  .room { border: 1px solid var(--plaster); border-radius: 18px; padding: 24px; background: #fff; }
+  .room h3 { margin: 0; font-size: 22px; }
+  .room .for { color: var(--oak); font-size: 14px; margin: 2px 0 12px; }
+  .room ul { margin: 0 0 14px; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .room .price { font-size: 15px; }
+  .room .price b { font-size: 20px; color: var(--basalt); }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+  .info { background: var(--basalt); color: var(--linen); }
+  .info .kicker { color: var(--clay); }
+  .info .lead { color: var(--plaster); }
+  .info dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 28px; margin: 28px 0 0; }
+  .info dl div { border-top: 1px solid rgba(221,212,198,.25); padding-top: 12px; }
+  .info dt { font-size: 13px; color: var(--clay); }
+  .info dd { margin: 2px 0 0; font-size: 15px; }
+
+  .ask { text-align: center; }
+  .ask .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+
+  footer { padding: 28px clamp(16px, 5vw, 64px) 100px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--plaster); }
+  footer p { margin: 4px 0; max-width: 1080px; margin-inline: auto; }
+
+  /* 챗봇 위젯 */
+  .chat-fab { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px; border: 0; border-radius: 99px; background: var(--basalt); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 10px 30px rgba(42,38,34,.35); min-height: 52px; }
+  .chat-fab .dot { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 50% 60%, #f6d29b 0 30%, #b5582f 31% 100%); }
+  .chat-fab[aria-expanded="true"] { display: none; }
+  .chat-panel { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: min(400px, calc(100vw - 24px)); height: min(680px, calc(100vh - 40px)); border-radius: 20px; overflow: hidden; background: var(--paper); box-shadow: 0 20px 60px rgba(42,38,34,.4); display: none; flex-direction: column; }
+  .chat-panel.open { display: flex; }
+  .chat-panel .bar { display: flex; justify-content: flex-end; background: var(--basalt); padding: 6px 8px 0; }
+  .chat-panel .close { border: 0; background: transparent; color: var(--plaster); font: inherit; font-size: 14px; padding: 6px 10px; cursor: pointer; border-radius: 8px; min-height: 36px; }
+  .chat-panel .close:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .chat-panel iframe { flex: 1; width: 100%; border: 0; }
+  @media (max-width: 520px) { .chat-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; } }
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>가상 숙소 홈페이지</b> · 부트캠프 과제용으로 만든 페이지예요. 실제 예약은 받지 않고, 가격·위치·맛집은 기획용 예시예요.</div>
+
+<nav>
+  <a class="logo" href="#top"><img src="images/stay-root-logo.jpg" alt="">STAY ROOT</a>
+  <div class="links">
+    <a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="eyebrow">JEJU · HALLIM · STAY ROOT</div>
+    <h1>노을이 머무는 집</h1>
+    <p>땅에서 온 재료로 지은 제주 서쪽 바닷가의 독채 두 채. 해 지는 시간에 맞춰 도착하고, 돌과 나무 사이에서 천천히 머무세요.</p>
+    <div class="btns">
+      <button class="btn light" type="button" data-chat="">노을지기에게 물어보기</button>
+      <a class="btn ghost" href="#rooms">객실 보기</a>
+    </div>
+  </div>
+</header>
+
+<section id="concept">
+  <div class="wrap">
+    <div class="kicker">Concept</div>
+    <h2>오래된 돌과 나무, 흙 사이에서<br>사람은 다시 뿌리를 내립니다</h2>
+    <p class="lead">STAY ROOT는 현무암·고재 오크·흙벽처럼 땅에서 온 재료만으로 지은 스테이입니다. 꾸미지 않은 질감과 낮은 빛, 물소리로 머무는 사람의 속도를 늦춥니다.</p>
+    <div class="principles">
+      <div><b>01 · EARTH</b><h3>땅에서 온 재료</h3><p>현무암, 고재 오크, 규조토 흙벽을 가공을 줄여 그대로 씁니다.</p></div>
+      <div><b>02 · TIME</b><h3>시간이 쌓인 질감</h3><p>새것보다 오래된 것. 갈라진 나무와 거친 돌이 시간이 지날수록 깊어집니다.</p></div>
+      <div><b>03 · STILLNESS</b><h3>낮고 고요한 머묾</h3><p>낮은 가구, 간접 조명, 정원으로 열린 창. TV 없이 물소리만 남겼습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="spaces" id="spaces">
+  <div class="wrap">
+    <div class="kicker">Spaces</div>
+    <h2>네 개의 장면</h2>
+    <div class="grid4">
+      <div class="space"><img src="images/mb-1-yard.jpg" alt="현무암 돌담과 이끼 정원"><div><h3>돌담 정원</h3><p>현무암 돌담이 소음을 막고, 이끼와 디딤돌이 걸음을 늦춥니다.</p></div></div>
+      <div class="space"><img src="images/mb-2-living.jpg" alt="흙벽과 낮은 좌식 거실"><div><h3>좌식 거실</h3><p>손으로 바른 흙벽, 통원목 좌탁과 한지 스탠드. 차를 우려 마시는 자리.</p></div></div>
+      <div class="space"><img src="images/mb-3-bedroom.jpg" alt="고재 오크 평상과 리넨 침구"><div><h3>낮은 침실</h3><p>고재 오크 평상 위 무표백 리넨. 가장 어둡고 조용한 공간입니다.</p></div></div>
+      <div class="space"><img src="images/mb-4-bath.jpg" alt="처마 아래 현무암 노천탕"><div><h3>현무암 노천탕</h3><p>처마 아래 반쯤 열린 욕탕. 비 오는 날에도 빗소리와 함께 쓸 수 있어요.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="kicker">Rooms</div>
+    <h2>독채 두 채</h2>
+    <div class="rooms">
+      <div class="room">
+        <h3>돌담채</h3>
+        <div class="for">혼자 또는 커플에게 · 기준 2명, 최대 3명</div>
+        <ul><li>고재 오크 평상형 퀸 침대</li><li>현무암 노천탕 · 좌식 거실</li><li>돌담 정원</li></ul>
+        <div class="price">평일 <b>26만 원</b>부터 · 금·토·성수기 <b>32만 원</b>부터</div>
+      </div>
+      <div class="room">
+        <h3>이끼채</h3>
+        <div class="for">가족·부모님·친구와 · 기준 2명, 최대 4명</div>
+        <ul><li>평상형 퀸 침대 + 요 2채, 작은 다락</li><li>현무암 노천탕 · 좌식 거실</li><li>이끼 정원</li></ul>
+        <div class="price">평일 <b>26만 원</b>부터 · 금·토·성수기 <b>32만 원</b>부터</div>
+      </div>
+    </div>
+    <p class="fine">2명 기준 1박 가격, 1명 추가 시 1박 3만 원. 웰컴 티·노천탕·주차·자전거 대여 포함. 모두 가상 예시 가격이에요.</p>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <div class="kicker">Information</div>
+    <h2>이용 안내</h2>
+    <p class="lead">더 궁금한 점은 오른쪽 아래 노을지기에게 물어보세요.</p>
+    <dl>
+      <div><dt>위치</dt><dd>제주시 한림읍 협재리 일대 (예시 위치) · 제주공항에서 차로 약 50분</dd></div>
+      <div><dt>체크인 · 체크아웃</dt><dd>15:00~21:00 셀프 체크인 · 11:00 체크아웃</dd></div>
+      <div><dt>노을 체크인</dt><dd>예약 때 신청하면 일몰 40분 전에 툇마루에 웰컴 티를 준비해 둬요</dd></div>
+      <div><dt>조식 바구니</dt><dd>제주 귤·보리빵·잼·차, 1명 1만5천 원 (전날 20시까지 신청)</dd></div>
+      <div><dt>주차 · 자전거</dt><dd>독채마다 1대 무료 주차 · 자전거 2대 무료 대여</dd></div>
+      <div><dt>함께 오기</dt><dd>아이 동반 가능 (유아 침구 요청) · 반려동물 불가</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <div class="kicker">AI Concierge</div>
+    <h2>노을지기에게 물어보세요</h2>
+    <p class="lead" style="margin-inline:auto">숙소 이용 방법부터 주변 맛집, 가 볼 만한 곳까지. 노을지기가 고른 곳에는 추천 이유를 함께 적어 드려요.</p>
+    <div class="chips">
+      <button class="btn line" type="button" data-chat="food">주변 맛집 추천받기</button>
+      <button class="btn line" type="button" data-chat="place">가 볼 만한 곳 추천받기</button>
+      <button class="btn dark" type="button" data-chat="">무엇이든 물어보기</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><b>STAY ROOT · 노을이 머무는 집</b> — 제주 콘텐츠 AI 부트캠프 3기 과제용 가상 숙소입니다.</p>
+  <p>맛집은 가상 가게이고, 가 볼 곳은 실제 장소지만 거리·운영 시간·요금은 대략값이에요. 실제 방문 전에는 공식 안내를 확인해 주세요.</p>
+</footer>
+
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel"><span class="dot" aria-hidden="true"></span>노을지기에게 물어보기</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="AI 컨시어지 노을지기">
+  <div class="bar"><button class="close" id="chatClose" type="button">닫기 ✕</button></div>
+  <iframe id="chatFrame" title="AI 컨시어지 노을지기"></iframe>
+</div>
+
+<script>
+(function () {
+  const fab = document.getElementById('chatFab');
+  const panel = document.getElementById('chatPanel');
+  const frame = document.getElementById('chatFrame');
+  let loadedTopic = null;
+  function openChat(topic) {
+    const want = topic || '';
+    // 처음 열 때, 또는 다른 주제 버튼을 눌렀을 때만 새로 불러옵니다 (대화 유지)
+    if (loadedTopic === null || (want && want !== loadedTopic)) {
+      frame.src = 'concierge.html' + (want ? '#' + want : '');
+      loadedTopic = want;
+    }
+    panel.classList.add('open');
+    fab.setAttribute('aria-expanded', 'true');
+  }
+  function closeChat() {
+    panel.classList.remove('open');
+    fab.setAttribute('aria-expanded', 'false');
+    fab.focus();
+  }
+  fab.addEventListener('click', () => openChat(''));
+  document.getElementById('chatClose').addEventListener('click', closeChat);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) closeChat(); });
+  document.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => openChat(b.dataset.chat)));
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 #   concierge.html ──POST /concierge──▶ 이 서버 ──요청 파일──▶ queue 폴더 ──▶ AI 역할을 맡은 하위 에이전트
 #                  ◀────── JSON 답 ───          ◀──답 파일──
 #
-# - concierge.html 과 시험용 concierge-config.js(mode: http) 만 내보냅니다. 저장소의 concierge-config.js 는 바뀌지 않아요.
+# - concierge.html, 홈페이지(stay.html)와 그 이미지, 시험용 concierge-config.js(mode: http) 만 내보냅니다. 저장소의 concierge-config.js 는 바뀌지 않아요.
 # - 진짜 AI 키는 쓰지 않습니다. 답은 queue 폴더에 놓인 답 파일(res-<id>.json)에서 가져옵니다.
 # 사용법: powershell -ExecutionPolicy Bypass -File scripts/concierge-test-server.ps1 -Queue "C:\...\concierge-queue" [-Port 8791]
 param([string]$Queue, [int]$Port = 8791, [int]$WaitSec = 150)
@@ -51,6 +51,11 @@ while ($listener.IsListening) {
       else { Remove-Item -LiteralPath $req -Force -ErrorAction SilentlyContinue; Send-Reply $ctx 504 'application/json' '{"error":"시간 안에 답이 오지 않았어요"}'; Write-Output "$(Get-Date -Format HH:mm:ss) 답 $id 시간 초과" }
     }
     elseif ($path -eq '/concierge-config.js') { Send-Reply $ctx 200 'text/javascript' $testConfig }
+    elseif ($path -eq '/stay.html') { Send-Reply $ctx 200 'text/html' ([IO.File]::ReadAllText((Join-Path $root 'stay.html'), $utf8)) }
+    elseif ($path -match '^/images/[A-Za-z0-9_-]+\.jpg$') {
+      $file = Join-Path $root ($path.TrimStart('/') -replace '/', '\')
+      if (Test-Path -LiteralPath $file) { $b = [IO.File]::ReadAllBytes($file); $ctx.Response.ContentType = 'image/jpeg'; $ctx.Response.ContentLength64 = $b.Length; $ctx.Response.OutputStream.Write($b, 0, $b.Length); $ctx.Response.Close() } else { Send-Reply $ctx 404 'text/plain' 'not found' }
+    }
     elseif ($path -eq '/' -or $path -eq '/concierge.html') { Send-Reply $ctx 200 'text/html' ([IO.File]::ReadAllText((Join-Path $root 'concierge.html'), $utf8)) }
     else { Send-Reply $ctx 404 'text/plain' 'not found' }
   } catch { try { Send-Reply $ctx 500 'application/json' '{"error":"서버 오류"}' } catch {}; Write-Output "오류: $($_.Exception.Message)" }

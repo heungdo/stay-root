@@ -373,6 +373,9 @@
   });
 
   greet();
+  // 홈페이지의 "맛집 추천받기"·"가 볼 만한 곳 추천받기" 버튼으로 열리면 (#food, #place) 바로 그 질문부터 시작해요
+  const startTopic = location.hash.slice(1);
+  if (startTopic === 'food' || startTopic === 'place') log.querySelectorAll('.chip')[startTopic === 'food' ? 0 : 1].click();
 })();
 </script>
 </body>

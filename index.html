@@ -208,6 +208,27 @@
   .toast { position: absolute; left: 16px; right: 16px; top: 40px; background: var(--night); color: #fff; padding: 11px 14px; border-radius: 14px; font-size: 14px; z-index: 30; opacity: 0; transform: translateY(-10px); transition: .25s; pointer-events: none; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
   .toast.on { opacity: 1; transform: none; }
 
+  /* 취향 입력: 한 화면에 질문 하나 */
+  #s-prefs { background: linear-gradient(180deg, #cdeaf7 0%, var(--sky) 45%, #eaf6fb 100%); color: var(--night); }
+  .pf-top { display: flex; align-items: center; gap: 10px; padding: 8px 14px 0; }
+  .pf-top .back { background: rgba(31,43,77,.12); color: var(--night); flex: none; }
+  .pf-prog { flex: 1; }
+  .pf-count { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+  .pf-bar { height: 6px; border-radius: 99px; background: rgba(31,43,77,.15); overflow: hidden; }
+  .pf-bar i { display: block; height: 100%; width: 0; background: var(--night); border-radius: 99px; transition: width .25s; }
+  .pf-skip { border: 0; background: none; font-size: 13px; font-weight: 700; color: var(--night); min-height: var(--tap); padding: 0 6px; text-decoration: underline; }
+  #s-prefs .scroll { padding: 8px 20px 12px; }
+  .pf-q { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 14px 0 12px; line-height: 1.25; }
+  .pf-opts { display: grid; gap: 8px; }
+  .pf-opts button { display: flex; align-items: center; gap: 12px; text-align: left; min-height: 60px; padding: 10px 14px; border: 1.5px solid rgba(31,43,77,.14); background: rgba(255,255,255,.92); border-radius: 16px; font-weight: 700; font-size: 16px; }
+  .pf-opts button small { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+  .pf-opts button .e { font-size: 24px; flex: none; }
+  .pf-opts button[aria-pressed="true"] { border-color: var(--sunset-ink); background: #fff; box-shadow: 0 0 0 3px rgba(184,80,31,.18); }
+  .pf-foot { flex: none; display: flex; gap: 8px; padding: 10px 20px 18px; }
+  .pf-foot .btn.primary { flex: 1.6; } .pf-foot .btn.secondary { flex: 1; }
+  .prefs-link { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+  .prefs-link small { display: block; font-weight: 500; color: var(--muted); }
+
   /* 오류 화면 */
   #s-error { background: var(--paper); }
   #s-error .scroll { display: flex; flex-direction: column; justify-content: center; padding: 30px 26px; text-align: left; }
@@ -266,6 +287,7 @@
         <div class="olle"><div class="av">올레</div><div class="bubble" id="homeSay"></div></div>
         <div id="mainSlot"></div>
         <div id="rainSlot"></div>
+        <button class="btn quiet block prefs-link" id="prefsLink"></button>
         <p class="alts-h">이런 곳도 있어요</p>
         <div class="alts" id="alts"></div>
       </div>
@@ -334,6 +356,28 @@
     <div class="dock">
       <button class="btn secondary" id="otherBtn">다른 곳 볼래요</button>
       <button class="btn primary" id="addBtn">오늘 일정에 넣을래요</button>
+    </div>
+  </section>
+
+  <!-- 취향 입력 (질문 4개, 한 화면에 하나) -->
+  <section class="screen" id="s-prefs" aria-label="취향 입력">
+    <div class="status"><span class="clk">08:00</span><span>● ● ●</span></div>
+    <div class="pf-top">
+      <button class="back" id="pfBack" aria-label="이전">‹</button>
+      <div class="pf-prog">
+        <div class="pf-count"><span id="pfCount">1/4</span><span>취향 알려 주기</span></div>
+        <div class="pf-bar" role="progressbar" aria-valuemin="1" aria-valuemax="4" id="pfBar"><i></i></div>
+      </div>
+      <button class="pf-skip" id="pfSkip">나중에 할래요</button>
+    </div>
+    <div class="scroll">
+      <div class="olle"><div class="av">올레</div><div class="bubble" id="pfSay"></div></div>
+      <h2 class="pf-q" id="pfQ"></h2>
+      <div class="pf-opts" id="pfOpts"></div>
+    </div>
+    <div class="pf-foot">
+      <button class="btn secondary" id="pfPrev">이전</button>
+      <button class="btn primary" id="pfNext" disabled>다음</button>
     </div>
   </section>
 
@@ -492,6 +536,7 @@
   const HOME = [64, 88], AIRPORT = [150, 50];
   const COMP = {
     couple:  { label: '연인과', who: '둘이서', fit: '둘이서 걷기 좋아요' },
+    friends: { label: '친구와', who: '친구랑', fit: '친구랑 수다 떨며 걷기 좋아요' },
     kids:    { label: '아이와', who: '아이랑', fit: '아이 걸음엔 짧은 길부터 골랐어요' },
     parents: { label: '부모님과', who: '부모님이랑', fit: '오르막이 짧은 곳부터 골랐어요' },
     solo:    { label: '혼자', who: '혼자서도', fit: '혼자 조용히 걷기 좋아요' }
@@ -503,7 +548,7 @@
   const PALETTE = ['#17808a', '#2f9aa0', '#5b8f6a', '#c8687a', '#6b7fb0', '#d07a45'];
 
   // sunset: null(아직 안 물음) | 'yes' | 'no' — 일정에 넣은 뒤 "오후에 노을 보러?"에 대한 답
-  const state = { companion: null, days: '2박 3일', scene: 'rain', visited: new Set(), plan: [], current: null, history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false };
+  const state = { companion: null, days: '2박 3일', scene: 'rain', visited: new Set(), plan: [], current: null, history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 };
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -542,14 +587,25 @@
   // 지금은 모두 야외라서 "야외"는 굳이 쓰지 않고, 실내일 때만 표시합니다
   const io = o => isIndoor(o) ? '🏠 실내' : '';
 
+  // 취향과 안 맞는 정도 (작을수록 잘 맞음). 오름 정보에 있는 것(걷는 시간, 억새·일출 계절)만 반영합니다.
+  function prefMiss(o) {
+    const p = state.prefs; let n = 0;
+    if (p.walk === 'short' && o.summitMinutes.max > 15) n += 2;
+    if (p.walk === 'mid' && o.summitMinutes.max > 30) n += 2;
+    if (p.view === 'reed' && !has(o, '억새')) n += 1;
+    if (p.view === 'sky' && !(has(o, '일출') || has(o, '노을'))) n += 1;
+    return n;
+  }
+
   // 지금 장면에 맞는 추천: 큰 카드 1 + 다른 곳 2 (일정에 넣은 곳·가 본 곳은 뺌)
   function recommend() {
     const planned = new Set(state.plan.map(p => p.id));
     const list = OREUMS.filter(o => !state.visited.has(o.id) && !planned.has(o.id));
     const shortFirst = state.scene === 'rain' || state.companion === 'kids' || state.companion === 'parents';
-    list.sort(state.scene === 'sunset'
+    const base = state.scene === 'sunset'
       ? (a, b) => dist(a) - dist(b)
-      : (a, b) => (far(a).level - far(b).level) || (shortFirst ? a.summitMinutes.max - b.summitMinutes.max : 0) || dist(a) - dist(b));
+      : (a, b) => (far(a).level - far(b).level) || (shortFirst ? a.summitMinutes.max - b.summitMinutes.max : 0) || dist(a) - dist(b);
+    list.sort((a, b) => (prefMiss(a) - prefMiss(b)) || base(a, b));
     return list.slice(0, 3);
   }
   function reason(o) {
@@ -565,7 +621,7 @@
     if (now && !(opts && opts.replace)) state.history.push({ name: now.id.slice(2), id: state.current });
     if (id) state.current = id;
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
-    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart })[name]();
+    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart, prefs: renderPrefs })[name]();
     const sc = $('#s-' + name + ' .scroll'); if (sc) sc.scrollTop = 0;
   }
   function back() {
@@ -605,6 +661,49 @@
   });
   $('#whoBtn').addEventListener('click', () => go('start'));
 
+  // ---------- 취향 입력: 질문 4개, 한 화면에 하나 ----------
+  const PF = [
+    { key: 'who', q: '누구와 가나요?', say: '같이 가는 사람에 따라 걷기 좋은 길이 달라요.', opts: [
+      ['solo', '🎒', '혼자'], ['couple', '💑', '연인·배우자랑'], ['kids', '🧒', '아이랑'], ['parents', '👵', '부모님이랑'], ['friends', '🧑‍🤝‍🧑', '친구랑']] },
+    { key: 'walk', q: '얼마나 걸을 수 있나요?', say: '무리하지 않게, 걸을 수 있는 만큼만 알려 주세요.', opts: [
+      ['short', '🚶', '가볍게', '정상까지 15분 안쪽'], ['mid', '🥾', '적당히', '정상까지 30분쯤'], ['long', '⛰', '오래 걸어도 좋아요', '30분이 넘어도 괜찮아요']] },
+    { key: 'time', q: '시간은 얼마나 있나요?', say: '오늘 쓸 수 있는 시간을 알려 주세요.', opts: [
+      ['short', '⏱', '1~2시간', '잠깐 들를 수 있어요'], ['half', '🌤', '반나절', '서너 시간쯤 있어요'], ['full', '🗓', '하루 종일', '여유가 넉넉해요']] },
+    { key: 'view', q: '어떤 풍경을 보고 싶나요?', say: '마지막이에요. 보고 싶은 풍경을 하나만 골라 주세요.', opts: [
+      ['reed', '🌾', '억새 들판', '가을 억새가 흔들리는 곳'], ['sky', '🌅', '일출·노을', '하늘이 물드는 곳'], ['sea', '🌊', '바다 전망', '탁 트인 바다가 보이는 곳'], ['forest', '🌲', '숲길·분화구', '조용히 걷는 길']] }
+  ];
+  const PF_LABEL = { short: '가볍게', mid: '적당히', long: '오래', reed: '억새', sky: '일출·노을', sea: '바다 전망', forest: '숲길' };
+  const pfValue = key => key === 'who' ? state.companion : state.prefs[key];
+  const pfSet = (key, v) => { if (key === 'who') state.companion = v; else state.prefs[key] = v; };
+  function renderPrefs() {
+    document.querySelectorAll('.clk').forEach(x => x.textContent = SCENES[state.scene].clock);
+    const s = PF[state.pfStep], last = state.pfStep === PF.length - 1, cur = pfValue(s.key);
+    $('#pfCount').textContent = `${state.pfStep + 1}/${PF.length}`;
+    $('#pfBar').setAttribute('aria-valuenow', state.pfStep + 1);
+    $('#pfBar').setAttribute('aria-label', `질문 ${PF.length}개 중 ${state.pfStep + 1}번째`);
+    $('#pfBar i').style.width = ((state.pfStep + 1) / PF.length * 100) + '%';
+    $('#pfSay').textContent = s.say; $('#pfQ').textContent = s.q;
+    $('#pfOpts').innerHTML = s.opts.map(([v, e, t, sub]) => `<button data-v="${v}" aria-pressed="${cur === v}"><span class="e" aria-hidden="true">${e}</span><span>${t}${sub ? `<small>${sub}</small>` : ''}</span></button>`).join('');
+    $('#pfPrev').style.visibility = state.pfStep ? 'visible' : 'hidden';
+    $('#pfNext').textContent = last ? '추천 받기' : '다음';
+    $('#pfNext').disabled = !cur;
+  }
+  $('#pfOpts').addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    pfSet(PF[state.pfStep].key, b.dataset.v); renderPrefs();
+  });
+  const pfPrev = () => { if (state.pfStep > 0) { state.pfStep--; renderPrefs(); } else back(); };
+  $('#pfPrev').addEventListener('click', pfPrev);
+  $('#pfBack').addEventListener('click', pfPrev);
+  $('#pfSkip').addEventListener('click', () => { back(); toast('괜찮아요, 나중에 언제든 알려 주세요.'); });
+  $('#pfNext').addEventListener('click', () => {
+    if (state.pfStep < PF.length - 1) { state.pfStep++; renderPrefs(); return; }
+    const v = state.prefs.view, noData = v === 'sea' || v === 'forest';
+    state.history = []; go('home', null, { replace: true });
+    toast(noData ? `취향대로 골랐어요. ${v === 'sea' ? '바다 전망' : '숲길'}은 오름 정보에 아직 없어서 걷는 시간만 맞췄어요.` : '취향대로 다시 골랐어요.');
+  });
+  $('#prefsLink').addEventListener('click', () => { state.pfStep = 0; go('prefs'); });
+
   // ---------- 2. 홈 ----------
   function renderHome() {
     const sc = SCENES[state.scene], c = COMP[state.companion || 'couple'];
@@ -614,6 +713,10 @@
     $('#clock').textContent = sc.clock;
     $('#whoBtn').textContent = `${c.label} · ${state.days}`;
     $('#whoBtn').setAttribute('aria-label', `${c.label}, ${state.days} 여행 중 둘째 날. 누르면 같이 온 사람을 바꿔요`);
+    const pv = ['walk', 'view'].map(k => PF_LABEL[state.prefs[k]]).filter(Boolean);
+    $('#prefsLink').innerHTML = pv.length
+      ? `<span>취향 바꾸기<small>${pv.join(' · ')}에 맞춰 골랐어요</small></span><span aria-hidden="true">›</span>`
+      : `<span>취향 알려 주기<small>질문 4개, 1분이면 돼요</small></span><span aria-hidden="true">›</span>`;
     $('#weather').textContent = sc.weather;
     $('#whenLabel').textContent = `둘째 날 · ${sc.when}`;
     $('#bigTitle').textContent = sc.title;
@@ -891,7 +994,7 @@
     go('home', null, { replace: true });
   }));
   $('#restart').addEventListener('click', () => {
-    Object.assign(state, { companion: null, scene: 'rain', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false });
+    Object.assign(state, { companion: null, scene: 'rain', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 });
     document.querySelectorAll('#companions button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x.dataset.scene === 'rain'));
     $('#startBtn').disabled = true;

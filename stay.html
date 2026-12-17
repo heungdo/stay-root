@@ -210,12 +210,13 @@
   const fab = document.getElementById('chatFab');
   const panel = document.getElementById('chatPanel');
   const frame = document.getElementById('chatFrame');
+  const CHAT_VERSION = '2';  // 챗봇을 고치면 숫자를 올려요 (브라우저가 예전 파일을 쓰지 않게)
   let loadedTopic = null;
   function openChat(topic) {
     const want = topic || '';
     // 처음 열 때, 또는 다른 주제 버튼을 눌렀을 때만 새로 불러옵니다 (대화 유지)
     if (loadedTopic === null || (want && want !== loadedTopic)) {
-      frame.src = 'concierge.html' + (want ? '#' + want : '');
+      frame.src = 'concierge.html?v=' + CHAT_VERSION + (want ? '#' + want : '');
       loadedTopic = want;
     }
     panel.classList.add('open');

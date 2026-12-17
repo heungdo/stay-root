@@ -399,7 +399,15 @@
       <h2>이 3곳은 어때요?</h2>
       <div class="olle"><div class="av">올레</div><div class="bubble" id="resSay"></div></div>
     </div>
-    <div class="scroll"><div class="cards" id="resList"></div></div>
+    <div class="scroll">
+      <!-- AI 추천 자리: 연결 안 함이면 안내만 보이고, 규칙 추천이 그대로 나와요 -->
+      <div id="aiBox" style="margin:0 0 12px;padding:12px 14px;border:1.5px dashed #9bb3b8;border-radius:14px;background:#fff">
+        <p id="aiNote" style="margin:0 0 8px;font-size:14px;color:var(--muted)"></p>
+        <button class="btn secondary block" id="aiBtn"></button>
+      </div>
+      <div id="aiCourse" style="display:none;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#eef7f8;font-size:15px;line-height:1.55"></div>
+      <div class="cards" id="resList"></div>
+    </div>
     <div class="pf-foot" style="background:#fff;border-top:1px solid var(--line)">
       <button class="btn secondary" id="resAgain">취향 다시 고를래요</button>
       <button class="btn primary" id="resHome">홈으로 갈래요</button>
@@ -448,6 +456,8 @@
 
 <!-- 오름 데이터: scripts/build_app.ps1이 data/oreums.json을 그대로 넣습니다 -->
 <script id="oreum-data" type="application/json">/*OREUMS_JSON*/</script>
+<script id="ai-system-prompt" type="text/plain">/*AI_PROMPT*/</script>
+<script src="config.js"></script>
 <script>
 (function () {
   'use strict';
@@ -672,6 +682,7 @@
   const pfValue = key => key === 'who' ? state.companion : state.prefs[key];
   const pfSet = (key, v) => { if (key === 'who') state.companion = v; else state.prefs[key] = v; };
   function renderPrefs() {
+    state.ai = null; state.aiMsg = '';
     document.querySelectorAll('.clk').forEach(x => x.textContent = SCENES[state.scene].clock);
     const s = PF[state.pfStep], last = state.pfStep === PF.length - 1, cur = pfValue(s.key);
     $('#pfCount').textContent = `${state.pfStep + 1}/${PF.length}`;
@@ -703,6 +714,9 @@
     const TIME_LABEL = { short: '1~2시간', half: '반나절', full: '하루 종일' };
     const ans = [COMP[state.companion].label.replace(/와$|과$/, ''), PF_LABEL[p.walk], TIME_LABEL[p.time], PF_LABEL[p.view]].filter(Boolean).join(' · ');
     $('#resSay').textContent = `고른 답(${ans})에 맞춰, 점수가 높은 순서로 골랐어요.`;
+    renderAiBox();
+    if (state.ai) { renderAiCards(); return; }
+    $('#aiCourse').style.display = 'none';
     $('#resList').innerHTML = top.map(({ o, s }, i) => {
       let why = s.parts.length ? s.parts.join(' · ') : '고른 답과 딱 맞는 곳이 없어서 가까운 순으로 골랐어요';
       if (s.parts.length && !s.viewHit) why += ' · 원하는 풍경과는 조금 달라요';
@@ -716,7 +730,89 @@
         </div></article>`;
     }).join('') || `<div class="nodata"><p class="empty">추천할 오름이 없어요. 가 본 곳을 다시 추천에 넣어 볼까요?</p><button class="btn secondary" data-go="discover">발견에서 볼래요</button></div>`;
   }
-  $('#resAgain').addEventListener('click', () => { state.pfStep = 0; go('prefs'); });
+  // ---------- AI 추천 (설정은 config.js, 고정 지시는 prompts/system-prompt.md, 형식은 docs/AI연결구조.md) ----------
+  const AI = Object.assign({ mode: 'off', endpoint: '', model: '', timeoutMs: 15000 }, window.OLLE_AI || {});
+  const aiOn = () => (AI.mode === 'http' && !!AI.endpoint) || AI.mode === 'mock';
+  const AI_COMP = { solo: 'solo', couple: 'couple', kids: 'kids', parents: 'parents', friends: 'friends' };
+
+  // AI에게 보낼 요청: 고정 지시 + 취향 + 오름 데이터(가 본 곳은 빼고, 필요한 칸만)
+  function buildAiRequest() {
+    const p = state.prefs;
+    return {
+      schemaVersion: 1,
+      model: AI.model || undefined,
+      systemPrompt: (document.getElementById('ai-system-prompt') || {}).textContent || '',
+      preferences: { companion: AI_COMP[state.companion] || state.companion, walk: p.walk, time: p.time, view: p.view, day: SCENES[state.scene].day, scene: state.scene },
+      visitedIds: [...state.visited],
+      oreums: OREUMS.filter(o => !state.visited.has(o.id)).map(o => ({
+        id: o.id, name: o.name, region: o.region, difficulty: o.difficulty, summitMinutes: o.summitMinutes,
+        companions: o.companions, tags: o.tags, rainyOk: o.rainyOk, oneLine: o.oneLine,
+        verify: (o.verify || []).map(v => v.field + ': ' + v.reason)
+      }))
+    };
+  }
+  // 받은 답이 약속한 모양인지 확인 (아니면 규칙 추천으로 돌아가요)
+  function checkAiAnswer(a, req) {
+    if (!a || typeof a !== 'object') throw new Error('답이 비어 있어요');
+    if (a.error) throw new Error(String(a.error));
+    const ids = new Set(req.oreums.map(o => o.id)), seen = new Set();
+    if (!Array.isArray(a.recommendations) || a.recommendations.length !== 3) throw new Error('추천이 3곳이 아니에요');
+    const recs = a.recommendations.map(r => {
+      if (!r || !ids.has(r.id)) throw new Error('목록에 없는 오름이에요');
+      if (seen.has(r.id)) throw new Error('같은 오름이 겹쳤어요');
+      if (typeof r.reason !== 'string' || !r.reason.trim()) throw new Error('추천 이유가 없어요');
+      seen.add(r.id);
+      return { o: OREUMS.find(x => x.id === r.id), reason: r.reason.trim().slice(0, 200) };
+    });
+    if (typeof a.course !== 'string' || !a.course.trim()) throw new Error('코스 설명이 없어요');
+    return { recs, course: a.course.trim().slice(0, 600) };
+  }
+  async function askAi(req) {
+    if (AI.mode === 'mock') {   // 시험용: 규칙 추천을 AI 답 모양으로 바꿔 돌려줘요
+      const t = pickTop3();
+      return { recommendations: t.map(({ o, s }) => ({ id: o.id, reason: (s.parts[0] || '가까운 곳이에요') + '.' })), course: '(시험용 답) ' + t.map(x => x.o.name).join(' → ') + ' 순서로 다녀와요.' };
+    }
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), AI.timeoutMs);
+    try {
+      const res = await fetch(AI.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req), signal: ctl.signal });
+      if (!res.ok) throw new Error('연결 오류 ' + res.status);
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+  function renderAiBox() {
+    const note = $('#aiNote'), btn = $('#aiBtn');
+    if (state.aiBusy) { note.textContent = 'AI가 생각하고 있어요…'; btn.textContent = '잠시만요'; btn.disabled = true; return; }
+    btn.disabled = false;
+    if (state.ai) {
+      note.textContent = state.ai.source === 'mock' ? '시험용 답이에요. 진짜 AI가 아니에요.' : 'AI가 골랐어요. 고르는 범위는 오름 24곳 안이에요.';
+      btn.textContent = '규칙 추천으로 볼래요'; return;
+    }
+    if (!aiOn()) { note.textContent = 'AI는 아직 연결하지 않았어요. 지금은 점수 규칙으로 골랐어요.'; btn.textContent = 'AI 추천 받기 (연결 안 함)'; btn.disabled = true; return; }
+    note.textContent = state.aiMsg || '점수 규칙 말고, AI에게도 물어볼 수 있어요.'; btn.textContent = 'AI 추천 받기';
+  }
+  function renderAiCards() {
+    $('#aiCourse').style.display = 'block';
+    $('#aiCourse').innerHTML = `<b>코스 설명</b><br>${esc(state.ai.course)}`;
+    $('#resList').innerHTML = state.ai.recs.map(({ o, reason }, i) => `<article class="card rcard">
+        <button class="ph" style="${art(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>
+        <div class="bd">
+          <div class="head-row"><h4>${esc(o.name)}</h4><span class="score">${state.ai.source === 'mock' ? '시험용' : 'AI 추천'}</span></div>
+          <p>정상까지 ${range(o)} · ${esc(o.oneLine || '')}</p>
+          <p class="why"><b>왜 추천했냐면요</b> ${esc(reason)}</p>
+          <div class="acts"><button class="btn secondary" data-open="${o.id}">자세히 볼래요</button></div>
+        </div></article>`).join('');
+  }
+  $('#aiBtn').addEventListener('click', async () => {
+    if (state.ai) { state.ai = null; state.aiMsg = ''; return renderResult(); }   // 규칙 추천으로 돌아가기
+    if (!aiOn() || state.aiBusy) return;
+    state.aiBusy = true; renderAiBox();
+    const req = buildAiRequest();
+    try { state.ai = Object.assign(checkAiAnswer(await askAi(req), req), { source: AI.mode }); state.aiMsg = ''; }
+    catch (e) { state.ai = null; state.aiMsg = 'AI가 지금은 답하지 못해요. 점수 규칙으로 고른 결과를 보여 드려요.'; }   // 연결 안 됨·시간 초과·잘못된 답 모두 여기로
+    state.aiBusy = false; renderResult();
+  });
+
+  $('#resAgain').addEventListener('click', () => { state.pfStep = 0; state.ai = null; state.aiMsg = ''; go('prefs'); });
   $('#resHome').addEventListener('click', () => { state.history = []; go('home', null, { replace: true }); });
   $('#prefsLink').addEventListener('click', () => { state.pfStep = 0; go('prefs'); });
 
@@ -1034,7 +1130,7 @@
   $('#restart').addEventListener('click', () => {
     document.querySelectorAll('#days button').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === '3박 4일'));
     $('[data-scene=last]').hidden = false;
-    Object.assign(state, { companion: null, days: '3박 4일', scene: 'arrive', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 });
+    Object.assign(state, { ai: null, aiMsg: '', companion: null, days: '3박 4일', scene: 'arrive', visited: new Set(), plan: [], history: [], filter: 'all', mapSel: null, sunset: null, confirmed: false, prefs: { walk: null, time: null, view: null }, pfStep: 0 });
     document.querySelectorAll('#companions button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     document.querySelectorAll('[data-scene]').forEach(x => x.setAttribute('aria-pressed', x.dataset.scene === 'arrive'));
     $('#startBtn').disabled = true;

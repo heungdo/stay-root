@@ -240,6 +240,7 @@
   async function runAI(payload, loadingText, fallback) {
     setBusy(true);
     const loadingRow = showLoading(loadingText);
+    const shownAt = Date.now();
     let result = null, failNote = '';
     if (aiOn) {
       try {
@@ -251,6 +252,9 @@
       }
     }
     if (!result) { result = fallback(); result.source = aiOn ? failNote : '기본 안내 (AI 연결 안 함)'; }
+    // 기본 안내는 바로 나오므로, 대기 문구가 최소 0.8초는 보이게 해요
+    const left = 800 - (Date.now() - shownAt);
+    if (left > 0) await new Promise(r => setTimeout(r, left));
     loadingRow.remove();
     const wrap = botSay(result.answer);
     if (result.recommendations.length) renderCards(wrap, result.recommendations);

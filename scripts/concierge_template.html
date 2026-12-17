@@ -255,7 +255,7 @@
     const wrap = botSay(result.answer);
     if (result.recommendations.length) renderCards(wrap, result.recommendations);
     if (result.source) wrap.appendChild(el('div', 'src', result.source));
-    history.push({ role: 'assistant', text: result.answer + (result.recommendations.length ? ' [추천: ' + result.recommendations.map(r => byId[r.id].name).join(', ') + ']' : '') });
+    history.push({ role: 'assistant', text: result.answer + (result.recommendations.length ? ' [추천: ' + result.recommendations.map((r, i) => (i + 1) + '. ' + byId[r.id].name + ' (' + r.id + ')').join(', ') + ']' : '') });
     const follow = (result.followUps && result.followUps.length ? result.followUps : defaultFollowUps(payload)).slice(0, 3);
     addChips(wrap, follow.map(f => ({ label: f, run: () => followUp(f) })).concat([{ label: '처음 메뉴 보기', run: () => { const w = botSay('다른 것도 도와드릴게요.'); addChips(w, MENU); } }]));
     setBusy(false);
@@ -285,8 +285,8 @@
       message: payload.message,
       history: history.slice(-8, -1),
       stay: STAY,
-      places: PLACES.map(({ id, category, name, fictional, kind, menu, distance, meal, tags, goodFor, rainyOk, bestTime, oneLine, verify }) =>
-        ({ id, category, name, fictional, kind, menu, distance, meal, tags, goodFor, rainyOk, bestTime, oneLine, verify }))
+      places: PLACES.map(({ id, category, name, fictional, kind, menu, hours, indoor, kidsChair, distance, meal, tags, goodFor, rainyOk, bestTime, oneLine, verify }) =>
+        ({ id, category, name, fictional, kind, menu, hours, indoor, kidsChair, distance, meal, tags, goodFor, rainyOk, bestTime, oneLine, verify }))
     };
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), AI.timeoutMs);

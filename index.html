@@ -1405,7 +1405,7 @@
   }
   function renderAiBox() {
     const note = $('#aiNote'), btn = $('#aiBtn');
-    if (state.aiBusy) { note.textContent = 'AI가 생각하고 있어요…'; btn.textContent = '잠시만요'; btn.disabled = true; return; }
+    if (state.aiBusy) { note.textContent = '추천을 고르는 중…'; btn.textContent = '추천을 고르는 중…'; btn.disabled = true; return; }
     btn.disabled = false;
     if (state.ai) {
       note.textContent = state.ai.source === 'mock' ? '시험용 답이에요. 진짜 AI가 아니에요.' : 'AI가 골랐어요. 고르는 범위는 오름 24곳 안이에요.';

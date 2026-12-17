@@ -576,18 +576,19 @@
     // 동행 +3
     if (state.companion && (o.companions || []).includes(COMP_MAP[state.companion])) add(3, `${COMP[state.companion].who} 가기 좋아요`);
     // 체력 +3 (조금 넘으면 +1)
-    if (p.walk === 'short') { if (mx <= 15) add(3, `정상까지 ${range(o)}이라 가볍게 걸어요`); else if (mx <= 20) add(1, `정상까지 ${range(o)}이라 부담이 적어요`); }
-    if (p.walk === 'mid') { if (mx <= 30) add(3, `정상까지 ${range(o)}으로 적당히 걸어요`); else if (mx <= 40) add(1, `정상까지 ${range(o)}으로 조금 길지만 괜찮아요`); }
-    if (p.walk === 'long') { if (mx >= 30) add(3, `정상까지 ${range(o)}이라 걷는 맛이 있어요`); else add(1, '짧아서 부담은 없어요'); }
+    // 질문에 비해 너무 길면 -2 (점수는 0 아래로 내려가지 않음)
+    if (p.walk === 'short') { if (mx <= 15) add(3, `정상까지 ${range(o)}이라 가볍게 걸어요`); else if (mx <= 20) add(1, `정상까지 ${range(o)}이라 부담이 적어요`); else add(-2, ''); }
+    if (p.walk === 'mid') { if (mx <= 30) add(3, `정상까지 ${range(o)}으로 적당히 걸어요`); else if (mx <= 40) add(1, `정상까지 ${range(o)}으로 조금 길지만 괜찮아요`); else add(-2, ''); }
+    if (p.walk === 'long') { if (mx >= 60) add(3, `정상까지 ${range(o)}이라 제대로 걸어요`); else if (mx >= 40) add(2, `정상까지 ${range(o)}이라 걷는 맛이 있어요`); else if (mx >= 30) add(1, `정상까지 ${range(o)}이에요`); }
     // 시간 +2 (하루 종일은 짧은 곳도 +1)
     if (p.time === 'short' && mx <= 20) add(2, '1~2시간이면 다녀와요');
     if (p.time === 'half' && mx <= 40) add(2, '반나절 안에 다녀올 수 있어요');
-    if (p.time === 'full') { if (mx >= 30) add(2, '하루 일정으로 넉넉히 즐겨요'); else add(1, '하루 중 잠깐 들르기 좋아요'); }
+    if (p.time === 'full') { if (mx >= 40) add(2, '하루 일정으로 넉넉히 즐겨요'); else if (mx >= 30) add(1, '하루 중 한 코스로 좋아요'); }
     // 풍경 +3
     if (p.view && (VIEW_TAGS[p.view] || []).some(t => tags.includes(t))) { add(3, VIEW_WHY[p.view]); viewHit = true; }
     // 오늘 비 올 때만 +2
     if (state.scene === 'rain' && o.rainyOk === true) add(2, '비 와도 걸을 만해요');
-    return { total, parts, viewHit };
+    return { total: Math.max(0, total), parts: parts.filter(Boolean), viewHit };
   }
   const MAX_SCORE = () => 3 + 3 + 2 + 3 + (state.scene === 'rain' ? 2 : 0);
   const answered = () => !!(state.prefs.walk && state.prefs.time && state.prefs.view);

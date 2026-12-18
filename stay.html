@@ -67,105 +67,6 @@
   .wx-now .preview button[aria-pressed="true"] { background: #fff; color: var(--basalt); }
   @media (max-width: 560px) { .wx-now { left: 14px; right: 14px; width: auto; } .hero { padding-top: 230px; } }
 
-  /* 시간대별 날씨 */
-  /* 날씨(맑음·흐림·비·눈·밤)에 따라 하늘색, 해·달·별·구름·빗방울·눈송이가 바뀌어요 */
-  .weather { position: relative; overflow: hidden; isolation: isolate; padding-top: clamp(36px, 5vw, 60px); padding-bottom: clamp(36px, 5vw, 60px); color: var(--basalt); background: linear-gradient(180deg, #9FD4EC 0%, #CFE9F2 45%, #F8E2BF 100%); transition: color .6s ease; }
-  .weather::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1s ease; }
-  .weather[data-sky="cloud"] { background: linear-gradient(180deg, #9AA6B1 0%, #C4CCD3 55%, #E2E1DC 100%); }
-  .weather[data-sky="rain"]  { background: linear-gradient(180deg, #3E4D60 0%, #5B6C82 55%, #7A8797 100%); color: #fff; }
-  .weather[data-sky="snow"]  { background: linear-gradient(180deg, #8EA2B7 0%, #C3D0DC 55%, #EEF2F6 100%); }
-  .weather[data-night="1"]   { background: linear-gradient(180deg, #0F1730 0%, #222D56 55%, #47406C 100%); color: #fff; }
-  .weather[data-night="1"][data-sky="cloud"] { background: linear-gradient(180deg, #1B212C 0%, #343B4A 100%); }
-  .weather[data-night="1"][data-sky="rain"]  { background: linear-gradient(180deg, #0C121E 0%, #253046 100%); }
-  .weather[data-night="1"][data-sky="snow"]  { background: linear-gradient(180deg, #27324A 0%, #56647C 100%); }
-  .weather .wrap { position: relative; z-index: 1; }
-  .weather .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .weather h2 { font-size: clamp(22px, 3vw, 30px); margin: 4px 0 4px; }
-  .weather .note { font-size: 13px; color: rgba(42,38,34,.72); }
-  .weather .kicker { color: #8A5A2B; }
-  .weather[data-sky="rain"] .note, .weather[data-night="1"] .note { color: rgba(255,255,255,.82); }
-  .weather[data-sky="rain"] .kicker, .weather[data-night="1"] .kicker { color: #FFD3A1; }
-
-  .wx-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .wx-scene > * { position: absolute; opacity: 0; transition: opacity .9s ease; }
-  .wx-sun { width: 220px; height: 220px; right: 6%; top: -70px; border-radius: 50%; background: radial-gradient(circle, #FFF1B8 0 30%, rgba(255,214,120,.6) 45%, rgba(255,200,100,0) 70%); animation: wxPulse 6s ease-in-out infinite; }
-  .wx-moon { width: 64px; height: 64px; right: 9%; top: 22px; border-radius: 50%; box-shadow: 16px 10px 0 0 #F4ECCB; filter: drop-shadow(0 0 14px rgba(244,236,203,.5)); }
-  .wx-stars { inset: 0; background-image: radial-gradient(1.6px 1.6px at 22px 34px, #fff 60%, transparent), radial-gradient(1px 1px at 90px 80px, #fff 60%, transparent), radial-gradient(1.3px 1.3px at 150px 20px, #fff 60%, transparent), radial-gradient(1px 1px at 200px 110px, #fff 60%, transparent), radial-gradient(1.4px 1.4px at 60px 140px, #fff 60%, transparent); background-size: 240px 170px; animation: wxTwinkle 3.5s ease-in-out infinite alternate; }
-  .wx-cloud { left: -260px; width: 200px; height: 56px; border-radius: 60px; background: rgba(255,255,255,.78); filter: blur(1px); animation: wxDrift 46s linear infinite; }
-  .wx-cloud::before, .wx-cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
-  .wx-cloud::before { width: 90px; height: 90px; left: 30px; top: -44px; }
-  .wx-cloud::after { width: 70px; height: 70px; left: 100px; top: -30px; }
-  .wx-cloud.c2 { top: 90px; transform: scale(.7); animation-duration: 62s; animation-delay: -20s; }
-  .wx-cloud.c3 { top: 30px; animation-duration: 54s; animation-delay: -38s; }
-  .wx-cloud.c1 { top: 150px; animation-delay: -8s; }
-  .wx-fx { inset: 0; }
-  .wx-fx i { position: absolute; top: -30px; display: block; }
-  .wx-fx.rain i { width: 2px; height: 20px; border-radius: 2px; background: linear-gradient(rgba(255,255,255,0), rgba(220,235,255,.8)); animation: wxFall .75s linear infinite; }
-  .wx-fx.snow i { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px rgba(120,140,170,.5); animation: wxSnow 8s linear infinite; }
-  .weather[data-sky="sun"]:not([data-night="1"]) .wx-sun,
-  .weather[data-night="1"]:not([data-sky="rain"]):not([data-sky="cloud"]) .wx-moon,
-  .weather[data-night="1"]:not([data-sky="rain"]):not([data-sky="cloud"]) .wx-stars,
-  .weather[data-sky="cloud"] .wx-cloud, .weather[data-sky="rain"] .wx-cloud, .weather[data-sky="sun"]:not([data-night="1"]) .wx-cloud.c2,
-  .weather[data-sky="rain"] .wx-fx, .weather[data-sky="snow"] .wx-fx { opacity: 1; }
-  .weather[data-sky="rain"] .wx-cloud { background: rgba(70,82,98,.75); }
-  .weather[data-night="1"] .wx-cloud { background: rgba(90,98,118,.6); }
-  @keyframes wxPulse { 50% { transform: scale(1.08); } }
-  @keyframes wxTwinkle { from { opacity: .45; } to { opacity: 1; } }
-  @keyframes wxDrift { to { margin-left: calc(100vw + 520px); } }
-  @keyframes wxFall { to { transform: translate(-30px, 640px); } }
-  @keyframes wxSnow { 25% { transform: translate(18px, 160px); } 50% { transform: translate(-10px, 320px); } 75% { transform: translate(14px, 480px); } 100% { transform: translate(0, 640px); } }
-  @media (prefers-reduced-motion: reduce) { .wx-scene *, .hour .i { animation: none !important; } }
-
-  .wx-moodrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
-  .wx-mood { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; font-size: 14px; font-weight: 700; background: rgba(255,255,255,.6); backdrop-filter: blur(4px); }
-  .weather[data-sky="rain"] .wx-mood, .weather[data-night="1"] .wx-mood { background: rgba(255,255,255,.16); }
-  .wx-try { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12px; }
-  .wx-try span { opacity: .75; margin-right: 2px; }
-  .wx-try button { font: inherit; font-size: 12px; padding: 4px 10px; min-height: 28px; border-radius: 99px; cursor: pointer; color: inherit; background: rgba(255,255,255,.35); border: 1px solid rgba(255,255,255,.6); }
-  .weather[data-sky="rain"] .wx-try button, .weather[data-night="1"] .wx-try button { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); }
-  .wx-try button[aria-pressed="true"] { background: var(--basalt); color: #fff; border-color: var(--basalt); }
-  .weather[data-sky="rain"] .wx-try button[aria-pressed="true"], .weather[data-night="1"] .wx-try button[aria-pressed="true"] { background: #fff; color: var(--basalt); border-color: #fff; }
-
-  .hours { display: flex; gap: 10px; overflow-x: auto; padding: 18px 2px 10px; scroll-snap-type: x proximity; }
-  .hour { flex: 0 0 auto; width: 86px; scroll-snap-align: start; text-align: center; color: var(--basalt); border: 1px solid rgba(255,255,255,.7); border-radius: 16px; padding: 10px 6px 8px; background: rgba(255,255,255,.75); box-shadow: 0 4px 12px rgba(30,40,60,.1); transition: transform .2s ease; }
-  .hour.sky-sun   { background: linear-gradient(180deg, #FFF7DE 0%, #FFE1A6 100%); border-color: #F3CB7C; }
-  .hour.sky-cloud { background: linear-gradient(180deg, #F3F5F7 0%, #D6DCE2 100%); border-color: #C2C9D0; }
-  .hour.sky-rain  { background: linear-gradient(180deg, #DCE6F0 0%, #A9BED3 100%); border-color: #8CA6BF; }
-  .hour.sky-snow  { background: linear-gradient(180deg, #FFFFFF 0%, #E1EAF3 100%); border-color: #C8D6E3; }
-  .hour.is-night  { background: linear-gradient(180deg, #303B66 0%, #1A2241 100%); border-color: #46538A; color: #fff; }
-  .hour.is-night.sky-cloud { background: linear-gradient(180deg, #3A4252 0%, #232935 100%); border-color: #525B6E; }
-  .hour.is-night.sky-rain  { background: linear-gradient(180deg, #2E3B52 0%, #18202E 100%); border-color: #475670; }
-  .hour.now { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(30,40,60,.22), 0 0 0 2px var(--oak) inset; }
-  .hour .t { font-size: 13px; opacity: .75; }
-  .hour .day { display: block; font-size: 11px; color: #8A5A2B; font-weight: 700; }
-  .hour.is-night .day { color: #FFD3A1; }
-  .hour .i { font-size: 26px; margin: 4px 0; display: inline-block; }
-  .hour.now .i { animation: wxBob 2.4s ease-in-out infinite; }
-  .hour.sky-rain .i { animation: wxBob 1.6s ease-in-out infinite; }
-  .hour .c { font-size: 18px; font-weight: 700; }
-  .hour .p { font-size: 12px; color: #2F5F86; margin-top: 2px; min-height: 16px; font-weight: 600; }
-  .hour.is-night .p { color: #B9D3FF; }
-  .hour .bar { height: 4px; border-radius: 4px; background: rgba(0,0,0,.08); margin: 6px 4px 0; overflow: hidden; }
-  .hour.is-night .bar { background: rgba(255,255,255,.15); }
-  .hour .bar b { display: block; height: 100%; background: #4F8CC4; border-radius: 4px; }
-  @keyframes wxBob { 50% { transform: translateY(-3px); } }
-  /* 날씨별 바다 사진: 지금 날씨(또는 미리보기)에 맞는 사진만 서서히 나타나요 */
-  .wx-photo { position: relative; margin: 16px 0 0; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 7; background: #9FB4C4; box-shadow: 0 14px 34px rgba(20,30,50,.22); }
-  .wx-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; opacity: 0; transition: opacity 1s ease, filter 1s ease; }
-  .weather[data-sky="sun"] .wx-photo img[data-sky="sun"],
-  .weather[data-sky="cloud"] .wx-photo img[data-sky="cloud"],
-  .weather[data-sky="rain"] .wx-photo img[data-sky="rain"],
-  .weather[data-sky="snow"] .wx-photo img[data-sky="snow"] { opacity: 1; }
-  .weather[data-night="1"] .wx-photo img { filter: brightness(.42) saturate(.65) hue-rotate(12deg); }
-  .wx-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
-  .weather[data-night="1"] .wx-photo::after { background: linear-gradient(180deg, rgba(15,23,48,.35) 0%, rgba(15,23,48,.15) 50%, rgba(0,0,0,.55) 100%); }
-  .wx-photo figcaption { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.45); }
-  .wx-photo figcaption b { font-size: clamp(16px, 2.2vw, 20px); }
-  .wx-photo figcaption span { font-size: 12px; opacity: .88; }
-  @media (max-width: 640px) { .wx-photo { aspect-ratio: 4 / 3; } }
-  @media (prefers-reduced-motion: reduce) { .wx-photo img { transition: none; } }
-  .wx-summary { margin-top: 10px; font-size: 15px; }
-  .wx-error { opacity: .8; font-size: 14px; padding: 12px 0; }
   .hero p { font-size: clamp(15px, 2vw, 18px); color: var(--linen); margin: 0 0 22px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 99px; padding: 12px 20px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; min-height: 46px; }
   .btn.light { background: var(--paper); color: var(--basalt); }
@@ -331,45 +232,6 @@
     </div>
   </div>
 </header>
-
-<section class="weather" id="weather" aria-labelledby="wxTitle" data-sky="sun" data-night="0">
-  <div class="wx-scene" aria-hidden="true">
-    <div class="wx-stars"></div><div class="wx-sun"></div><div class="wx-moon"></div>
-    <div class="wx-cloud c1"></div><div class="wx-cloud c2"></div><div class="wx-cloud c3"></div>
-    <div class="wx-fx" id="wxFx"></div>
-  </div>
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="kicker">Weather</div>
-        <h2 id="wxTitle">숙소 주변 시간대별 날씨</h2>
-      </div>
-      <div class="note" id="wxSunset"></div>
-    </div>
-    <div class="wx-moodrow">
-      <div class="wx-mood" id="wxMood"></div>
-      <div class="wx-try" role="group" aria-label="다른 날씨 화면 미리 보기">
-        <span>다른 날씨로 보기</span>
-        <button type="button" data-preview="live" aria-pressed="true">실제</button>
-        <button type="button" data-preview="sun" aria-pressed="false">맑음</button>
-        <button type="button" data-preview="cloud" aria-pressed="false">흐림</button>
-        <button type="button" data-preview="rain" aria-pressed="false">비</button>
-        <button type="button" data-preview="snow" aria-pressed="false">눈</button>
-        <button type="button" data-preview="night" aria-pressed="false">밤</button>
-      </div>
-    </div>
-    <figure class="wx-photo" id="wxPhoto">
-      <img data-sky="sun" src="images/weather-sun.jpg" alt="맑은 날 협재 바다 너머 비양도" width="573" height="429">
-      <img data-sky="cloud" src="images/weather-cloud.jpg" alt="구름 낀 날 협재 바다 너머 비양도" width="573" height="429" loading="lazy">
-      <img data-sky="rain" src="images/weather-rain.jpg" alt="비 오는 날 협재 바다 너머 비양도" width="573" height="429" loading="lazy">
-      <img data-sky="snow" src="images/weather-snow.jpg" alt="눈 내린 날 협재 바다 너머 비양도" width="573" height="429" loading="lazy">
-      <figcaption><b id="wxPhotoLabel">지금 숙소 앞 바다</b><span>날씨별 예시 이미지 · 날씨가 바뀌면 함께 바뀌어요</span></figcaption>
-    </figure>
-    <div class="wx-summary" id="wxSummary"></div>
-    <div class="hours" id="wxHours" tabindex="0" aria-label="앞으로 24시간 날씨"></div>
-    <div class="note" id="wxFoot"></div>
-  </div>
-</section>
 
 <section class="plan" id="plan" aria-labelledby="planTitle">
   <div class="wrap">
@@ -650,45 +512,6 @@
     hero.dataset.sky = sky;
     hero.dataset.night = night ? '1' : '0';
     startParticles(sky);
-    applySection(sky, night);
-  }
-
-  // 시간대별 날씨 칸: 하늘색·해·달·구름·빗방울·눈송이와 한 줄 분위기 문구
-  const MOOD = {
-    sun:   ['☀️', '맑아요 · 노을 보기 좋은 날'],
-    cloud: ['☁️', '구름이 많아요 · 구름 사이 노을을 기다려 봐요'],
-    rain:  ['🌧️', '비가 와요 · 처마 아래 노천탕 하기 좋은 날'],
-    snow:  ['🌨️', '눈이 와요 · 돌담 위로 눈 쌓이는 날'],
-    night: ['🌙', '맑은 밤 · 마당에서 별 보기 좋은 시간'],
-    nightCloud: ['🌫️', '흐린 밤 · 거실 창가에서 쉬어 가요']
-  };
-  let fxMode = null;
-  function applySection(sky, night) {
-    const sec = $('weather');
-    if (!sec) return;
-    sec.dataset.sky = sky;
-    sec.dataset.night = night ? '1' : '0';
-    const m = night ? (sky === 'sun' ? MOOD.night : sky === 'cloud' ? MOOD.nightCloud : MOOD[sky]) : MOOD[sky];
-    $('wxMood').textContent = m[0] + ' ' + m[1];
-    const label = { sun: '맑은', cloud: '흐린', rain: '비 오는', snow: '눈 오는' }[sky];
-    $('wxPhotoLabel').textContent = (preview === 'live' ? '지금' : '미리 보기:') + ' ' + (night ? label + ' 밤' : label + ' 날') + '의 숙소 앞 바다';
-    const fx = $('wxFx');
-    const want = sky === 'rain' || sky === 'snow' ? sky : null;
-    if (want === fxMode) return;
-    fxMode = want;
-    fx.className = 'wx-fx' + (want ? ' ' + want : '');
-    fx.textContent = '';
-    if (!want) return;
-    const n = want === 'rain' ? 70 : 45;
-    for (let i = 0; i < n; i++) {
-      const d = document.createElement('i');
-      d.style.left = (Math.random() * 104) + '%';
-      d.style.animationDelay = (-Math.random() * (want === 'rain' ? 0.75 : 8)).toFixed(2) + 's';
-      d.style.animationDuration = (want === 'rain' ? 0.55 + Math.random() * 0.4 : 6 + Math.random() * 5).toFixed(2) + 's';
-      d.style.opacity = (0.45 + Math.random() * 0.55).toFixed(2);
-      if (want === 'snow') { const s = 4 + Math.random() * 5; d.style.width = d.style.height = s.toFixed(1) + 'px'; }
-      fx.appendChild(d);
-    }
   }
 
   function render(w) {
@@ -713,53 +536,12 @@
     if (next[0] && next[0].pop != null) more.push('강수확률 ' + next[0].pop + '%');
     $('wxMore').textContent = more.join(' · ');
     $('wxSrc').textContent = '출처: ' + w.source + (w.issued ? ' · ' + w.issued.replace('T', ' ').slice(0, 16) + ' 기준' : '');
-
-    const st = sunTimes(now);
-    $('wxSunset').textContent = '오늘 해 뜸 ' + st.rise.h + ':' + pad(st.rise.m) + ' · 해 짐 ' + st.set.h + ':' + pad(st.set.m) + ' (노을 체크인은 해 지기 40분 전)';
-
-    const box = $('wxHours');
-    box.textContent = '';
-    let lastDay = null;
-    next.forEach((h, i) => {
-      const d = new Date(h.time.slice(0, 16) + ':00+09:00');
-      const hr = Number(h.time.slice(11, 13));
-      const el = document.createElement('div');
-      el.className = 'hour sky-' + h.sky + (i === 0 ? ' now' : '');
-      const t = document.createElement('div'); t.className = 't';
-      const dayKey = h.time.slice(0, 10);
-      if (dayKey !== lastDay) { const dd = document.createElement('span'); dd.className = 'day'; dd.textContent = i === 0 ? '지금' : (Number(h.time.slice(8, 10)) + '일'); t.appendChild(dd); lastDay = dayKey; }
-      t.appendChild(document.createTextNode(hr + '시'));
-      const nightHere = (() => { const s = sunTimes(d); const m = hr * 60; return m < s.rise.h * 60 + s.rise.m || m >= s.set.h * 60 + s.set.m; })();
-      const ic = document.createElement('div'); ic.className = 'i'; ic.textContent = nightHere && h.sky === 'sun' ? '🌙' : SKY[h.sky].icon; ic.title = h.label;
-      const c = document.createElement('div'); c.className = 'c'; c.textContent = Math.round(h.temp) + '°';
-      const p = document.createElement('div'); p.className = 'p';
-      p.textContent = (h.pop != null && h.pop >= 10 ? '💧' + h.pop + '%' : '') + (h.pcp && h.pcp !== '강수없음' && h.pcp !== '0mm' ? ' ' + h.pcp : '');
-      if (nightHere) el.classList.add('is-night');
-      const bar = document.createElement('div'); bar.className = 'bar';
-      const fill = document.createElement('b'); fill.style.width = Math.max(0, Math.min(100, Number(h.pop) || 0)) + '%';
-      bar.appendChild(fill);
-      el.append(t, ic, c, p, bar);
-      el.setAttribute('aria-label', hr + '시 ' + h.label + ' ' + Math.round(h.temp) + '도' + (h.pop != null ? ' 강수확률 ' + h.pop + '퍼센트' : ''));
-      box.appendChild(el);
-    });
-
-    // 한 줄 요약
-    const wet = next.filter(h => h.sky === 'rain' || h.sky === 'snow');
-    let summary;
-    if (!wet.length) summary = '앞으로 24시간 동안 비 소식은 없어요. ' + (next.some(h => h.sky === 'sun') ? '노을 보기 좋은 날이에요.' : '구름이 끼는 시간이 있어요.');
-    else {
-      const first = Number(wet[0].time.slice(11, 13)), firstDay = wet[0].time.slice(0, 10) === next[0].time.slice(0, 10) ? '오늘' : '내일';
-      summary = (cur.sky === 'rain' ? '지금 비가 오고 있어요. ' : firstDay + ' ' + first + '시쯤부터 ' + wet[0].label + ' 소식이 있어요. ') + '비 오는 날엔 처마 아래 노천탕과 실내 미술관을 추천해요.';
-    }
-    $('wxSummary').textContent = summary;
-    $('wxFoot').textContent = '숙소 예시 위치(한림읍 협재리) 기준 예보예요. 실제 날씨와 다를 수 있어요.';
   }
 
   function renderError() {
     liveSky = 'sun'; applySky();
     $('wxIco').textContent = '🌤️'; $('wxTemp').textContent = '--°'; $('wxDesc').textContent = '날씨를 불러오지 못했어요';
     $('wxSrc').textContent = '잠시 뒤 다시 열어 주세요.';
-    $('wxHours').innerHTML = '<div class="wx-error">시간대별 날씨를 불러오지 못했어요.</div>';
   }
 
   // ---------- 비·눈 효과 (캔버스) ----------

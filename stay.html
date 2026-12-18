@@ -104,6 +104,17 @@
   .room .price { font-size: 15px; }
   .room .price b { font-size: 20px; color: var(--basalt); }
   .fine { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .night { background: #211d1a; color: var(--plaster); }
+  .night .kicker { color: var(--clay); }
+  .night .lead, .night .fine { color: #cfc5b8; }
+  .night-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 28px; }
+  .night-grid figure { position: relative; margin: 0; grid-column: span 2; border-radius: 14px; overflow: hidden; background: #000; }
+  .night-grid figure.wide { grid-column: span 3; }
+  .night-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .6s ease; }
+  .night-grid figure.wide img { aspect-ratio: 5 / 2; }
+  .night-grid figure:hover img { transform: scale(1.03); }
+  .night-grid figcaption { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 99px; font-size: 13px; color: #fff; background: rgba(20,17,15,.6); backdrop-filter: blur(3px); }
+  @media (max-width: 760px) { .night-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .night-grid figure.wide { grid-column: span 2; } .night-grid figure { grid-column: span 1; } .night-grid figure:last-child { grid-column: span 2; } .night-grid figure:not(.wide) img { aspect-ratio: 4 / 3; } .night-grid figure:last-child img { aspect-ratio: 16 / 9; } .night-grid figure.wide img { aspect-ratio: 2 / 1; } .night-grid figcaption { font-size: 12px; left: 8px; bottom: 8px; } }
 
   .info { background: var(--basalt); color: var(--linen); }
   .info .kicker { color: var(--clay); }
@@ -460,6 +471,24 @@
       </div>
     </div>
     <p class="fine">2명 기준 1박 가격, 1명 추가 시 1박 3만 원. 웰컴 티·노천탕·주차·자전거 대여 포함. 모두 가상 예시 가격이에요.</p>
+  </div>
+</section>
+
+<section class="night" id="night" aria-labelledby="nightTitle">
+  <div class="wrap">
+    <div class="kicker">After Sunset</div>
+    <h2 id="nightTitle">해 진 뒤의 STAY ROOT</h2>
+    <p class="lead">해가 지면 돌담 아래 발밑 등이 하나씩 켜져요. 대문을 지나 안마당과 거실, 침실까지 밤의 장면이에요.</p>
+    <div class="night-grid">
+      <figure class="wide"><img src="images/night-gate.jpg" alt="해 질 무렵 소나무 아래, 조명이 비추는 현무암 돌담 가운데 나무 대문과 현관이 보이는 독채 정면" loading="lazy" width="835" height="325"><figcaption>돌담 대문</figcaption></figure>
+      <figure class="wide"><img src="images/night-aerial.jpg" alt="위에서 내려다본 독채: 소나무 숲 속 네모난 현무암 돌담 안에 이끼 안마당과 불 켜진 집이 있어요" loading="lazy" width="833" height="325"><figcaption>위에서 본 독채</figcaption></figure>
+      <figure class="wide"><img src="images/night-courtyard.jpg" alt="굽은 소나무와 디딤돌이 놓인 이끼 안마당 너머로 불 켜진 거실이 보이는 독채" loading="lazy" width="834" height="299"><figcaption>이끼 안마당</figcaption></figure>
+      <figure class="wide"><img src="images/night-entrance.jpg" alt="현무암 돌벽과 나무 문 사이 처마 밑 현관, 바닥 조명 너머로 정원이 보여요" loading="lazy" width="833" height="299"><figcaption>처마 밑 현관</figcaption></figure>
+      <figure><img src="images/night-living.jpg" alt="스탠드 불빛이 켜진 거실, 큰 유리문 너머로 조명 비친 돌담 정원이 보여요" loading="lazy" width="571" height="309"><figcaption>정원을 보는 거실</figcaption></figure>
+      <figure><img src="images/night-bedroom.jpg" alt="나무 벽과 양쪽 스탠드가 있는 침실, 통유리 너머로 밤의 정원이 보여요" loading="lazy" width="521" height="309"><figcaption>통유리 침실</figcaption></figure>
+      <figure><img src="images/night-path.jpg" alt="소나무와 높은 현무암 돌담 사이로 발밑 등이 비추는 디딤돌 길" loading="lazy" width="571" height="309"><figcaption>돌담 사이 밤길</figcaption></figure>
+    </div>
+    <p class="fine">기획용으로 만든 예시 이미지예요. 실제 숙소 사진이 아니에요.</p>
   </div>
 </section>
 

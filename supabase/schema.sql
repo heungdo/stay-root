@@ -27,12 +27,14 @@ create table if not exists public.stay_records (
   answer        text not null default '' check (char_length(answer) <= 600),
   items         jsonb not null default '[]'::jsonb check (
                   jsonb_typeof(items) = 'array' and jsonb_array_length(items) <= 10 and char_length(items::text) <= 4000),
-  answer_source text not null default '' check (char_length(answer_source) <= 20),
-  -- 여행 맞춤 정보 기록은 여행 날짜가 꼭 있어야 해요
-  constraint planner_dates check (source <> 'planner' or (
-                  conditions->>'start' ~ '^\d{4}-\d{2}-\d{2}$' and conditions->>'end' ~ '^\d{4}-\d{2}-\d{2}$'))
+  answer_source text not null default '' check (char_length(answer_source) <= 20)
 );
 create index if not exists stay_records_user_time_idx on public.stay_records (user_id, created_at desc);
+
+-- 여행 맞춤 정보 기록은 여행 날짜가 꼭 있어야 해요 (날짜 칸이 비어 있어도 거절되게 coalesce로 막아요)
+alter table public.stay_records drop constraint if exists planner_dates;
+alter table public.stay_records add constraint planner_dates check (source <> 'planner' or (
+  coalesce(conditions->>'start', '') ~ '^\d{4}-\d{2}-\d{2}$' and coalesce(conditions->>'end', '') ~ '^\d{4}-\d{2}-\d{2}$'));
 
 -- 접근 규칙
 alter table public.stay_records enable row level security;

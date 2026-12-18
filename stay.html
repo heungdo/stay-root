@@ -17,7 +17,7 @@
   .demo-bar b { color: #fff; }
 
   nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 4vw, 48px); background: rgba(247,244,239,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--plaster); }
-  nav .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .12em; text-decoration: none; }
+  nav .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .12em; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
   nav .logo img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
   nav .links { display: flex; gap: 18px; font-size: 14px; }
   nav .links a { text-decoration: none; color: var(--muted); }
@@ -197,6 +197,8 @@
   .acct button, .acct a { font: inherit; font-size: 13px; color: var(--oak); background: transparent; border: 1px solid var(--plaster); border-radius: 99px; padding: 5px 11px; cursor: pointer; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
   .acct button:hover, .acct a:hover { border-color: var(--oak); }
   @media (max-width: 640px) { .acct .who { display: none; } }
+  @media (max-width: 400px) { nav .logo { letter-spacing: .06em; } .acct { gap: 6px; } .acct button, .acct a { padding: 5px 9px; } }
+  @media (max-width: 360px) { nav { gap: 8px; } nav .logo img { display: none; } }
   .gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(32,28,24,.62); backdrop-filter: blur(4px); }
   .gate[hidden], .gate [hidden] { display: none !important; }
   .gate-box { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--paper); border-radius: 22px; padding: clamp(20px, 4vw, 32px); box-shadow: 0 24px 70px rgba(0,0,0,.35); }

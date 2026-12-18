@@ -212,7 +212,7 @@ function Handle-Api($ctx, [string]$path) {
 
 # ---------- 화면 파일: 정해 둔 것만 내보내요 (private·scripts·.git 등은 절대 안 보냄) ----------
 $TYPES = @{ '.html' = 'text/html; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'; '.json' = 'application/json; charset=utf-8'; '.jpg' = 'image/jpeg'; '.png' = 'image/png' }
-$ALLOW = '^/(stay\.html|concierge\.html|kakao-config\.js|concierge-config\.js|weather\.json|tour\.json|images/[A-Za-z0-9_-]+\.(jpg|png)|data/[A-Za-z0-9_-]+\.json)$'
+$ALLOW = '^/(stay\.html|concierge\.html|kakao-config\.js|supabase-config\.js|concierge-config\.js|weather\.json|tour\.json|images/[A-Za-z0-9_-]+\.(jpg|png)|data/[A-Za-z0-9_-]+\.json)$'
 function Handle-Request($ctx) {
   $path = $ctx.Request.Url.AbsolutePath
   if ($path.StartsWith('/api/')) { Handle-Api $ctx $path; return }

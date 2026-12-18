@@ -14,6 +14,15 @@
 | 뒤로 가기 | 노을지기 창이 열려 있으면 닫기 → 이전 화면 → 앱 닫기 |
 | 인터넷이 끊기면 | "인터넷에 연결되지 않았어요" 안내와 [다시 시도] 버튼 |
 
+## 내려받기
+
+![STAY ROOT 앱 받기 QR코드](../docs/stay-root-app-qr.png)
+
+- 주소: https://github.com/heungdo/stay-root/releases/latest/download/stay-root.apk (늘 가장 최근 버전, 로그인 없이 받아요)
+- 버전별 목록: https://github.com/heungdo/stay-root/releases
+- QR코드 다시 만들기: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\make_app_qr.ps1` (바깥 라이브러리 없이 `scripts/QrMini.cs`로 그려요)
+- 새 버전을 올릴 때도 파일 이름을 `stay-root.apk`로 하면 QR코드는 그대로 써요.
+
 ## APK 만들기 (GitHub가 자동으로)
 
 내 컴퓨터에는 Java·안드로이드 SDK가 없어도 돼요. GitHub Actions가 만들어 줘요.

@@ -299,7 +299,7 @@
         <button class="btn dark" type="submit" id="authSubmit">로그인</button>
       </form>
       <div class="gate-off" id="gateOff" hidden>
-        로그인은 내 컴퓨터에서 연 <b>테스트 서버</b>에서만 돼요. 이 주소(GitHub Pages)에는 가입자 정보를 저장할 서버가 없어요.<br>
+        이 주소(GitHub Pages)에는 가입자 정보를 저장할 서버가 없어서 로그인할 수 없어요.<br>로그인은 <b>Vercel 온라인 주소</b>나 내 컴퓨터에서 연 <b>테스트 서버</b>에서 돼요.<br>
         테스트 서버 여는 법: <code>scripts/stay-test-server.ps1</code> 실행 → <code>http://127.0.0.1:8794/</code>
       </div>
       <div class="gate-foot">
@@ -1107,7 +1107,8 @@
 </script>
 <script>
 // ---------- 가입·로그인: '로그인 없이 쓰기' / '로그인하고 쓰기' + 내 추천 기록 ----------
-// - 가입자 정보와 기록은 테스트 서버(scripts/stay-test-server.ps1)의 JSON 파일에만 저장해요. 브라우저에는 저장하지 않아요.
+// - 가입자 정보와 기록은 서버에만 저장해요. 브라우저에는 저장하지 않아요.
+//   온라인(Vercel): api/stay.js → Supabase 데이터베이스 / 내 컴퓨터: scripts/stay-test-server.ps1 → private/*.json
 // - 브라우저(이 탭)에는 고른 방식과 로그인 열쇠(token)만 잠깐 두고, 탭을 닫으면 사라져요.
 // - 로그인 없이 쓰면 노을지기·여행 맞춤 정보의 결과를 서버로 보내지 않아요.
 // - 기록의 주인은 서버가 로그인 열쇠로 정해요. 그래서 다른 사람의 기록은 보이지 않아요.

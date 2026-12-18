@@ -14,3 +14,12 @@ window.OLLE_AI = {
   model: '',           // 중계 서버가 어떤 모델을 쓸지 알려 줄 때만 씁니다 (비워도 됩니다)
   timeoutMs: 15000     // 이 시간 안에 답이 없으면 규칙 추천으로 돌아갑니다
 };
+
+// 오름 도우미(챗봇) 연결 설정 — 'off'이면 "오름 도우미" 버튼이 안 보입니다.
+//   'http' : endpoint 로 { question, history } 를 보내고 { answer } 를 받습니다. (규칙: prompts/chat-prompt.md)
+// 이 파일도 웹에 공개되니 키는 쓰지 마세요.
+window.OLLE_CHAT = {
+  mode: 'off',
+  endpoint: '',        // 예: '/chat' 또는 'https://내-중계-서버.example.com/chat'
+  timeoutMs: 120000    // 이 시간 안에 답이 없으면 "답을 가져오지 못했어요"를 보여 줍니다
+};

@@ -274,6 +274,34 @@
   #s-error p { margin: 0 0 18px; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* 오름 도우미(챗봇) 대화창: 아래에서 올라오는 시트. 화면 어디서든 홈·지도·발견에서 열 수 있어요 */
+  .chat-fab { display: none; position: absolute; right: 14px; bottom: 78px; z-index: 20; border: 0; border-radius: 99px; min-height: var(--tap); padding: 0 16px; align-items: center; gap: 6px; background: var(--night); color: #fff; font-size: 14px; font-weight: 800; box-shadow: 0 6px 16px rgba(31,43,77,.3); }
+  .chat-fab.on { display: flex; }
+  .chat-back { position: absolute; inset: 0; z-index: 30; background: rgba(15,25,40,.45); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .chat { position: absolute; left: 0; right: 0; bottom: 0; height: 76%; z-index: 31; display: flex; flex-direction: column; background: var(--paper); border-radius: 22px 22px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,.18); transform: translateY(105%); visibility: hidden; transition: transform .25s ease-out, visibility 0s .25s; }
+  .app.chat-open .chat { transform: none; visibility: visible; transition: transform .25s ease-out; }
+  .app.chat-open .chat-back { opacity: 1; pointer-events: auto; }
+  .chat-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 8px 10px 18px; border-bottom: 1px solid var(--line); }
+  .chat-head h2 { margin: 0; font-size: 17px; }
+  .chat-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .chat-head button { border: 0; background: none; min-width: var(--tap); min-height: var(--tap); font-size: 14px; font-weight: 700; color: var(--sea-ink); }
+  .chat-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { display: flex; gap: 8px; align-items: flex-start; max-width: 100%; }
+  .msg.me { justify-content: flex-end; }
+  .msg .av { width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 17px; background: #e3f0f1; }
+  .msg .bubble { max-width: 80%; padding: 9px 12px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .msg.bot .bubble { background: #fff; color: var(--ink); border-radius: 4px 14px 14px 14px; }
+  .msg.me .bubble { background: var(--sea-ink); color: #fff; border-radius: 14px 4px 14px 14px; }
+  .msg .bubble.err { background: #fff1e8; color: #7a2f0e; }
+  .msg .bubble.thinking { color: var(--muted); }
+  .msg .bubble.thinking { animation: think 1.4s ease-in-out infinite; }
+  @keyframes think { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { .msg .bubble.thinking { animation: none; } .chat { transition: none; } }
+  .chat-form { flex: none; display: flex; gap: 8px; padding: 10px 12px 14px; border-top: 1px solid var(--line); background: #fff; }
+  .chat-form input { flex: 1; min-width: 0; min-height: var(--tap); border: 1.5px solid #c9d2d8; border-radius: 14px; padding: 0 12px; font-size: 16px; font-family: inherit; color: var(--ink); background: #fff; }
+  .chat-form input:focus { outline: 2px solid var(--sea); outline-offset: 1px; }
+  .chat-form .btn { padding: 0 16px; }
 </style>
 </head>
 <body>
@@ -492,6 +520,21 @@
     </div>
   </section>
 
+  <!-- 오름 도우미(챗봇): 연결 설정(config.js의 OLLE_CHAT)이 꺼져 있으면 버튼도 대화창도 안 보여요 -->
+  <button class="chat-fab" id="chatFab" type="button" aria-haspopup="dialog">💬 오름 도우미</button>
+  <div class="chat-back" id="chatBack"></div>
+  <section class="chat" id="chat" role="dialog" aria-label="오름 도우미" hidden>
+    <div class="chat-head">
+      <div><h2>오름 도우미</h2><p>저장된 오름 정보만 가지고 답해요</p></div>
+      <button type="button" id="chatClose">닫기</button>
+    </div>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="대화"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <input id="chatInput" type="text" maxlength="200" placeholder="예: 새별오름은 몇 분 걸려요?" aria-label="궁금한 오름을 입력하세요" enterkeyhint="send">
+      <button class="btn primary" id="chatSend" type="submit">보내기</button>
+    </form>
+  </section>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 </div>
@@ -684,6 +727,7 @@
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
     ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart, prefs: renderPrefs, result: renderResult })[name]();
     const sc = $('#s-' + name + ' .scroll'); if (sc) sc.scrollTop = 0;
+    updateChatFab(name);
   }
   function back() {
     const prev = state.history.pop();
@@ -700,6 +744,60 @@
     const t = $('#toast'); t.textContent = msg; t.classList.add('on');
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600);
   }
+
+  // ---------- 오름 도우미 (챗봇) ----------
+  // 질문하면 답만 해요. 되묻지 않고, 코스도 짜 주지 않고, 저장된 오름 정보(oreums.json)에 없는 건 "없어요"라고 말해요.
+  // 답은 config.js의 OLLE_CHAT.endpoint 로 보내서 받아 와요 (규칙: prompts/chat-prompt.md). 꺼져 있으면 버튼이 안 보여요.
+  const CHAT = Object.assign({ mode: 'off', endpoint: '', timeoutMs: 120000 }, window.OLLE_CHAT || {});
+  const chatOn = () => CHAT.mode === 'http' && !!CHAT.endpoint;
+  const CHAT_SCREENS = ['home', 'map', 'discover'];
+  const chatLog = [];          // 서버에 이어서 보낼 앞선 대화 {role:'user'|'bot', text}
+  let chatBusy = false;
+
+  function chatAdd(role, text, cls) {
+    const row = document.createElement('div'); row.className = 'msg ' + role;
+    if (role === 'bot') { const av = document.createElement('div'); av.className = 'av'; av.setAttribute('aria-hidden', 'true'); av.textContent = '⛰'; row.appendChild(av); }
+    const b = document.createElement('div'); b.className = 'bubble' + (cls ? ' ' + cls : ''); b.textContent = text;   // textContent라 답 안의 태그가 실행되지 않아요
+    row.appendChild(b);
+    const log = $('#chatLog'); log.appendChild(row); log.scrollTop = log.scrollHeight;
+    return row;
+  }
+  function chatOpen(open) {
+    const app = $('#app'); app.classList.toggle('chat-open', open);
+    $('#chat').inert = !open;
+    if (open) setTimeout(() => $('#chatInput').focus(), 260); else if (document.activeElement && $('#chat').contains(document.activeElement)) $('#chatFab').focus();
+  }
+  function updateChatFab(name) {
+    const show = chatOn() && CHAT_SCREENS.includes(name);
+    $('#chatFab').classList.toggle('on', show);
+    if (!show) chatOpen(false);
+  }
+  async function chatSend(text) {
+    const q = text.trim(); if (!q || chatBusy) return;
+    chatBusy = true; $('#chatSend').disabled = true; $('#chatLog').setAttribute('aria-busy', 'true');
+    chatAdd('me', q); $('#chatInput').value = '';
+    const wait = chatAdd('bot', '생각하는 중…', 'thinking'); wait.setAttribute('role', 'status');
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), CHAT.timeoutMs);
+    let answer = '';
+    try {
+      const res = await fetch(CHAT.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, history: chatLog.slice(-6) }), signal: ctl.signal });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      if (typeof j.answer === 'string') answer = j.answer.trim();
+    } catch (e) { answer = ''; }
+    clearTimeout(timer);
+    wait.remove();
+    if (answer) { chatAdd('bot', answer); chatLog.push({ role: 'user', text: q }, { role: 'bot', text: answer }); }
+    else chatAdd('bot', '지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.', 'err');
+    chatBusy = false; $('#chatSend').disabled = false; $('#chatLog').removeAttribute('aria-busy'); $('#chatInput').focus();
+  }
+  $('#chat').hidden = !chatOn(); $('#chat').inert = true;
+  chatAdd('bot', '안녕하세요, 오름 도우미예요. 궁금한 오름을 물어보세요');
+  $('#chatFab').addEventListener('click', () => chatOpen(true));
+  $('#chatClose').addEventListener('click', () => chatOpen(false));
+  $('#chatBack').addEventListener('click', () => chatOpen(false));
+  $('#chatForm').addEventListener('submit', e => { e.preventDefault(); chatSend($('#chatInput').value); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#app').classList.contains('chat-open')) chatOpen(false); });
 
   // ---------- 1. 첫 실행 ----------
   function renderStart() { $('#startClock').textContent = SCENES[state.scene].clock; }

@@ -3,7 +3,7 @@
 # - 가입은 아이디와 비밀번호만 받아요. 이름·전화번호·이메일은 받지 않아요.
 # - 비밀번호는 그대로 저장하지 않아요. 사람마다 다른 소금(salt)을 섞어 PBKDF2-SHA256으로 12만 번 돌린 해시만 저장해요.
 #   해시에서 비밀번호를 되돌릴 수 없어요.
-# - 가입자는 private\stay-users.json, 로그인한 사람의 기록(여행 맞춤 정보에서 찾아본 일정)은 private\stay-records.json 에 저장해요.
+# - 가입자는 private\stay-users.json, 로그인한 사람의 추천 기록(노을지기 대화·여행 맞춤 정보 결과)은 private\stay-records.json 에 저장해요.
 #   브라우저에는 저장하지 않아요. private\ 폴더는 .gitignore 에 있어서 GitHub에 올라가지 않아요.
 # - 로그인하면 임시 열쇠(token)를 주고 서버 메모리에만 둬요. 서버를 끄면 모두 로그아웃돼요.
 # - 시험용이에요. 실제로 공개하려면 https 와 전용 서버가 필요해요.
@@ -18,9 +18,12 @@ $utf8 = New-Object System.Text.UTF8Encoding $false
 $usersFile = Join-Path $root 'private\stay-users.json'
 $recordsFile = Join-Path $root 'private\stay-records.json'
 $HASH_ITER = 120000
-$MAX_RECORDS = 20
-$REGIONS = 'hallim', 'aewol', 'jeju', 'jocheon', 'seongsan', 'seogwipo', 'namwon', 'daejeong'
-$WITH = '', '혼자', '커플', '가족(아이와)', '부모님과', '친구와'
+$MAX_RECORDS = 100
+$SOURCES = 'concierge', 'planner'
+$CATEGORIES = '맛집', '가 볼 곳', '질문', '행사·맛집'
+$TRANSPORTS = '자동차', '버스(대중교통)', '걸어서', '자전거', '선택 안 함'
+$TIMES = '아침', '낮', '노을 무렵', '저녁', '상관없음'
+$COMPANIONS = '혼자', '커플', '가족(아이와)', '부모님과', '친구와', '선택 안 함'
 
 function Now { Get-Date -Format HH:mm:ss }
 function Read-File([string]$f) { if (Test-Path -LiteralPath $f) { return [IO.File]::ReadAllText($f, $utf8) | ConvertFrom-Json } return $null }
@@ -37,7 +40,7 @@ $u0 = Read-File $usersFile
 if ($u0) { foreach ($u in @($u0.users)) { if ($u) { [void]$users.Add($u) } } }
 $records = @{}   # 아이디 -> ArrayList
 $r0 = Read-File $recordsFile
-if ($r0 -and $r0.records) { foreach ($p in $r0.records.PSObject.Properties) { $l = New-Object System.Collections.ArrayList; foreach ($x in @($p.Value)) { if ($x) { [void]$l.Add($x) } }; $records[$p.Name] = $l } }
+if ($r0 -and $r0.records) { foreach ($p in $r0.records.PSObject.Properties) { $l = New-Object System.Collections.ArrayList; foreach ($x in @($p.Value)) { if ($x -and $x.id) { [void]$l.Add($x) } }; $records[$p.Name] = $l } }
 function Save-Users { Write-File $usersFile ([pscustomobject]@{ users = @($users) }) }
 function Save-Records { $o = [ordered]@{}; foreach ($k in $records.Keys) { $o[$k] = @($records[$k]) }; Write-File $recordsFile ([pscustomobject]@{ records = [pscustomobject]$o }) }
 
@@ -83,6 +86,45 @@ function Read-Json($ctx, [int]$max) {
   try { return ((New-Object System.IO.StreamReader($ctx.Request.InputStream, $utf8)).ReadToEnd() | ConvertFrom-Json) } catch { return $null }
 }
 function Test-Date([string]$s) { $d = [datetime]::MinValue; return ($s -match '^\d{4}-\d{2}-\d{2}$' -and [datetime]::TryParseExact($s, 'yyyy-MM-dd', $null, 'None', [ref]$d)) }
+function Cut($v, [int]$n) { $t = ([string]$v).Trim() -replace '[\x00-\x08\x0B\x0C\x0E-\x1F]', ''; if ($t.Length -gt $n) { $t = $t.Substring(0, $n) }; return $t }
+function Pick($v, $allowed, $def) { $t = [string]$v; if ($t -cin $allowed) { return $t } return $def }
+# 받은 기록에서 표에 있는 칸만, 정해진 값·길이만 골라 담아요 (그 밖의 것은 버려요). 번호·날짜시간은 서버가 정해요.
+function Clean-Record($in) {
+  if (-not $in) { return $null }
+  $src = [string]$in.source; $cat = [string]$in.category
+  if ($src -cnotin $SOURCES -or $cat -cnotin $CATEGORIES) { return $null }
+  $c = $in.conditions
+  $cond = [ordered]@{
+    transport = Pick $c.transport $TRANSPORTS '선택 안 함'
+    time      = Pick $c.time $TIMES '상관없음'
+    companion = Pick $c.companion $COMPANIONS '선택 안 함'
+  }
+  if ($src -eq 'concierge') { $cond.want = Cut $c.want 30 }
+  else {
+    if (-not (Test-Date ([string]$c.start)) -or -not (Test-Date ([string]$c.end))) { return $null }
+    $cond.start = [string]$c.start; $cond.end = [string]$c.end; $cond.region = Cut $c.region 20
+  }
+  $items = New-Object System.Collections.ArrayList
+  foreach ($it in @($in.items | Select-Object -First 10)) {
+    if (-not $it) { continue }
+    $nm = Cut $it.name 60; $rs = Cut $it.reason 240
+    if ($nm -and $rs) { [void]$items.Add([pscustomobject]@{ name = $nm; kind = (Cut $it.kind 10); distance = (Cut $it.distance 40); reason = $rs }) }
+  }
+  $q = Cut $in.question 300
+  if (-not $q) { return $null }
+  $now = [DateTime]::UtcNow.AddHours(9)
+  $hex = -join ((New-Bytes 3) | ForEach-Object { $_.ToString('x2') })
+  return [pscustomobject]@{
+    id = 'r-' + $now.ToString('yyyyMMdd') + '-' + $hex
+    createdAt = $now.ToString('yyyy-MM-ddTHH:mm:ss') + '+09:00'
+    source = $src; category = $cat
+    conditions = [pscustomobject]$cond
+    question = $q
+    answer = (Cut $in.answer 600)
+    items = $items
+    answerSource = (Cut $in.answerSource 20)
+  }
+}
 
 # ---------- API ----------
 function Handle-Api($ctx, [string]$path) {
@@ -130,21 +172,31 @@ function Handle-Api($ctx, [string]$path) {
   $list = $records[$s.id]
   if ($method -eq 'GET' -and $path -eq '/api/me') { Send-Json $ctx 200 @{ ok = $true; id = $s.id }; return }
   if ($method -eq 'POST' -and $path -eq '/api/logout') { $sessions.Remove($s.token); Send-Json $ctx 200 @{ ok = $true }; return }
-  if ($method -eq 'GET' -and $path -eq '/api/records') { $arr = $list; if (-not $arr) { $arr = New-Object System.Collections.ArrayList }; Send-Json $ctx 200 @{ ok = $true; records = $arr }; return }
+  # 기록은 언제나 '로그인한 사람(서버가 열쇠로 확인한 아이디)'의 목록 안에서만 찾고 지워요
+  if ($method -eq 'GET' -and $path -eq '/api/records') {   # 목록: 요약만
+    $arr = New-Object System.Collections.ArrayList
+    if ($list) { foreach ($r in $list) { [void]$arr.Add([pscustomobject]@{ id = $r.id; createdAt = $r.createdAt; source = $r.source; category = $r.category; conditions = $r.conditions; question = $r.question; itemCount = @($r.items).Count }) } }
+    Send-Json $ctx 200 @{ ok = $true; records = $arr }; return
+  }
+  if ($path -match '^/api/records/(r-\d{8}-[0-9a-f]{6})$') {
+    $rid = $Matches[1]
+    $rec = $null; if ($list) { $rec = $list | Where-Object { $_.id -eq $rid } | Select-Object -First 1 }
+    if (-not $rec) { Send-Json $ctx 404 @{ error = '기록을 찾을 수 없어요' }; return }
+    if ($method -eq 'GET') { Send-Json $ctx 200 @{ ok = $true; record = $rec }; return }
+    if ($method -eq 'DELETE') { $list.Remove($rec); Save-Records; Write-Output "$(Now) 기록 지움: $($s.id) $rid"; Send-Json $ctx 200 @{ ok = $true }; return }
+  }
   if ($method -eq 'POST' -and $path -eq '/api/records') {
-    $in = Read-Json $ctx 2000
-    # 받은 내용에서 쓰는 칸만, 정해진 값만 골라 담아요 (그 밖의 글은 버려요)
-    if (-not $in -or -not (Test-Date ([string]$in.start)) -or -not (Test-Date ([string]$in.end)) -or ([string]$in.region) -cnotin $REGIONS -or ([string]$in.with) -cnotin $WITH) {
-      Send-Json $ctx 400 @{ error = '저장할 기록이 맞지 않아요' }; return
-    }
+    $rec = Clean-Record (Read-Json $ctx 20000)
+    if (-not $rec) { Send-Json $ctx 400 @{ error = '저장할 기록이 맞지 않아요' }; return }
     if (-not $list) { $list = New-Object System.Collections.ArrayList; $records[$s.id] = $list }
-    $list.Insert(0, [pscustomobject]@{ type = 'plan'; start = [string]$in.start; end = [string]$in.end; region = [string]$in.region; with = [string]$in.with; savedAt = (Get-Date).ToString('s') })
+    $list.Insert(0, $rec)
     while ($list.Count -gt $MAX_RECORDS) { $list.RemoveAt($list.Count - 1) }
     Save-Records
-    Send-Json $ctx 200 @{ ok = $true; records = $list }
+    Write-Output "$(Now) 기록 저장: $($s.id) $($rec.id) ($($rec.source) · $($rec.category))"
+    Send-Json $ctx 200 @{ ok = $true; id = $rec.id }
     return
   }
-  if ($method -eq 'DELETE' -and $path -eq '/api/records') { $records.Remove($s.id); Save-Records; Send-Json $ctx 200 @{ ok = $true; records = (New-Object System.Collections.ArrayList) }; return }
+  if ($method -eq 'DELETE' -and $path -eq '/api/records') { $records.Remove($s.id); Save-Records; Send-Json $ctx 200 @{ ok = $true }; return }
   if ($method -eq 'DELETE' -and $path -eq '/api/account') {
     $u = $users | Where-Object { $_.id -eq $s.id } | Select-Object -First 1
     if ($u) { $users.Remove($u) }

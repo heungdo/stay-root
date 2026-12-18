@@ -18,10 +18,7 @@
 
   nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 4vw, 48px); background: rgba(247,244,239,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--plaster); }
   nav .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .12em; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
-  nav .logo img { width: 40px; height: 40px; border-radius: 11px; object-fit: cover; }
-  nav .logo .word { display: flex; flex-direction: column; line-height: 1.1; }
-  nav .logo .word b { font-size: 17px; letter-spacing: .14em; }
-  nav .logo .word small { font-size: 10.5px; font-weight: 500; letter-spacing: .08em; color: var(--muted); margin-top: 3px; }
+  nav .logo img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
   nav .links { display: flex; gap: 18px; font-size: 14px; }
   nav .links a { text-decoration: none; color: var(--muted); }
   nav .links a:hover { color: var(--basalt); }
@@ -177,11 +174,8 @@
   .acct .who b { color: var(--basalt); }
   .acct button, .acct a { font: inherit; font-size: 13px; color: var(--oak); background: transparent; border: 1px solid var(--plaster); border-radius: 99px; padding: 5px 11px; cursor: pointer; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
   .acct button:hover, .acct a:hover { border-color: var(--oak); }
-  .acct .solid { background: var(--basalt); color: var(--linen); border-color: var(--basalt); }
-  .acct .solid:hover { background: #000; }
   @media (max-width: 640px) { .acct .who { display: none; } }
-  @media (max-width: 640px) { nav .logo .word small { display: none; } nav .logo .word b { font-size: 15px; } nav .logo img { width: 34px; height: 34px; } }
-  @media (max-width: 400px) { nav { gap: 8px; } nav .logo { gap: 7px; } nav .logo .word b { letter-spacing: .06em; font-size: 14px; } .acct { gap: 5px; } .acct button, .acct a { padding: 5px 8px; font-size: 12px; } }
+  @media (max-width: 400px) { nav .logo { letter-spacing: .06em; } .acct { gap: 6px; } .acct button, .acct a { padding: 5px 9px; } }
   @media (max-width: 360px) { nav { gap: 8px; } nav .logo img { display: none; } }
   .gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(32,28,24,.62); backdrop-filter: blur(4px); }
   .gate[hidden], .gate [hidden] { display: none !important; }
@@ -213,33 +207,6 @@
   .gate-off { background: var(--linen); border-radius: 14px; padding: 14px; font-size: 14px; }
   .gate-off code { font-size: 12px; background: #fff; padding: 1px 6px; border-radius: 6px; }
   .mine { background: var(--linen); }
-  .reserve { background: #fff; }
-  .res-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; margin-top: 22px; background: var(--linen); border: 1px solid var(--plaster); border-radius: 18px; padding: clamp(16px, 3vw, 24px); }
-  .res-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); min-width: 0; }
-  .res-form .opt { font-weight: 400; }
-  .res-form input[type=date], .res-form input[type=text], .res-form select { font: inherit; font-size: 16px; color: var(--basalt); padding: 10px 12px; border: 1px solid var(--clay); border-radius: 12px; background: #fff; min-height: 46px; width: 100%; box-sizing: border-box; }
-  .res-form input:focus, .res-form select:focus { outline: 2px solid var(--oak); outline-offset: 1px; }
-  .res-form .res-wide { grid-column: 1 / -1; }
-  .res-form .res-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; color: var(--basalt); font-size: 14px; }
-  .res-form .res-check input { width: 18px; height: 18px; accent-color: var(--oak); }
-  .res-form .btn { justify-content: center; }
-  .res-busy { font-size: 13px; color: var(--muted); }
-  .res-busy b { color: var(--sunset); font-weight: 600; }
-  .res-sum { background: var(--basalt); color: var(--linen); border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.6; }
-  .res-sum:empty { display: none; }
-  .res-sum b { color: #fff; font-size: 20px; }
-  @media (max-width: 760px) { .res-form { grid-template-columns: 1fr 1fr; } .res-form > label:first-child { grid-column: 1 / -1; } }
-  .myres { background: var(--linen); }
-  .res-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
-  .res-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid var(--plaster); border-radius: 14px; padding: 14px 16px; }
-  .res-list li.off { opacity: .6; }
-  .res-list .code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--oak); letter-spacing: .04em; }
-  .res-list .main { flex: 1 1 260px; min-width: 0; }
-  .res-list .main b { display: block; font-size: 16px; margin: 3px 0; }
-  .res-list .sub { font-size: 13px; color: var(--muted); }
-  .res-badge { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: #E3EBDD; color: var(--moss); margin-left: 6px; }
-  .res-badge.off { background: #eee; color: #777; }
-  .res-badge.done { background: var(--linen); color: var(--muted); }
   .mine[hidden] { display: none; }
   .mine-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
   .mine-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid var(--plaster); border-radius: 14px; padding: 12px 16px; }
@@ -273,9 +240,9 @@
 <div class="demo-bar"><b>가상 숙소 홈페이지</b> · 부트캠프 과제용으로 만든 페이지예요. 실제 예약은 받지 않고, 가격·위치·맛집은 기획용 예시예요.</div>
 
 <nav>
-  <a class="logo" href="#top" aria-label="ROOT STAY 처음으로"><img src="images/brand-mark.png" alt="" width="40" height="40"><span class="word"><b>ROOT STAY</b><small>노을이 머무는 집</small></span></a>
+  <a class="logo" href="#top"><img src="images/stay-root-logo.jpg" alt="">STAY ROOT</a>
   <div class="links">
-    <a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#reserve">예약</a><a href="#map">주변 지도</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
+    <a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#map">주변 지도</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
   </div>
   <div class="acct" id="acct" aria-live="polite"></div>
 </nav>
@@ -283,13 +250,13 @@
 <!-- 처음 화면: 로그인 없이 쓰기 / 로그인하고 쓰기 -->
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
   <div class="gate-box">
-    <div class="logo"><img src="images/brand-mark.png" alt="">ROOT STAY</div>
+    <div class="logo"><img src="images/stay-root-logo.jpg" alt="">STAY ROOT</div>
     <div id="gatePick">
       <h2 id="gateTitle">어떻게 둘러볼까요?</h2>
-      <p class="lead">로그인하지 않아도 둘러보고 노을지기에게 물어볼 수 있어요. 로그인하면 객실을 예약하고 예약을 확인할 수 있고, 추천받은 내용도 '내 추천 기록'에 남아요.</p>
+      <p class="lead">로그인하지 않아도 모든 기능을 쓸 수 있어요. 로그인하면 노을지기에게 추천받은 내용을 '내 추천 기록'에 남겨 다른 기기에서도 다시 볼 수 있어요.</p>
       <div class="gate-pick">
         <button type="button" id="gateGuest"><span class="ic" aria-hidden="true">🌿</span><b>로그인 없이 쓰기</b><span>지금처럼 바로 써요. 아무 기록도 남기지 않아요.</span></button>
-        <button type="button" id="gateUser"><span class="ic" aria-hidden="true">🔑</span><b>로그인하고 쓰기</b><span>가입하거나 로그인해요. 예약과 추천 기록이 내 계정에 남아요.</span></button>
+        <button type="button" id="gateUser"><span class="ic" aria-hidden="true">🔑</span><b>로그인하고 쓰기</b><span>가입하거나 로그인해요. 추천받은 내용이 내 추천 기록에 남아요.</span></button>
       </div>
     </div>
     <div id="gateAuth" hidden>
@@ -417,36 +384,6 @@
       </div>
     </div>
     <p class="fine">2명 기준 1박 가격, 1명 추가 시 1박 3만 원. 웰컴 티·노천탕·주차·자전거 대여 포함. 모두 가상 예시 가격이에요.</p>
-  </div>
-</section>
-
-<section class="reserve" id="reserve" aria-labelledby="resTitle">
-  <div class="wrap">
-    <div class="kicker">Reservation</div>
-    <h2 id="resTitle">예약하기</h2>
-    <p class="lead">객실과 날짜를 고르면 요금이 바로 계산돼요. 예약은 로그인한 뒤에 할 수 있어요.</p>
-    <form class="res-form" id="resForm" novalidate>
-      <label>객실<select id="resRoom"><option value="돌담채">돌담채 · 최대 3명</option><option value="이끼채">이끼채 · 최대 4명</option></select></label>
-      <label>체크인<input type="date" id="resIn" required></label>
-      <label>체크아웃<input type="date" id="resOut" required></label>
-      <label>인원<select id="resGuests"></select></label>
-      <label class="res-wide"><span>요청 사항 <span class="opt">(선택, 200자까지)</span></span><input type="text" id="resReq" maxlength="200" placeholder="예: 저녁 8시쯤 도착해요"></label>
-      <label class="res-check res-wide"><input type="checkbox" id="resTea"> 노을 체크인 신청 (일몰 40분 전 툇마루에 웰컴 티)</label>
-      <div class="res-busy res-wide" id="resBusy"></div>
-      <div class="res-sum res-wide" id="resSum" aria-live="polite"></div>
-      <p class="gate-err res-wide" id="resErr" role="alert"></p>
-      <button class="btn res-wide" type="submit" id="resSubmit">예약하기</button>
-    </form>
-    <p class="fine">가상 예약이에요. 실제 예약·결제는 되지 않고, 이름·전화번호·이메일은 받지 않아요. 같은 객실에 날짜가 겹치는 예약은 받지 않아요.</p>
-  </div>
-</section>
-
-<section class="myres" id="myres" aria-labelledby="myresTitle">
-  <div class="wrap">
-    <div class="kicker">My Reservation</div>
-    <h2 id="myresTitle">예약 확인</h2>
-    <p class="lead">내가 한 예약만 보여요. 체크인 전날까지는 여기서 취소할 수 있어요.</p>
-    <div id="myresBody"></div>
   </div>
 </section>
 
@@ -896,7 +833,7 @@
   const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
                set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} },
                del: k => { try { sessionStorage.removeItem(k); } catch (e) {} } };
-  let me = null, records = [], myRes = [], pendingRes = false, serverOk = null, signup = false, lastFocus = null, openId = null;
+  let me = null, records = [], serverOk = null, signup = false, lastFocus = null, openId = null;
 
   // ----- Supabase 연결 -----
   // supabase-config.js 의 공개용 키(publishable)만 써요. 관리자용 키(service_role)는 어디에도 없어요.
@@ -1009,7 +946,7 @@
     $('authErr').textContent = '';
   }
   function resetChat() { if (window.resetConcierge) window.resetConcierge(); }
-  function setLoggedOut() { me = null; records = []; myRes = []; openId = null; ['sr_token', 'sr_refresh', 'sr_uid'].forEach(ss.del); resetChat(); renderAll(); }
+  function setLoggedOut() { me = null; records = []; openId = null; ['sr_token', 'sr_refresh', 'sr_uid'].forEach(ss.del); resetChat(); renderAll(); }
   function useGuest() { setLoggedOut(); ss.set('sr_mode', 'guest'); renderAll(); closeGate(); toast('로그인 없이 써요. 아무 기록도 남기지 않아요.'); }
 
   $('gateGuest').addEventListener('click', useGuest);
@@ -1043,7 +980,6 @@
       ss.set('sr_mode', 'user');
       me = j.id; openId = null; $('authForm').reset(); resetChat();
       await loadRecords(); renderAll(); closeGate();
-      if (pendingRes) { pendingRes = false; setTimeout(() => $('reserve').scrollIntoView({ behavior: 'smooth' }), 200); }
       toast(signup ? me + ' 님, 가입했어요. 추천받은 내용이 내 추천 기록에 남아요.' : me + ' 님, 반가워요.');
     } catch (ex) { err.textContent = ex.message + '.'; }
     finally { btn.disabled = false; }
@@ -1055,22 +991,18 @@
     const mk = (tag, text, fn) => { const x = el(tag, '', text); if (fn) x.addEventListener('click', fn); return x; };
     if (me) {
       const w = el('span', 'who'); w.append(el('b', '', me), ' 님');
-      const res = mk('a', '예약 확인'); res.href = '#myres'; res.className = 'solid';
-      const mine = mk('a', '추천 기록'); mine.href = '#mine'; mine.className = 'opt';
-      a.append(w, res, mine, mk('button', '로그아웃', logout));
-    } else {
-      // 로그인 전: 로그인 · 회원가입 (가입 창을 바로 열어요)
-      const join = mk('button', '회원가입', () => { setTab(true); openGate(); goAuth(); }); join.className = 'solid';
-      const res = mk('a', '예약 확인'); res.href = '#myres'; res.className = 'opt';
-      a.append(res, mk('button', '로그인', () => { setTab(false); openGate(); goAuth(); }), join);
+      const mine = mk('a', '내 추천 기록'); mine.href = '#mine';
+      a.append(w, mine, mk('button', '로그아웃', logout));
+    } else if (ss.get('sr_mode') === 'guest') {
+      a.append(el('span', 'who', '로그인 없이 쓰는 중'), mk('button', '로그인', () => { setTab(false); openGate(); goAuth(); }));
     }
     $('chatRecNote').hidden = !me;
   }
   async function logout() { try { await api('POST', 'logout'); } catch (e) {} setLoggedOut(); ss.del('sr_mode'); openGate('pick'); }
 
   // ----- 내 추천 기록: 목록 → 하나 열어 자세히 → 지우기 -----
-  async function loadRecords() { try { records = (await api('GET', 'records')).records || []; } catch (e) { records = []; } await loadRes(); }
-  function renderAll() { renderAcct(); renderMine(); renderRes(); }
+  async function loadRecords() { try { records = (await api('GET', 'records')).records || []; } catch (e) { records = []; } }
+  function renderAll() { renderAcct(); renderMine(); }
   function renderMine() {
     $('mine').hidden = !me;
     const body = $('mineBody'); body.textContent = '';
@@ -1157,142 +1089,6 @@
     if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;   // 우리 노을지기 창에서 온 것만 받아요
     if (e.data && e.data.type === 'stayroot:record') saveRecord(e.data.record);
   });
-
-  // ----- 예약하기 · 예약 확인 (가상 예약) -----
-  // - 예약은 Supabase 표 stay_reservations에 저장돼요. 이름·전화번호·이메일은 받지 않아요.
-  // - 요금·예약번호는 데이터베이스가 정해요. 여기 계산은 미리보기일 뿐이에요.
-  // - 다른 사람의 예약은 볼 수 없어요(RLS). '이미 찬 날짜'만 stay_busy_dates()로 받아요.
-  const ROOM_MAX = { '돌담채': 3, '이끼채': 4 };
-  const DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  const won = n => Number(n || 0).toLocaleString('ko-KR') + '원';
-  const kstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-  const nightsOf = (a, b) => Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 864e5);
-  const dLabel = iso => { const d = new Date(iso + 'T00:00:00Z'); return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일(' + DOW[d.getUTCDay()] + ')'; };
-  const dShort = iso => { const d = new Date(iso + 'T00:00:00Z'); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
-  function priceOf(a, b, g) {   // 데이터베이스의 stay_price()와 같은 계산: 평일 26만, 금·토 32만, 2명 넘으면 1명당 1박 3만
-    let sum = 0;
-    for (let d = a; d < b; d = addDays(d, 1)) { const w = new Date(d + 'T00:00:00Z').getUTCDay(); sum += (w === 5 || w === 6 ? 320000 : 260000) + Math.max(g - 2, 0) * 30000; }
-    return sum;
-  }
-  let busy = [], busyAt = 0;
-  async function loadBusy(force) {
-    if (!force && Date.now() - busyAt < 60e3) return;
-    try { const t = kstToday(); busy = await sb('POST', '/rest/v1/rpc/stay_busy_dates', { p_from: t, p_to: addDays(t, 400) }) || []; busyAt = Date.now(); } catch (e) { busy = []; }
-  }
-  async function loadRes() {
-    if (!me) { myRes = []; return; }
-    try { myRes = await sb('GET', '/rest/v1/stay_reservations?select=code,room,check_in,check_out,guests,sunset_tea,request,total_price,status,created_at&order=check_in.desc&limit=50') || []; }
-    catch (e) { myRes = []; }
-  }
-
-  function fillGuests() {
-    const sel = $('resGuests'), max = ROOM_MAX[$('resRoom').value] || 3, cur = Number(sel.value) || 2;
-    sel.textContent = '';
-    for (let i = 1; i <= max; i++) { const o = el('option', '', i + '명'); o.value = i; sel.appendChild(o); }
-    sel.value = Math.min(cur, max);
-  }
-  function resCheck() {   // 고른 값으로 요금 미리보기와 '이미 찬 날짜' 안내를 다시 그려요
-    const room = $('resRoom').value, a = $('resIn').value, b = $('resOut').value, g = Number($('resGuests').value) || 2;
-    const t = kstToday();
-    $('resOut').min = a ? addDays(a, 1) : addDays(t, 1);
-    const mine = busy.filter(x => x.room === room);
-    const bx = $('resBusy'); bx.textContent = '';
-    if (mine.length) {
-      bx.append(room + '에 이미 예약된 날: ');
-      bx.appendChild(el('b', '', mine.slice(0, 6).map(x => dShort(x.check_in) + '~' + dShort(x.check_out)).join(' · ') + (mine.length > 6 ? ' 외 ' + (mine.length - 6) + '건' : '')));
-      bx.append(' (체크아웃 날은 다시 예약할 수 있어요)');
-    } else bx.textContent = room + '는 앞으로 1년 동안 비어 있어요.';
-    const sum = $('resSum'); sum.textContent = '';
-    if (!a || !b) return { ok: false, msg: '체크인과 체크아웃 날짜를 골라 주세요.' };
-    if (a < t) return { ok: false, msg: '지난 날짜로는 예약할 수 없어요.' };
-    if (a > addDays(t, 365)) return { ok: false, msg: '1년 안의 날짜만 예약할 수 있어요.' };
-    const n = nightsOf(a, b);
-    if (n < 1) return { ok: false, msg: '체크아웃은 체크인 다음 날부터 고를 수 있어요.' };
-    if (n > 14) return { ok: false, msg: '한 번에 14박까지 예약할 수 있어요.' };
-    const clash = mine.find(x => x.check_in < b && x.check_out > a);
-    const p = priceOf(a, b, g);
-    sum.append(room + ' · ' + dLabel(a) + ' → ' + dLabel(b) + ' · ' + n + '박 · ' + g + '명', el('br'), '예상 요금 ');
-    sum.appendChild(el('b', '', won(p)));
-    sum.append(' (가상 요금, 결제 없음)');
-    if (clash) return { ok: false, msg: dShort(clash.check_in) + '~' + dShort(clash.check_out) + '에 이미 예약이 있어요. 다른 날짜나 객실을 골라 주세요.' };
-    return { ok: true, room, a, b, g };
-  }
-  function resetResForm() {
-    const t = kstToday();
-    $('resIn').min = t; $('resIn').max = addDays(t, 365);
-    if (!$('resIn').value) { $('resIn').value = addDays(t, 7); $('resOut').value = addDays(t, 8); }
-    fillGuests(); resCheck();
-  }
-  ['resRoom', 'resIn', 'resOut', 'resGuests'].forEach(id => $(id).addEventListener('change', () => {
-    if (id === 'resRoom') fillGuests();
-    if (id === 'resIn' && $('resIn').value && (!$('resOut').value || $('resOut').value <= $('resIn').value)) $('resOut').value = addDays($('resIn').value, 1);
-    $('resErr').textContent = ''; resCheck();
-  }));
-  $('resForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const err = $('resErr'); err.textContent = '';
-    if (!me) { pendingRes = true; toast('예약은 로그인한 뒤에 할 수 있어요.'); setTab(false); openGate(); goAuth(); return; }
-    await loadBusy(true);
-    const c = resCheck();
-    if (!c.ok) { err.textContent = c.msg; return; }
-    const btn = $('resSubmit'); btn.disabled = true;
-    try {
-      const rows = await sb('POST', '/rest/v1/stay_reservations', { room: c.room, check_in: c.a, check_out: c.b, guests: c.g,
-        sunset_tea: $('resTea').checked, request: $('resReq').value.trim().slice(0, 200) }, 'return=representation');
-      const r = rows && rows[0];
-      $('resReq').value = ''; $('resTea').checked = false;
-      await Promise.all([loadRes(), loadBusy(true)]); renderRes(); resCheck();
-      toast('예약했어요. 예약번호 ' + (r ? r.code : ''));
-      $('myres').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (ex) {
-      if (ex.status === 401) { setLoggedOut(); err.textContent = '로그인이 끝났어요. 다시 로그인해 주세요.'; }
-      else if (ex.code === '23P01') { await loadBusy(true); resCheck(); err.textContent = '방금 다른 예약이 들어와 그 날짜가 찼어요. 다른 날짜나 객실을 골라 주세요.'; }
-      else if (ex.code === '23514') err.textContent = '날짜와 인원을 다시 확인해 주세요.';
-      else err.textContent = ex.message + '.';
-    } finally { btn.disabled = false; }
-  });
-
-  function renderRes() {
-    const body = $('myresBody'); body.textContent = '';
-    if (!me) {
-      const box = el('div', 'mine-empty');
-      box.append('로그인하면 내 예약을 확인하고 취소할 수 있어요. ');
-      const lg = el('button', 'btn line small', '로그인'); lg.type = 'button'; lg.addEventListener('click', () => { setTab(false); openGate(); goAuth(); });
-      const jn = el('button', 'btn small', '회원가입'); jn.type = 'button'; jn.addEventListener('click', () => { setTab(true); openGate(); goAuth(); });
-      const row = el('div', 'mine-acts'); row.append(lg, jn); box.appendChild(row); body.appendChild(box); return;
-    }
-    if (!myRes.length) { body.appendChild(el('div', 'mine-empty', '아직 예약이 없어요. 위쪽 예약하기에서 객실과 날짜를 골라 보세요.')); return; }
-    const t = kstToday();
-    const up = myRes.filter(r => r.status === '예약 확정' && r.check_out > t).sort((x, y) => x.check_in < y.check_in ? -1 : 1);
-    const rest = myRes.filter(r => !up.includes(r));
-    const ul = el('ul', 'res-list');
-    up.concat(rest).forEach(r => {
-      const li = el('li'), main = el('div', 'main');
-      const past = r.status === '예약 확정' && r.check_out <= t;
-      const top = el('div'); top.append(el('span', 'code', r.code));
-      top.appendChild(el('span', 'res-badge' + (r.status === '취소' ? ' off' : past ? ' done' : ''), r.status === '취소' ? '취소됨' : past ? '이용 완료' : '예약 확정'));
-      main.append(top, el('b', '', r.room + ' · ' + dLabel(r.check_in) + ' → ' + dLabel(r.check_out)));
-      main.appendChild(el('div', 'sub', [nightsOf(r.check_in, r.check_out) + '박', r.guests + '명', won(r.total_price), r.sunset_tea ? '노을 체크인' : '', r.request ? '요청: ' + r.request : ''].filter(Boolean).join(' · ')));
-      li.appendChild(main);
-      if (r.status === '취소' || past) li.classList.add('off');
-      if (r.status === '예약 확정' && r.check_in > t) {
-        const b = el('button', 'btn line small', '예약 취소'); b.type = 'button';
-        b.addEventListener('click', () => cancelRes(r)); li.appendChild(b);
-      }
-      ul.appendChild(li);
-    });
-    body.appendChild(ul);
-  }
-  async function cancelRes(r) {
-    if (!confirm(r.code + ' (' + r.room + ' ' + dLabel(r.check_in) + ') 예약을 취소할까요? 취소하면 되돌릴 수 없어요.')) return;
-    try {
-      await sb('PATCH', '/rest/v1/stay_reservations?code=eq.' + encodeURIComponent(r.code), { status: '취소' }, 'return=minimal');
-      await Promise.all([loadRes(), loadBusy(true)]); renderRes(); resCheck(); toast('예약을 취소했어요.');
-    } catch (ex) { toast(ex.message); }
-  }
-  resetResForm();
-  loadBusy(true).then(resCheck);
 
   // ----- 처음 열 때 -----
   (async () => {

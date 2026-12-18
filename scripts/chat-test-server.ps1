@@ -79,9 +79,16 @@ function Check-Pending {
       try {   # 답 파일이 아직 쓰이는 중이면 읽기·해석에 실패하니, 다음 확인 때 다시 봐요
         $j = [IO.File]::ReadAllText($p.res, $utf8) | ConvertFrom-Json
         $a = ([string]$j.answer).Trim()
-        if ($a) {
-          if ($a.Length -gt 1500) { $a = $a.Substring(0, 1500) }
-          Send-Text $p.ctx 200 'application/json' (@{ answer = $a } | ConvertTo-Json -Compress)
+        if ($a.Length -gt 1500) { $a = $a.Substring(0, 1500) }
+        $out = @{ answer = $a }
+        if ($j.course -and $j.course.stops) {   # 코스 카드: 필요한 칸만 골라서 그대로 전달 (오름 id가 진짜인지는 화면에서 다시 확인해요)
+          $stops = @()
+          foreach ($s in @($j.course.stops | Select-Object -First 4)) { $stops += [pscustomobject]@{ id = [string]$s.id; reason = ([string]$s.reason).Trim() } }
+          $cd = $j.course.conditions
+          $out.course = [pscustomobject]@{ conditions = [pscustomobject]@{ transport = [string]$cd.transport; time = [string]$cd.time; party = [string]$cd.party }; stops = $stops }
+        }
+        if ($a -or $out.course) {
+          Send-Text $p.ctx 200 'application/json' ($out | ConvertTo-Json -Compress -Depth 6)
           Write-Output "$(Now) 답 $($p.id) 보냄"; $done = $true
         }
       } catch { }

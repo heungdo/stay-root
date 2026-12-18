@@ -16,4 +16,8 @@ config.local.js
 private/
 users.json
 **/users.json
+# STAY ROOT 테스트 서버(scripts/stay-test-server.ps1)의 가입자·기록 파일도 private/ 안에 저장돼요
+stay-users.json
+stay-records.json
+*.json.tmp
 *.local.js

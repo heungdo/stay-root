@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 로고의 현무암 갈색, 홈페이지 바탕의 회벽색 -->
+    <color name="basalt">#3A342E</color>
+    <color name="plaster">#F7F4EF</color>
+</resources>

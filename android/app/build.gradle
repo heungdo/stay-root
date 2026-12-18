@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 서명 키는 저장소에 없어요. GitHub Actions가 GitHub Secrets에서 꺼내 잠깐 만든 파일 경로와
+// 비밀번호를 환경 변수로 넘겨 줄 때만 '정식 서명'을 하고, 없으면 연습용(디버그) 서명으로 만들어요.
+def ksFile = System.getenv('STAY_KEYSTORE_FILE')
+def hasReleaseKey = ksFile && new File(ksFile).exists()
+
+android {
+    namespace 'io.github.heungdo.stayroot'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.heungdo.stayroot'
+        minSdk 24
+        targetSdk 35
+        versionCode Integer.parseInt(System.getenv('STAY_VERSION_CODE') ?: '1')
+        versionName '1.0.' + (System.getenv('STAY_VERSION_CODE') ?: '1')
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(ksFile)
+                storeType 'pkcs12'
+                storePassword System.getenv('STAY_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('STAY_KEY_ALIAS')
+                keyPassword System.getenv('STAY_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

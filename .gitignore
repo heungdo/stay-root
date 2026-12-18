@@ -21,3 +21,17 @@ stay-users.json
 stay-records.json
 *.json.tmp
 *.local.js
+
+# 안드로이드 앱: 서명 키 파일·비밀번호·빌드 결과는 올리지 않음
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+*.apk
+*.aab

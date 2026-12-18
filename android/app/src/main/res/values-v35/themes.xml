@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 안드로이드 15에서 화면이 상태 표시줄 밑까지 그려져 위쪽 메뉴가 가리지 않게 해요 -->
+    <style name="StayTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/basalt</item>
+        <item name="android:colorAccent">@color/basalt</item>
+        <item name="android:statusBarColor">@color/basalt</item>
+        <item name="android:navigationBarColor">@color/plaster</item>
+        <item name="android:windowBackground">@color/plaster</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

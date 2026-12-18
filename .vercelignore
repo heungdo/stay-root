@@ -4,3 +4,5 @@ renders/
 scripts/
 supabase/
 *.ps1
+android/
+.github/

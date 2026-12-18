@@ -1,0 +1,92 @@
+# STAY ROOT 안드로이드 앱(APK)을 GitHub에서 자동으로 만들어요. 내 컴퓨터에 안드로이드 도구가 없어도 돼요.
+# - android/ 폴더가 바뀌어 main에 올라가면 저절로, 또는 Actions 화면의 [Run workflow]로 실행해요.
+# - 다 만들어지면 실행 화면 맨 아래 Artifacts 에서 stay-root-apk 를 내려받아요 (zip 안에 .apk).
+# - 서명: 저장소 Secrets에 STAY_KEYSTORE_BASE64 · STAY_KEYSTORE_PASSWORD 가 있으면 정식 서명,
+#   없으면 연습용(디버그) 서명으로 만들어요. 서명 키 파일과 비밀번호는 코드에 절대 넣지 않아요.
+#   키 만들기·넣기: android/make-signing-key.ps1
+name: 안드로이드 앱(APK) 만들기
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: 서명 키 꺼내기 (Secrets에 있을 때만)
+        env:
+          KS_B64: ${{ secrets.STAY_KEYSTORE_BASE64 }}
+          KS_PW: ${{ secrets.STAY_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PW" ]; then
+            echo "Secrets에 서명 키가 없어 연습용(디버그) 서명으로 만들어요."
+            echo "SIGNED=debug" >> "$GITHUB_ENV"; exit 0
+          fi
+          umask 077
+          K="$RUNNER_TEMP/k"; mkdir -p "$K"
+          echo "$KS_B64" | base64 -d > "$K/in.p12"
+          # 윈도우에서 만든 키를 자바가 확실히 읽는 형식으로 바꾸고, 별칭을 stayroot 로 맞춰요
+          export PASS="$KS_PW"
+          openssl pkcs12 -in "$K/in.p12" -nodes -passin env:PASS -out "$K/all.pem" 2>/dev/null \
+            || openssl pkcs12 -legacy -in "$K/in.p12" -nodes -passin env:PASS -out "$K/all.pem"
+          openssl pkcs12 -export -in "$K/all.pem" -name stayroot -passout env:PASS -out "$K/release.p12"
+          rm -f "$K/in.p12" "$K/all.pem"
+          keytool -list -storetype pkcs12 -keystore "$K/release.p12" -storepass:env PASS | grep -q PrivateKeyEntry
+          echo "STAY_KEYSTORE_FILE=$K/release.p12" >> "$GITHUB_ENV"
+          echo "SIGNED=release" >> "$GITHUB_ENV"
+
+      - name: APK 만들기
+        env:
+          STAY_KEYSTORE_PASSWORD: ${{ secrets.STAY_KEYSTORE_PASSWORD }}
+          STAY_KEY_ALIAS: stayroot
+          STAY_VERSION_CODE: ${{ github.run_number }}
+        run: gradle -p android assembleRelease --no-daemon --stacktrace
+
+      - name: 이름 붙이기·서명 확인
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/stay-root-1.0.${{ github.run_number }}-${SIGNED}.apk"
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          {
+            echo "## STAY ROOT 앱"
+            echo "- 파일: \`$(ls out)\` ($(du -h out/*.apk | cut -f1))"
+            echo "- 서명: ${SIGNED} $( [ "$SIGNED" = debug ] && echo '(연습용 — 정식 서명 키를 넣으면 release로 바뀌어요)')"
+            echo "- 홈페이지: https://stay-root.vercel.app/stay.html"
+            echo '```'
+            "$APKSIGNER" verify --print-certs out/*.apk | grep -E 'Signer #1 certificate (DN|SHA-256)'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stay-root-apk
+          path: out/*.apk
+          retention-days: 30
+
+      - name: 서명 키 지우기
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/k"

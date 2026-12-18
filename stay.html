@@ -16,16 +16,74 @@
   .demo-bar { background: var(--basalt); color: var(--plaster); font-size: 13px; text-align: center; padding: 7px 14px; }
   .demo-bar b { color: #fff; }
 
-  nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 4vw, 48px); background: rgba(247,244,239,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--plaster); }
-  nav .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .12em; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
-  nav .logo img { width: 40px; height: 40px; border-radius: 11px; object-fit: cover; }
-  nav .logo .word { display: flex; flex-direction: column; line-height: 1.1; }
-  nav .logo .word b { font-size: 17px; letter-spacing: .14em; }
-  nav .logo .word small { font-size: 10.5px; font-weight: 500; letter-spacing: .08em; color: var(--muted); margin-top: 3px; }
-  nav .links { display: flex; gap: 18px; font-size: 14px; }
-  nav .links a { text-decoration: none; color: var(--muted); }
-  nav .links a:hover { color: var(--basalt); }
-  @media (max-width: 640px) { nav .links { display: none; } }
+  /* 맨 위: 왼쪽 처음으로·둘러보기 / 가운데 로고 / 오른쪽 로그인·회원가입·예약확인 */
+  nav { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: 72px; padding: 0 clamp(16px, 3vw, 48px); background: #fff; border-bottom: 1px solid var(--plaster); }
+  .tb-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .tb-home { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; color: var(--basalt); }
+  .tb-home:hover { background: var(--linen); }
+  .tb-home svg, .tb-menu svg { width: 20px; height: 20px; }
+  .tb-sep { width: 1px; height: 14px; background: var(--plaster); }
+  .tb-menu { position: relative; }
+  .tb-menu > button { font: inherit; font-size: 14px; color: var(--basalt); background: none; border: 0; padding: 8px 2px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; min-height: 40px; }
+  .tb-menu .plus { font-size: 18px; line-height: 1; font-weight: 300; color: var(--muted); transition: transform .2s; }
+  .tb-menu.open .plus { transform: rotate(45deg); }
+  .tb-menu .links { display: none; position: absolute; top: calc(100% + 15px); left: -10px; min-width: 190px; flex-direction: column; background: #fff; border: 1px solid var(--plaster); border-radius: 12px; box-shadow: 0 14px 34px rgba(42,38,34,.16); padding: 6px; z-index: 30; }
+  .tb-menu.open .links { display: flex; }
+  .tb-menu .links a { text-decoration: none; color: var(--basalt); font-size: 14px; padding: 11px 12px; border-radius: 8px; }
+  .tb-menu .links a:hover { background: var(--linen); }
+  nav .logo { justify-self: center; display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--basalt); white-space: nowrap; }
+  nav .logo img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
+  nav .logo span { font-size: 25px; font-weight: 300; letter-spacing: .16em; }
+
+  /* 예약 바: 객실 · 날짜 · 인원 · 예약하기 */
+  .bookbar { background: #D3C9BF; padding: 12px clamp(16px, 3vw, 48px); }
+  @media (min-width: 901px) { .bookbar { position: sticky; top: 72px; z-index: 15; } }
+  .bookbar form { display: flex; align-items: center; max-width: 1440px; margin: 0 auto; }
+  .bb-tabs { display: flex; flex-shrink: 0; background: #fff; border-radius: 99px; padding: 3px; margin-right: 14px; }
+  .bb-tabs button { font: inherit; font-size: 14px; border: 0; background: none; border-radius: 99px; padding: 10px 24px; color: #9a8f85; cursor: pointer; min-height: 40px; }
+  .bb-tabs button.on { background: var(--basalt); color: #fff; font-weight: 600; }
+  .bb-field { display: flex; align-items: center; gap: 10px; flex: 1 1 0; min-width: 0; height: 44px; padding: 0 22px; border-left: 1px solid rgba(42,38,34,.16); color: var(--basalt); font-size: 15px; }
+  .bb-room { border-left: 0; }
+  .bb-field select, .bb-field input { font: inherit; font-size: 15px; color: var(--basalt); background: transparent; border: 0; padding: 6px 0; min-width: 0; cursor: pointer; }
+  .bb-field select { flex: 1; -webkit-appearance: none; appearance: none; }
+  .bb-field select:focus-visible, .bb-field input:focus-visible { outline: 2px solid var(--oak); outline-offset: 2px; border-radius: 4px; }
+  .bb-field svg { flex-shrink: 0; width: 20px; height: 20px; opacity: .8; pointer-events: none; }
+  .bb-field .pre { flex-shrink: 0; white-space: nowrap; }
+  .bb-date { flex-grow: 1.3; }
+  .bb-date .dwrap { position: relative; flex: 0 1 auto; min-width: 0; }
+  .bb-date input { color: transparent; width: 8.3em; max-width: 100%; }
+  .bb-date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
+  .bb-date .dshow { position: absolute; left: 0; top: 50%; transform: translateY(-50%); pointer-events: none; white-space: nowrap; }
+  .bb-date svg { margin-left: auto; }
+  .bb-go { flex-shrink: 0; margin-left: 12px; height: 56px; padding: 0 clamp(28px, 4vw, 64px); border: 0; background: var(--basalt); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .bb-go:hover { background: #000; }
+  .bb-note { max-width: 1440px; margin: 8px auto 0; font-size: 13px; color: #4e453e; }
+  .bb-note:empty { display: none; }
+  .bb-note b { color: var(--sunset); }
+  .bb-note .err { color: var(--sunset); font-weight: 600; }
+  @media (max-width: 900px) {
+    .bookbar form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bb-tabs { grid-column: 1 / -1; justify-self: start; margin: 0; }
+    .bb-field { background: #fff; border: 0; border-radius: 10px; padding: 0 12px; height: 48px; font-size: 14px; }
+    .bb-date { grid-column: 1 / -1; order: 3; }
+    .bb-go { order: 4; }
+    .bb-note { margin-top: 10px; }
+    .bb-go { grid-column: 1 / -1; margin: 0; height: 50px; border-radius: 10px; }
+  }
+
+  /* 예약 확정 창 */
+  .res-modal { position: fixed; inset: 0; z-index: 60; background: rgba(20,17,15,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .res-modal[hidden] { display: none; }
+  .res-box { background: #fff; border-radius: 18px; width: min(470px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 24px; display: grid; gap: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .res-box h2 { margin: 0; font-size: 22px; }
+  .res-box label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .res-box label .opt { font-weight: 400; }
+  .res-box input[type=text] { font: inherit; font-size: 16px; color: var(--basalt); padding: 10px 12px; border: 1px solid var(--clay); border-radius: 12px; min-height: 46px; }
+  .res-box .res-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; color: var(--basalt); font-size: 14px; }
+  .res-box .res-check input { width: 18px; height: 18px; accent-color: var(--oak); }
+  .res-acts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .res-box .fine { margin: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* 메인 사진 + 날씨 효과 */
   .hero { position: relative; min-height: min(82vh, 760px); display: flex; align-items: flex-end; padding: clamp(24px, 6vw, 72px); color: #fff; overflow: hidden; background: var(--basalt); }
@@ -172,17 +230,37 @@
   @media (max-width: 520px) { .chat-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; } }
 
   /* 가입·로그인 */
-  .acct { display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; }
-  .acct .who { color: var(--muted); }
+  .acct { justify-self: end; display: flex; align-items: center; gap: 22px; font-size: 14px; white-space: nowrap; }
+  .acct .who { color: var(--muted); font-size: 13px; }
   .acct .who b { color: var(--basalt); }
-  .acct button, .acct a { font: inherit; font-size: 13px; color: var(--oak); background: transparent; border: 1px solid var(--plaster); border-radius: 99px; padding: 5px 11px; cursor: pointer; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
-  .acct button:hover, .acct a:hover { border-color: var(--oak); }
-  .acct .solid { background: var(--basalt); color: var(--linen); border-color: var(--basalt); }
-  .acct .solid:hover { background: #000; }
-  @media (max-width: 640px) { .acct .who { display: none; } }
-  @media (max-width: 640px) { nav .logo .word small { display: none; } nav .logo .word b { font-size: 15px; } nav .logo img { width: 34px; height: 34px; } }
-  @media (max-width: 400px) { nav { gap: 8px; } nav .logo { gap: 7px; } nav .logo .word b { letter-spacing: .06em; font-size: 14px; } .acct { gap: 5px; } .acct button, .acct a { padding: 5px 8px; font-size: 12px; } }
-  @media (max-width: 360px) { nav { gap: 8px; } nav .logo img { display: none; } }
+  .acct button, .acct a { font: inherit; font-size: 14px; color: var(--basalt); background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: none; }
+  .acct button:hover, .acct a:hover { color: var(--oak); text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 1000px) { .acct { gap: 16px; } .acct .who { display: none; } }
+  @media (max-width: 640px) {
+    nav { height: 58px; grid-template-columns: auto 1fr auto; gap: 8px; }
+    .tb-home, .tb-sep, .tb-menu .lbl, .bb-field .pre { display: none; }
+    .tb-menu .links { top: calc(100% + 9px); left: -4px; }
+    nav .logo { justify-self: start; gap: 7px; }
+    nav .logo img { width: 26px; height: 26px; }
+    nav .logo span { font-size: 16px; letter-spacing: .1em; font-weight: 400; }
+    .acct { gap: 11px; }
+    .acct button, .acct a { font-size: 12.5px; }
+  }
+  .res-sum { background: var(--basalt); color: var(--linen); border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.6; }
+  .res-sum:empty { display: none; }
+  .res-sum b { color: #fff; font-size: 20px; }
+  @media (max-width: 760px) { .res-form { grid-template-columns: 1fr 1fr; } .res-form > label:first-child { grid-column: 1 / -1; } }
+  .myres { background: var(--linen); }
+  .res-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .res-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid var(--plaster); border-radius: 14px; padding: 14px 16px; }
+  .res-list li.off { opacity: .6; }
+  .res-list .code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--oak); letter-spacing: .04em; }
+  .res-list .main { flex: 1 1 260px; min-width: 0; }
+  .res-list .main b { display: block; font-size: 16px; margin: 3px 0; }
+  .res-list .sub { font-size: 13px; color: var(--muted); }
+  .res-badge { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: #E3EBDD; color: var(--moss); margin-left: 6px; }
+  .res-badge.off { background: #eee; color: #777; }
+  .res-badge.done { background: var(--linen); color: var(--muted); }
   .gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(32,28,24,.62); backdrop-filter: blur(4px); }
   .gate[hidden], .gate [hidden] { display: none !important; }
   .gate-box { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--paper); border-radius: 22px; padding: clamp(20px, 4vw, 32px); box-shadow: 0 24px 70px rgba(0,0,0,.35); }
@@ -213,33 +291,6 @@
   .gate-off { background: var(--linen); border-radius: 14px; padding: 14px; font-size: 14px; }
   .gate-off code { font-size: 12px; background: #fff; padding: 1px 6px; border-radius: 6px; }
   .mine { background: var(--linen); }
-  .reserve { background: #fff; }
-  .res-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; margin-top: 22px; background: var(--linen); border: 1px solid var(--plaster); border-radius: 18px; padding: clamp(16px, 3vw, 24px); }
-  .res-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); min-width: 0; }
-  .res-form .opt { font-weight: 400; }
-  .res-form input[type=date], .res-form input[type=text], .res-form select { font: inherit; font-size: 16px; color: var(--basalt); padding: 10px 12px; border: 1px solid var(--clay); border-radius: 12px; background: #fff; min-height: 46px; width: 100%; box-sizing: border-box; }
-  .res-form input:focus, .res-form select:focus { outline: 2px solid var(--oak); outline-offset: 1px; }
-  .res-form .res-wide { grid-column: 1 / -1; }
-  .res-form .res-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; color: var(--basalt); font-size: 14px; }
-  .res-form .res-check input { width: 18px; height: 18px; accent-color: var(--oak); }
-  .res-form .btn { justify-content: center; }
-  .res-busy { font-size: 13px; color: var(--muted); }
-  .res-busy b { color: var(--sunset); font-weight: 600; }
-  .res-sum { background: var(--basalt); color: var(--linen); border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.6; }
-  .res-sum:empty { display: none; }
-  .res-sum b { color: #fff; font-size: 20px; }
-  @media (max-width: 760px) { .res-form { grid-template-columns: 1fr 1fr; } .res-form > label:first-child { grid-column: 1 / -1; } }
-  .myres { background: var(--linen); }
-  .res-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
-  .res-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid var(--plaster); border-radius: 14px; padding: 14px 16px; }
-  .res-list li.off { opacity: .6; }
-  .res-list .code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--oak); letter-spacing: .04em; }
-  .res-list .main { flex: 1 1 260px; min-width: 0; }
-  .res-list .main b { display: block; font-size: 16px; margin: 3px 0; }
-  .res-list .sub { font-size: 13px; color: var(--muted); }
-  .res-badge { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: #E3EBDD; color: var(--moss); margin-left: 6px; }
-  .res-badge.off { background: #eee; color: #777; }
-  .res-badge.done { background: var(--linen); color: var(--muted); }
   .mine[hidden] { display: none; }
   .mine-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
   .mine-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid var(--plaster); border-radius: 14px; padding: 12px 16px; }
@@ -272,18 +323,49 @@
 <body>
 <div class="demo-bar"><b>가상 숙소 홈페이지</b> · 부트캠프 과제용으로 만든 페이지예요. 실제 예약은 받지 않고, 가격·위치·맛집은 기획용 예시예요.</div>
 
-<nav>
-  <a class="logo" href="#top" aria-label="ROOT STAY 처음으로"><img src="images/brand-mark.png" alt="" width="40" height="40"><span class="word"><b>ROOT STAY</b><small>노을이 머무는 집</small></span></a>
-  <div class="links">
-    <a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#reserve">예약</a><a href="#map">주변 지도</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
+<nav aria-label="주 메뉴">
+  <div class="tb-left">
+    <a class="tb-home" href="#top" aria-label="처음으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg></a>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <div class="tb-menu" id="tbMenu">
+      <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menuList"><span class="lbl">둘러보기</span><span class="plus" aria-hidden="true">+</span><span class="sr-only">메뉴 열기</span></button>
+      <div class="links" id="menuList">
+        <a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#myres">예약 확인</a><a href="#night">해 진 뒤</a><a href="#map">주변 지도</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
+      </div>
+    </div>
   </div>
+  <a class="logo" href="#top" aria-label="ROOT STAY 처음으로"><img src="images/brand-mark.png" alt="" width="30" height="30"><span>ROOT STAY</span></a>
   <div class="acct" id="acct" aria-live="polite"></div>
 </nav>
+<div class="bookbar" id="bookbar">
+  <form id="bookForm" novalidate aria-label="객실 예약">
+    <div class="bb-tabs" role="group" aria-label="무엇을 할까요">
+      <button type="button" class="on" aria-pressed="true">객실</button><button type="button" data-chat="">노을지기</button>
+    </div>
+    <label class="bb-field bb-room"><span class="sr-only">객실</span><select id="resRoom"><option value="돌담채">돌담채 · 최대 3명</option><option value="이끼채">이끼채 · 최대 4명</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></label>
+    <div class="bb-field bb-date"><span class="dwrap"><input type="date" id="resIn" aria-label="체크인 날짜" required><span class="dshow" id="resInShow" aria-hidden="true"></span></span><span aria-hidden="true">-</span><span class="dwrap"><input type="date" id="resOut" aria-label="체크아웃 날짜" required><span class="dshow" id="resOutShow" aria-hidden="true"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></div>
+    <label class="bb-field bb-guest"><span class="pre">객실 1 ·</span><span class="sr-only">인원</span><select id="resGuests"></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg></label>
+    <button class="bb-go" type="submit">예약하기</button>
+  </form>
+  <div class="bb-note" id="resNote" aria-live="polite"></div>
+</div>
+
+<div class="res-modal" id="resModal" hidden>
+  <div class="res-box" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+    <h2 id="resModalTitle">예약 내용 확인</h2>
+    <div class="res-sum" id="resSum"></div>
+    <label><span>요청 사항 <span class="opt">(선택, 200자까지)</span></span><input type="text" id="resReq" maxlength="200" placeholder="예: 저녁 8시쯤 도착해요"></label>
+    <label class="res-check"><input type="checkbox" id="resTea"> 노을 체크인 신청 (일몰 40분 전 툇마루에 웰컴 티)</label>
+    <p class="gate-err" id="resErr" role="alert"></p>
+    <div class="res-acts"><button class="btn line" type="button" id="resClose">닫기</button><button class="btn" type="button" id="resConfirm">예약 확정</button></div>
+    <p class="fine">가상 예약이에요. 결제는 없고, 이름·전화번호·이메일은 받지 않아요.</p>
+  </div>
+</div>
 
 <!-- 처음 화면: 로그인 없이 쓰기 / 로그인하고 쓰기 -->
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
   <div class="gate-box">
-    <div class="logo"><img src="images/brand-mark.png" alt="">ROOT STAY</div>
+    <div class="logo"><img src="images/stay-root-logo.jpg" alt="">STAY ROOT</div>
     <div id="gatePick">
       <h2 id="gateTitle">어떻게 둘러볼까요?</h2>
       <p class="lead">로그인하지 않아도 둘러보고 노을지기에게 물어볼 수 있어요. 로그인하면 객실을 예약하고 예약을 확인할 수 있고, 추천받은 내용도 '내 추천 기록'에 남아요.</p>
@@ -420,32 +502,11 @@
   </div>
 </section>
 
-<section class="reserve" id="reserve" aria-labelledby="resTitle">
-  <div class="wrap">
-    <div class="kicker">Reservation</div>
-    <h2 id="resTitle">예약하기</h2>
-    <p class="lead">객실과 날짜를 고르면 요금이 바로 계산돼요. 예약은 로그인한 뒤에 할 수 있어요.</p>
-    <form class="res-form" id="resForm" novalidate>
-      <label>객실<select id="resRoom"><option value="돌담채">돌담채 · 최대 3명</option><option value="이끼채">이끼채 · 최대 4명</option></select></label>
-      <label>체크인<input type="date" id="resIn" required></label>
-      <label>체크아웃<input type="date" id="resOut" required></label>
-      <label>인원<select id="resGuests"></select></label>
-      <label class="res-wide"><span>요청 사항 <span class="opt">(선택, 200자까지)</span></span><input type="text" id="resReq" maxlength="200" placeholder="예: 저녁 8시쯤 도착해요"></label>
-      <label class="res-check res-wide"><input type="checkbox" id="resTea"> 노을 체크인 신청 (일몰 40분 전 툇마루에 웰컴 티)</label>
-      <div class="res-busy res-wide" id="resBusy"></div>
-      <div class="res-sum res-wide" id="resSum" aria-live="polite"></div>
-      <p class="gate-err res-wide" id="resErr" role="alert"></p>
-      <button class="btn res-wide" type="submit" id="resSubmit">예약하기</button>
-    </form>
-    <p class="fine">가상 예약이에요. 실제 예약·결제는 되지 않고, 이름·전화번호·이메일은 받지 않아요. 같은 객실에 날짜가 겹치는 예약은 받지 않아요.</p>
-  </div>
-</section>
-
 <section class="myres" id="myres" aria-labelledby="myresTitle">
   <div class="wrap">
     <div class="kicker">My Reservation</div>
     <h2 id="myresTitle">예약 확인</h2>
-    <p class="lead">내가 한 예약만 보여요. 체크인 전날까지는 여기서 취소할 수 있어요.</p>
+    <p class="lead">내가 한 예약만 보여요. 체크인 전날까지는 여기서 취소할 수 있어요. 새 예약은 맨 위 예약 바에서 해요.</p>
     <div id="myresBody"></div>
   </div>
 </section>
@@ -1043,7 +1104,7 @@
       ss.set('sr_mode', 'user');
       me = j.id; openId = null; $('authForm').reset(); resetChat();
       await loadRecords(); renderAll(); closeGate();
-      if (pendingRes) { pendingRes = false; setTimeout(() => $('reserve').scrollIntoView({ behavior: 'smooth' }), 200); }
+      if (pendingRes) { pendingRes = false; if (resCheck(true).ok) setTimeout(openResModal, 250); }
       toast(signup ? me + ' 님, 가입했어요. 추천받은 내용이 내 추천 기록에 남아요.' : me + ' 님, 반가워요.');
     } catch (ex) { err.textContent = ex.message + '.'; }
     finally { btn.disabled = false; }
@@ -1055,14 +1116,13 @@
     const mk = (tag, text, fn) => { const x = el(tag, '', text); if (fn) x.addEventListener('click', fn); return x; };
     if (me) {
       const w = el('span', 'who'); w.append(el('b', '', me), ' 님');
-      const res = mk('a', '예약 확인'); res.href = '#myres'; res.className = 'solid';
-      const mine = mk('a', '추천 기록'); mine.href = '#mine'; mine.className = 'opt';
+      const res = mk('a', '예약확인'); res.href = '#myres';
+      const mine = mk('a', '추천기록'); mine.href = '#mine';
       a.append(w, res, mine, mk('button', '로그아웃', logout));
     } else {
-      // 로그인 전: 로그인 · 회원가입 (가입 창을 바로 열어요)
-      const join = mk('button', '회원가입', () => { setTab(true); openGate(); goAuth(); }); join.className = 'solid';
-      const res = mk('a', '예약 확인'); res.href = '#myres'; res.className = 'opt';
-      a.append(res, mk('button', '로그인', () => { setTab(false); openGate(); goAuth(); }), join);
+      // 로그인 전: 로그인 · 회원가입(가입 창을 바로 열어요) · 예약확인
+      const res = mk('a', '예약확인'); res.href = '#myres';
+      a.append(mk('button', '로그인', () => { setTab(false); openGate(); goAuth(); }), mk('button', '회원가입', () => { setTab(true); openGate(); goAuth(); }), res);
     }
     $('chatRecNote').hidden = !me;
   }
@@ -1158,7 +1218,15 @@
     if (e.data && e.data.type === 'stayroot:record') saveRecord(e.data.record);
   });
 
-  // ----- 예약하기 · 예약 확인 (가상 예약) -----
+  // ----- 둘러보기 메뉴 (맨 위 왼쪽) -----
+  const menu = $('tbMenu'), menuBtn = $('menuBtn');
+  const setMenu = open => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+  menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+  $('menuList').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } if (!$('resModal').hidden) closeResModal(); } });
+
+  // ----- 예약 바 → 예약 내용 확인 창 → 예약 확정 (가상 예약) -----
   // - 예약은 Supabase 표 stay_reservations에 저장돼요. 이름·전화번호·이메일은 받지 않아요.
   // - 요금·예약번호는 데이터베이스가 정해요. 여기 계산은 미리보기일 뿐이에요.
   // - 다른 사람의 예약은 볼 수 없어요(RLS). '이미 찬 날짜'만 stay_busy_dates()로 받아요.
@@ -1185,69 +1253,86 @@
     try { myRes = await sb('GET', '/rest/v1/stay_reservations?select=code,room,check_in,check_out,guests,sunset_tea,request,total_price,status,created_at&order=check_in.desc&limit=50') || []; }
     catch (e) { myRes = []; }
   }
-
   function fillGuests() {
     const sel = $('resGuests'), max = ROOM_MAX[$('resRoom').value] || 3, cur = Number(sel.value) || 2;
     sel.textContent = '';
-    for (let i = 1; i <= max; i++) { const o = el('option', '', i + '명'); o.value = i; sel.appendChild(o); }
+    for (let i = 1; i <= max; i++) { const o = el('option', '', '인원 ' + i + '명'); o.value = i; sel.appendChild(o); }
     sel.value = Math.min(cur, max);
   }
-  function resCheck() {   // 고른 값으로 요금 미리보기와 '이미 찬 날짜' 안내를 다시 그려요
+  function resCheck(showErr) {   // 고른 값으로 아래 안내 줄(요금·이미 찬 날짜)과 확인 창 내용을 다시 그려요
     const room = $('resRoom').value, a = $('resIn').value, b = $('resOut').value, g = Number($('resGuests').value) || 2;
     const t = kstToday();
     $('resOut').min = a ? addDays(a, 1) : addDays(t, 1);
-    const mine = busy.filter(x => x.room === room);
-    const bx = $('resBusy'); bx.textContent = '';
-    if (mine.length) {
-      bx.append(room + '에 이미 예약된 날: ');
-      bx.appendChild(el('b', '', mine.slice(0, 6).map(x => dShort(x.check_in) + '~' + dShort(x.check_out)).join(' · ') + (mine.length > 6 ? ' 외 ' + (mine.length - 6) + '건' : '')));
-      bx.append(' (체크아웃 날은 다시 예약할 수 있어요)');
-    } else bx.textContent = room + '는 앞으로 1년 동안 비어 있어요.';
+    const fmt = iso => iso ? iso.replace(/-/g, '.') + '(' + DOW[new Date(iso + 'T00:00:00Z').getUTCDay()] + ')' : '날짜 선택';
+    $('resInShow').textContent = fmt(a); $('resOutShow').textContent = fmt(b);
+    const taken = busy.filter(x => x.room === room);
+    const note = $('resNote'); note.textContent = '';
     const sum = $('resSum'); sum.textContent = '';
-    if (!a || !b) return { ok: false, msg: '체크인과 체크아웃 날짜를 골라 주세요.' };
-    if (a < t) return { ok: false, msg: '지난 날짜로는 예약할 수 없어요.' };
-    if (a > addDays(t, 365)) return { ok: false, msg: '1년 안의 날짜만 예약할 수 있어요.' };
-    const n = nightsOf(a, b);
-    if (n < 1) return { ok: false, msg: '체크아웃은 체크인 다음 날부터 고를 수 있어요.' };
-    if (n > 14) return { ok: false, msg: '한 번에 14박까지 예약할 수 있어요.' };
-    const clash = mine.find(x => x.check_in < b && x.check_out > a);
-    const p = priceOf(a, b, g);
-    sum.append(room + ' · ' + dLabel(a) + ' → ' + dLabel(b) + ' · ' + n + '박 · ' + g + '명', el('br'), '예상 요금 ');
-    sum.appendChild(el('b', '', won(p)));
-    sum.append(' (가상 요금, 결제 없음)');
-    if (clash) return { ok: false, msg: dShort(clash.check_in) + '~' + dShort(clash.check_out) + '에 이미 예약이 있어요. 다른 날짜나 객실을 골라 주세요.' };
-    return { ok: true, room, a, b, g };
+    const bad = msg => { if (showErr) note.appendChild(el('span', 'err', msg)); else note.append(msg); return { ok: false, msg }; };
+    const busyText = () => {
+      if (!taken.length) return;
+      note.append(' · ' + room + ' 이미 찬 날: ');
+      note.appendChild(el('b', '', taken.slice(0, 5).map(x => dShort(x.check_in) + '~' + dShort(x.check_out)).join(', ') + (taken.length > 5 ? ' 외 ' + (taken.length - 5) + '건' : '')));
+    };
+    let r;
+    if (!a || !b) r = bad('체크인과 체크아웃 날짜를 골라 주세요.');
+    else if (a < t) r = bad('지난 날짜로는 예약할 수 없어요.');
+    else if (a > addDays(t, 365)) r = bad('1년 안의 날짜만 예약할 수 있어요.');
+    else if (nightsOf(a, b) < 1) r = bad('체크아웃은 체크인 다음 날부터 고를 수 있어요.');
+    else if (nightsOf(a, b) > 14) r = bad('한 번에 14박까지 예약할 수 있어요.');
+    else {
+      const n = nightsOf(a, b), p = priceOf(a, b, g), clash = taken.find(x => x.check_in < b && x.check_out > a);
+      if (clash) r = bad(dShort(clash.check_in) + '~' + dShort(clash.check_out) + '에 ' + room + ' 예약이 이미 있어요. 다른 날짜나 객실을 골라 주세요.');
+      else {
+        note.append(room + ' · ' + n + '박 · ' + g + '명 · 예상 요금 ' + won(p) + ' (가상 요금, 결제 없음)');
+        sum.append(room + ' · ' + dLabel(a) + ' → ' + dLabel(b), el('br'), n + '박 · ' + g + '명 · 예상 요금 ');
+        sum.appendChild(el('b', '', won(p)));
+        r = { ok: true, room, a, b, g };
+      }
+    }
+    busyText();
+    return r;
   }
-  function resetResForm() {
+  function openResModal() { lastFocus = document.activeElement; $('resErr').textContent = ''; $('resModal').hidden = false; document.body.style.overflow = 'hidden'; $('resConfirm').focus(); }
+  function closeResModal() { $('resModal').hidden = true; document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('resClose').addEventListener('click', closeResModal);
+  $('resModal').addEventListener('click', e => { if (e.target === $('resModal')) closeResModal(); });
+
+  (function initBar() {
     const t = kstToday();
     $('resIn').min = t; $('resIn').max = addDays(t, 365);
-    if (!$('resIn').value) { $('resIn').value = addDays(t, 7); $('resOut').value = addDays(t, 8); }
+    $('resIn').value = addDays(t, 7); $('resOut').value = addDays(t, 8);
     fillGuests(); resCheck();
-  }
+  })();
   ['resRoom', 'resIn', 'resOut', 'resGuests'].forEach(id => $(id).addEventListener('change', () => {
     if (id === 'resRoom') fillGuests();
     if (id === 'resIn' && $('resIn').value && (!$('resOut').value || $('resOut').value <= $('resIn').value)) $('resOut').value = addDays($('resIn').value, 1);
-    $('resErr').textContent = ''; resCheck();
+    resCheck();
   }));
-  $('resForm').addEventListener('submit', async e => {
+  $('bookForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const err = $('resErr'); err.textContent = '';
-    if (!me) { pendingRes = true; toast('예약은 로그인한 뒤에 할 수 있어요.'); setTab(false); openGate(); goAuth(); return; }
     await loadBusy(true);
-    const c = resCheck();
+    const c = resCheck(true);
+    if (!c.ok) return;
+    if (!me) { pendingRes = true; toast('예약은 로그인한 뒤에 할 수 있어요.'); setTab(false); openGate(); goAuth(); return; }
+    openResModal();
+  });
+  $('resConfirm').addEventListener('click', async () => {
+    const c = resCheck(true), err = $('resErr'); err.textContent = '';
     if (!c.ok) { err.textContent = c.msg; return; }
-    const btn = $('resSubmit'); btn.disabled = true;
+    const btn = $('resConfirm'); btn.disabled = true;
     try {
       const rows = await sb('POST', '/rest/v1/stay_reservations', { room: c.room, check_in: c.a, check_out: c.b, guests: c.g,
         sunset_tea: $('resTea').checked, request: $('resReq').value.trim().slice(0, 200) }, 'return=representation');
       const r = rows && rows[0];
       $('resReq').value = ''; $('resTea').checked = false;
       await Promise.all([loadRes(), loadBusy(true)]); renderRes(); resCheck();
+      closeResModal();
       toast('예약했어요. 예약번호 ' + (r ? r.code : ''));
       $('myres').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (ex) {
-      if (ex.status === 401) { setLoggedOut(); err.textContent = '로그인이 끝났어요. 다시 로그인해 주세요.'; }
-      else if (ex.code === '23P01') { await loadBusy(true); resCheck(); err.textContent = '방금 다른 예약이 들어와 그 날짜가 찼어요. 다른 날짜나 객실을 골라 주세요.'; }
+      if (ex.status === 401) { closeResModal(); setLoggedOut(); toast('로그인이 끝났어요. 다시 로그인해 주세요.'); }
+      else if (ex.code === '23P01') { await loadBusy(true); resCheck(true); err.textContent = '방금 다른 예약이 들어와 그 날짜가 찼어요. 다른 날짜나 객실을 골라 주세요.'; }
       else if (ex.code === '23514') err.textContent = '날짜와 인원을 다시 확인해 주세요.';
       else err.textContent = ex.message + '.';
     } finally { btn.disabled = false; }
@@ -1262,7 +1347,7 @@
       const jn = el('button', 'btn small', '회원가입'); jn.type = 'button'; jn.addEventListener('click', () => { setTab(true); openGate(); goAuth(); });
       const row = el('div', 'mine-acts'); row.append(lg, jn); box.appendChild(row); body.appendChild(box); return;
     }
-    if (!myRes.length) { body.appendChild(el('div', 'mine-empty', '아직 예약이 없어요. 위쪽 예약하기에서 객실과 날짜를 골라 보세요.')); return; }
+    if (!myRes.length) { body.appendChild(el('div', 'mine-empty', '아직 예약이 없어요. 맨 위 예약 바에서 객실과 날짜를 골라 예약해 보세요.')); return; }
     const t = kstToday();
     const up = myRes.filter(r => r.status === '예약 확정' && r.check_out > t).sort((x, y) => x.check_in < y.check_in ? -1 : 1);
     const rest = myRes.filter(r => !up.includes(r));
@@ -1291,8 +1376,7 @@
       await Promise.all([loadRes(), loadBusy(true)]); renderRes(); resCheck(); toast('예약을 취소했어요.');
     } catch (ex) { toast(ex.message); }
   }
-  resetResForm();
-  loadBusy(true).then(resCheck);
+  loadBusy(true).then(() => resCheck());
 
   // ----- 처음 열 때 -----
   (async () => {

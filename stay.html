@@ -90,13 +90,14 @@
   .spaces { background: var(--linen); }
   .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 28px; }
   .space { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--plaster); }
-  .space img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .space img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
   .space div { padding: 14px 16px 18px; }
   .space h3 { margin: 0 0 4px; font-size: 18px; }
   .space p { margin: 0; color: var(--muted); font-size: 14px; }
 
   .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 28px; }
-  .room { border: 1px solid var(--plaster); border-radius: 18px; padding: 24px; background: #fff; }
+  .room { border: 1px solid var(--plaster); border-radius: 18px; padding: 24px; background: #fff; overflow: hidden; }
+  .room > img { display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: -24px -24px 18px; aspect-ratio: 16 / 7; object-fit: cover; }
   .room h3 { margin: 0; font-size: 22px; }
   .room .for { color: var(--oak); font-size: 14px; margin: 2px 0 12px; }
   .room ul { margin: 0 0 14px; padding-left: 18px; color: var(--muted); font-size: 15px; }
@@ -430,10 +431,10 @@
     <div class="kicker">Spaces</div>
     <h2>네 개의 장면</h2>
     <div class="grid4">
-      <div class="space"><img src="images/mb-1-yard.jpg" alt="현무암 돌담과 이끼 정원"><div><h3>돌담 정원</h3><p>현무암 돌담이 소음을 막고, 이끼와 디딤돌이 걸음을 늦춥니다.</p></div></div>
-      <div class="space"><img src="images/mb-2-living.jpg" alt="흙벽과 낮은 좌식 거실"><div><h3>좌식 거실</h3><p>손으로 바른 흙벽, 통원목 좌탁과 한지 스탠드. 차를 우려 마시는 자리.</p></div></div>
-      <div class="space"><img src="images/mb-3-bedroom.jpg" alt="고재 오크 평상과 리넨 침구"><div><h3>낮은 침실</h3><p>고재 오크 평상 위 무표백 리넨. 가장 어둡고 조용한 공간입니다.</p></div></div>
-      <div class="space"><img src="images/mb-4-bath.jpg" alt="처마 아래 현무암 노천탕"><div><h3>현무암 노천탕</h3><p>처마 아래 반쯤 열린 욕탕. 비 오는 날에도 빗소리와 함께 쓸 수 있어요.</p></div></div>
+      <div class="space"><img src="images/stay-yard-dusk.jpg" alt="해 질 무렵 불이 켜진 독채 두 채와 현무암 돌담, 소나무, 이끼 정원 사이 디딤돌 길" loading="lazy" width="960" height="720"><div><h3>돌담 정원</h3><p>현무암 돌담이 소음을 막고, 이끼와 디딤돌이 걸음을 늦춥니다. 해가 지면 발밑 등이 길을 밝혀요.</p></div></div>
+      <div class="space"><img src="images/stay-living.jpg" alt="정원을 향해 활짝 열린 큰 창 앞의 통원목 좌탁과 찻잔, 방석이 놓인 좌식 거실" loading="lazy" width="960" height="720"><div><h3>좌식 거실</h3><p>흙벽과 통원목 좌탁, 정원으로 활짝 열리는 큰 창. 차를 우려 마시는 자리.</p></div></div>
+      <div class="space"><img src="images/stay-bedroom.jpg" alt="고재 원목 평상 침대와 리넨 침구, 소나무와 돌담 정원이 보이는 큰 창" loading="lazy" width="960" height="720"><div><h3>낮은 침실</h3><p>고재 오크 평상 위 무표백 리넨. 창 너머로 소나무와 돌담이 보이는, 가장 조용한 공간입니다.</p></div></div>
+      <div class="space"><img src="images/stay-bath.jpg" alt="현무암으로 둘러 쌓은 욕탕에 물이 흐르고, 큰 유리문 너머로 고사리와 이끼 정원이 보이는 욕실" loading="lazy" width="960" height="720"><div><h3>현무암 노천탕</h3><p>현무암으로 쌓은 욕탕과 정원으로 열리는 큰 유리문. 비 오는 날에도 빗소리와 함께 쓸 수 있어요.</p></div></div>
     </div>
   </div>
 </section>
@@ -444,12 +445,14 @@
     <h2>독채 두 채</h2>
     <div class="rooms">
       <div class="room">
+        <img src="images/room-doldam.jpg" alt="돌담채: 조명이 비추는 높은 현무암 돌담 가운데 나무 대문이 열려 있고, 안쪽 정원이 보이는 입구" loading="lazy" width="1200" height="338">
         <h3>돌담채</h3>
         <div class="for">혼자 또는 커플에게 · 기준 2명, 최대 3명</div>
         <ul><li>고재 오크 평상형 퀸 침대</li><li>현무암 노천탕 · 좌식 거실</li><li>돌담 정원</li></ul>
         <div class="price">평일 <b>26만 원</b>부터 · 금·토·성수기 <b>32만 원</b>부터</div>
       </div>
       <div class="room">
+        <img src="images/room-ikki.jpg" alt="이끼채: 소나무 숲 속 이끼 정원과 디딤돌 길 끝, 돌담과 나무 벽 사이 큰 유리창으로 불 켜진 거실이 보이는 독채" loading="lazy" width="1200" height="338">
         <h3>이끼채</h3>
         <div class="for">가족·부모님·친구와 · 기준 2명, 최대 4명</div>
         <ul><li>평상형 퀸 침대 + 요 2채, 작은 다락</li><li>현무암 노천탕 · 좌식 거실</li><li>이끼 정원</li></ul>

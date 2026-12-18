@@ -292,7 +292,38 @@
   .fieldhint { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
   .auth-err { min-height: 20px; margin: 10px 0 8px; font-size: 13px; font-weight: 700; color: #a1301a; }
   .acct { display: inline-flex; align-items: center; border: 0; border-radius: 99px; padding: 0 12px; min-height: 32px; background: rgba(255,255,255,.92); color: var(--sea-ink); font-size: 12px; font-weight: 700; }
-  .acct[hidden] { display: none; }
+  .acct[hidden], .histLink[hidden], #recAct[hidden], #recConfirm[hidden], #recDel[hidden], .hist-msg[hidden] { display: none; }
+  /* 내 추천 기록 */
+  #s-history .scroll, #s-record .scroll { padding: 14px 18px 24px; }
+  .hist-top { display: flex; align-items: center; gap: 10px; }
+  .hist-top .back { background: rgba(31,43,77,.12); color: var(--night); flex: none; }
+  .hist-top h2 { margin: 0; font-size: 20px; }
+  .hist-msg { font-size: 14px; color: var(--muted); background: #fff; border: 1px dashed #c9d2d8; border-radius: 14px; padding: 14px; margin: 6px 0; }
+  .hist-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .hist-item { width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; min-height: var(--tap); font-family: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .hi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .hi-src { font-size: 12px; font-weight: 800; border-radius: 99px; padding: 2px 9px; background: #e3f0f1; color: var(--sea-ink); }
+  .hi-src.src-recommend { background: #fdeadf; color: var(--sunset-ink); }
+  .hi-when { font-size: 12px; color: var(--muted); }
+  .hi-cond { font-size: 13px; color: var(--muted); }
+  .hi-stops { font-size: 15px; font-weight: 700; }
+  .rec-meta { font-size: 13px; color: var(--muted); margin: 12px 0 2px; }
+  .rec-title { margin: 0 0 8px; font-size: 18px; }
+  .rec-cond { margin: 0 0 6px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+  .rec-cond dt { color: var(--muted); } .rec-cond dd { margin: 0; font-weight: 700; }
+  .rec-h { margin: 14px 0 6px; font-size: 15px; }
+  .rec-stops { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .rec-stop { display: flex; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .rec-stop .no { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sea-ink); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+  .rec-stop .nm { font-weight: 800; font-size: 16px; }
+  .rec-stop .cr { margin: 4px 0 8px; font-size: 14px; color: var(--ink); line-height: 1.5; }
+  .rec-stop .btn { min-height: 36px; padding: 0 12px; font-size: 13px; }
+  .btn.danger { color: #a1301a; border-color: #e7b9ae; }
+  .rec-confirm { background: #fff3ef; border: 1.5px solid #e7b9ae; border-radius: 14px; padding: 12px 14px; }
+  .rec-confirm p { margin: 0 0 10px; font-weight: 700; color: #7a2412; }
+  .rec-btns { display: flex; gap: 8px; }
+  .rec-btns .btn { flex: 1; }
+  .btn.danger-fill { background: #a1301a; }
 
   /* 오름 도우미(챗봇) 대화창: 아래에서 올라오는 시트. 화면 어디서든 홈·지도·발견에서 열 수 있어요 */
   .chat-fab { display: none; position: absolute; right: 14px; bottom: 78px; z-index: 20; border: 0; border-radius: 99px; min-height: var(--tap); padding: 0 16px; align-items: center; gap: 6px; background: var(--night); color: #fff; font-size: 14px; font-weight: 800; box-shadow: 0 6px 16px rgba(31,43,77,.3); }
@@ -392,6 +423,31 @@
     </div>
   </section>
 
+  <!-- 0-3. 내 추천 기록 (로그인한 사람만) -->
+  <section class="screen sky-morning" id="s-history" aria-label="내 추천 기록">
+    <div class="status"><span id="histClock">08:00</span><span>● ● ●</span></div>
+    <div class="scroll">
+      <div class="hist-top"><button class="back" id="histBack" type="button" aria-label="뒤로">‹</button><h2>내 추천 기록</h2></div>
+      <p class="hint">오름 도우미와 취향 추천에서 나온 추천이 최근 100개까지 남아요. 나만 볼 수 있어요.</p>
+      <p class="hist-msg" id="histMsg" role="status"></p>
+      <ul class="hist-list" id="histList"></ul>
+    </div>
+  </section>
+  <section class="screen sky-morning" id="s-record" aria-label="추천 기록 자세히">
+    <div class="status"><span id="recClock">08:00</span><span>● ● ●</span></div>
+    <div class="scroll">
+      <div class="hist-top"><button class="back" id="recBack" type="button" aria-label="목록으로">‹</button><h2>기록 자세히</h2></div>
+      <div id="recBody"></div>
+      <div id="recAct" hidden>
+        <button class="btn quiet block danger" id="recDel" type="button">이 기록 지우기</button>
+        <div id="recConfirm" class="rec-confirm" role="alertdialog" aria-label="기록 지우기 확인" hidden>
+          <p>이 기록을 지울까요? 지우면 되돌릴 수 없어요.</p>
+          <div class="rec-btns"><button class="btn quiet" id="recNo" type="button">그만둘래요</button><button class="btn primary danger-fill" id="recYes" type="button">지울래요</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 1. 첫 실행 · 동반자 선택 -->
   <section class="screen on sky-morning" id="s-start" aria-label="첫 실행">
     <noscript><p style="margin:12px 22px;padding:10px 12px;background:#fff1e8;border-radius:12px;font-size:14px">이 화면은 스크립트가 꺼져 있으면 움직이지 않아요. 브라우저에서 스크립트를 켜고 다시 열어 주세요.</p></noscript>
@@ -413,7 +469,7 @@
         <button data-d="더 길게" aria-pressed="false">더 길게</button>
       </div>
       <p class="hint">같이 온 사람은 나중에 언제든 바꿀 수 있어요.</p>
-      <div style="margin-top:auto;"><button class="btn primary block" id="startBtn" disabled>제주 친구 만나기</button></div>
+      <div style="margin-top:auto;"><button class="btn quiet block histLink" type="button" hidden style="margin-bottom:8px;">내 추천 기록</button><button class="btn primary block" id="startBtn" disabled>제주 친구 만나기</button></div>
     </div>
   </section>
 
@@ -431,6 +487,7 @@
         <div id="mainSlot"></div>
         <div id="rainSlot"></div>
         <button class="btn quiet block prefs-link" id="prefsLink"></button>
+        <button class="btn quiet block histLink" type="button" hidden style="margin-top:8px;">내 추천 기록</button>
         <p class="alts-h">이런 곳도 있어요</p>
         <div class="alts" id="alts"></div>
       </div>
@@ -798,7 +855,7 @@
     if (now && !(opts && opts.replace)) state.history.push({ name: now.id.slice(2), id: state.current });
     if (id) state.current = id;
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
-    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart, prefs: renderPrefs, result: renderResult, gate: renderGate, auth: renderAuth })[name]();
+    ({ home: renderHome, map: renderMap, discover: renderDiscover, detail: renderDetail, start: renderStart, prefs: renderPrefs, result: renderResult, gate: renderGate, auth: renderAuth, history: renderHistory, record: renderRecord })[name]();
     const sc = $('#s-' + name + ' .scroll'); if (sc) sc.scrollTop = 0;
     updateChatFab(name);
     scheduleSave();
@@ -856,7 +913,8 @@
     if (!stops.length) return null;
     const cd = c.conditions || {};
     const sum = [cd.transport, cd.time, cd.party].map(x => String(x || '').trim()).filter(Boolean).join(' · ');
-    return { stops: stops.slice(0, 4), sum };
+    const cond = {}; [['transport', cd.transport], ['time', cd.time], ['party', cd.party]].forEach(([k, v]) => { const t = String(v || '').trim().slice(0, 20); if (t) cond[k] = t; });
+    return { stops: stops.slice(0, 4), sum, cond };
   }
   const courseText = c => `[코스] 조건: ${c.sum || '말하지 않음'} / 순서: ${c.stops.map((s, i) => `${i + 1}. ${s.o.name}`).join(', ')}`;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -882,6 +940,8 @@
     redo.onclick = () => { chatAdd('bot', '어떤 조건을 바꿀까요? 이동수단, 시간, 함께 가는 사람 중에서 말해 주세요.'); $('#chatInput').focus(); };
     act.append(pick, redo); box.appendChild(act); row.appendChild(box);
     const log = $('#chatLog'); log.appendChild(row); log.scrollTop = log.scrollHeight;
+    // 로그인한 사람만: 코스 카드가 나올 때마다 내 추천 기록에 한 줄 저장해요
+    recordHistory('chat', '오름 도우미 · ' + (c.sum || '조건 없음'), c.cond || {}, c.stops.map(s => ({ o: s.o, reason: s.reason })));
   }
   // 코스를 홈의 "내 오늘 일정"에 담아요: 곳 수에 따라 하루 순서(아침 → 낮 → 노을 → 밤)로 놓아요
   function chatPickCourse(c) {
@@ -937,11 +997,14 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#app').classList.contains('chat-open')) chatOpen(false); });
 
   // ---------- 가입 · 로그인 ----------
-  // 가입자 정보와 기록은 서버(config.js의 OLLE_AUTH.endpoint 뒤쪽)의 JSON 파일에만 저장돼요. 이 브라우저에는 아무것도 저장하지 않아요.
+  // 가입자 정보와 기록은 서버에만 저장돼요. 이 브라우저에는 아무것도 저장하지 않아요.
+  //   mode 'supabase' : Supabase 데이터베이스 (가입·로그인은 Supabase Auth, 기록은 접근 규칙(RLS)으로 자기 것만 보여요)
+  //   mode 'http'     : 내 컴퓨터 시험 서버의 JSON 파일 (scripts/chat-test-server.ps1, 로그인·설정 저장만 돼요)
   // '로그인 없이 쓰기'는 지금까지처럼 쓰되 기록을 남기지 않아요 (서버에 아무것도 보내지 않아요).
   // 꺼져 있으면(mode: 'off') 이 화면들은 안 보이고 바로 첫 화면으로 들어가요.
-  const AUTH = Object.assign({ mode: 'off', endpoint: '' }, window.OLLE_AUTH || {});
-  const authOn = () => AUTH.mode === 'http' && !!AUTH.endpoint;
+  const AUTH = Object.assign({ mode: 'off', endpoint: '', supabaseUrl: '', supabaseKey: '' }, window.OLLE_AUTH || {});
+  const sbOn = () => AUTH.mode === 'supabase' && !!AUTH.supabaseUrl && !!AUTH.supabaseKey;
+  const authOn = () => sbOn() || (AUTH.mode === 'http' && !!AUTH.endpoint);
   let authToken = null, authMode = 'login', authBusy = false, saveTimer = null;   // 열쇠(token)는 이 화면의 메모리에만 둬요. 새로고침하면 다시 로그인해요.
 
   async function authApi(path, method, body, token) {
@@ -951,15 +1014,77 @@
     if (!res.ok) throw new Error(j.error || '잠시 뒤에 다시 해 주세요');
     return j;
   }
+  // ----- Supabase 연결 -----
+  // config.js 의 공개용 키(publishable)만 써요. 관리자용 키(service_role, sb_secret_...)는 어디에도 없어요.
+  // 누가 어떤 기록을 볼 수 있는지는 Supabase의 접근 규칙(RLS, supabase/oreum_schema.sql)이 정해요: 로그인한 사람은 자기 기록만 보고·저장하고·지워요.
+  // 아이디는 '<아이디>@oreum-mate.example.com' 내부 주소로 바꿔서 Supabase 로그인에 써요 (실제 메일은 받지 않아요).
+  const ID_DOMAIN = '@oreum-mate.example.com';
+  let authRefresh = null, authUid = null;
+  const fail = (msg, status, code) => { const er = new Error(msg); er.status = status; er.code = code; return er; };
+  function sbMessage(status, code, raw) {   // Supabase가 보낸 영어 안내를 알기 쉬운 말로 바꿔요
+    if (code === 'user_already_exists' || code === 'email_exists') return '이미 쓰고 있는 아이디예요';
+    if (code === 'invalid_credentials') return '아이디 또는 비밀번호가 맞지 않아요';
+    if (code === 'weak_password') return '비밀번호가 너무 쉬워요. 더 길게 정해 주세요';
+    if (status === 429 || code === 'over_request_rate_limit') return '여러 번 시도했어요. 잠시 뒤에 다시 해 주세요';
+    if (status === 401 || status === 403) return '로그인이 필요해요';
+    return status >= 500 ? '서버에 문제가 생겼어요' : '저장하지 못했어요 (' + (code || status) + ')';
+  }
+  async function sb(method, path, body, prefer, noRetry) {
+    const h = { apikey: AUTH.supabaseKey, 'Content-Type': 'application/json' };
+    if (authToken) h.Authorization = 'Bearer ' + authToken;
+    if (prefer) h.Prefer = prefer;
+    const sent = authToken;
+    let res;
+    try { res = await fetch(AUTH.supabaseUrl + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); }
+    catch (e) { throw fail('서버에 연결하지 못했어요', 0); }
+    const text = await res.text(); let j = null; try { j = text ? JSON.parse(text) : null; } catch (e) { /* 본문이 없어도 돼요 */ }
+    if (res.status === 401 && sent && !noRetry && !path.startsWith('/auth/v1/') && await sbRefresh()) return sb(method, path, body, prefer, true);
+    if (!res.ok) { const code = (j && (j.error_code || j.code)) || ''; throw fail(sbMessage(res.status, code), res.status, code); }
+    return j;
+  }
+  async function sbRefresh() {   // 로그인 열쇠는 1시간마다 바뀌어요. 메모리에 둔 갱신 열쇠로 새로 받아요.
+    if (!authRefresh) return false;
+    try { sbKeep(await sb('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: authRefresh }, null, true)); return true; }
+    catch (e) { authToken = authRefresh = null; return false; }
+  }
+  function sbKeep(s) { authToken = s.access_token; authRefresh = s.refresh_token; authUid = s.user && s.user.id; }
+  async function sbAuth(mode, id, pw) {
+    const s = await sb('POST', mode === 'signup' ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password', { email: id + ID_DOMAIN, password: pw });
+    if (!s || !s.access_token) throw fail('가입은 됐지만 로그인하지 못했어요', 500);
+    sbKeep(s);
+    let rec = null;
+    try { const rows = await sb('GET', '/rest/v1/oreum_profiles?select=data'); rec = rows && rows[0] ? rows[0].data : null; } catch (e) { /* 설정을 못 읽어도 로그인은 돼요 */ }
+    return { id, record: rec };
+  }
   function snapshot() { return { companion: state.companion, days: state.days, prefs: state.prefs, plan: state.plan, visited: [...state.visited] }; }
+  function saveRecord() {
+    if (sbOn()) return sb('POST', '/rest/v1/oreum_profiles?on_conflict=user_id', { user_id: authUid, data: snapshot(), updated_at: new Date().toISOString() }, 'resolution=merge-duplicates,return=minimal');
+    return authApi('/record', 'PUT', snapshot(), authToken);
+  }
   // 로그인한 사람만, 화면이 바뀌거나 일정이 바뀔 때마다 잠깐 뒤에 서버에 기록해요
   function scheduleSave() {
     if (!authToken || !state.companion) return;
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => { if (authToken) authApi('/record', 'PUT', snapshot(), authToken).catch(() => {}); }, 500);
+    saveTimer = setTimeout(() => { if (authToken) saveRecord().catch(() => {}); }, 500);
   }
+  // ----- 내 추천 기록 (Supabase 모드에서, 로그인한 사람만) -----
+  const HT = '/rest/v1/oreum_records';
+  const historyOn = () => sbOn() && !!authToken;   // 로그인 없이 쓰면 false → 아무것도 저장하지 않아요
+  const cut = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+  let lastRecSig = '';
+  // 추천이 나올 때마다 한 줄씩: 조건 + 추천된 오름과 이유. 저장에 실패해도 화면 쓰는 데는 지장 없어요.
+  function recordHistory(source, title, conditions, items) {
+    if (!historyOn() || !items.length) return;
+    const stops = items.slice(0, 4).map((it, i) => ({ order: i + 1, oreumId: it.o.id, name: it.o.name, reason: cut(it.reason, 200) }));
+    sb('POST', HT, { source, title: cut(title, 80) || '추천 기록', conditions, stops }, 'return=minimal').catch(() => {});
+  }
+  const histView = r => ({ id: r.id, createdAt: r.created_at, source: r.source, title: r.title, conditions: r.conditions || {}, stops: r.stops || [] });
+  const histList = async () => ((await sb('GET', HT + '?select=id,created_at,source,title,conditions,stops&order=created_at.desc&limit=100')) || []).map(histView);
+  async function histGet(id) { const rows = await sb('GET', HT + '?select=*&id=eq.' + encodeURIComponent(id)); if (!rows || !rows.length) throw fail('기록을 찾을 수 없어요', 404); return histView(rows[0]); }
+  async function histDelete(id) { const rows = await sb('DELETE', HT + '?id=eq.' + encodeURIComponent(id), null, 'return=representation'); if (!rows || !rows.length) throw fail('기록을 찾을 수 없어요', 404); }
   function acctUpdate() {
     document.querySelectorAll('.acct').forEach(b => { b.hidden = !state.user; b.textContent = state.user ? `${state.user} · 로그아웃` : ''; b.setAttribute('aria-label', state.user ? `${state.user} 로그아웃` : ''); });
+    document.querySelectorAll('.histLink').forEach(b => { b.hidden = !(state.user && sbOn()); });   // 로그인 없이 쓰면 기록 화면 입구도 안 보여요
   }
   function resetAll() {   // 처음부터 / 로그아웃: 다음 사람에게 앞사람 정보가 남지 않게 모두 비워요
     document.querySelectorAll('#days button').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === '3박 4일'));
@@ -971,8 +1096,9 @@
   }
   function chatReset() { chatLog.length = 0; $('#chatLog').textContent = ''; chatAdd('bot', CHAT_GREETING); chatOpen(false); }
   async function doLogout() {
-    const t = authToken; authToken = null; clearTimeout(saveTimer);
-    if (t) authApi('/logout', 'POST', null, t).catch(() => {});
+    const t = authToken; clearTimeout(saveTimer);
+    if (t) (sbOn() ? sb('POST', '/auth/v1/logout') : authApi('/logout', 'POST', null, t)).catch(() => {});   // 요청을 보낸 뒤에 열쇠를 비워요
+    authToken = authRefresh = authUid = null; lastRecSig = '';
     state.user = null; resetAll(); chatReset(); acctUpdate();
     go('gate', null, { replace: true });
   }
@@ -1013,14 +1139,84 @@
     if (authMode === 'signup' && (pw.length < 8 || pw.length > 64)) return say('비밀번호는 8~64자로 적어 주세요.');
     authBusy = true; $('#authSubmit').disabled = true; say('');
     try {
-      const j = await authApi(authMode === 'signup' ? '/signup' : '/login', 'POST', { id, password: pw });
-      authToken = j.token; state.user = j.id;
+      const j = sbOn() ? await sbAuth(authMode, id, pw) : await authApi(authMode === 'signup' ? '/signup' : '/login', 'POST', { id, password: pw });
+      if (!sbOn()) authToken = j.token;
+      state.user = j.id; lastRecSig = '';
       $('#authId').value = ''; $('#authPw').value = '';
       enterAfterLogin(j.record, authMode === 'signup');
     } catch (ex) { say(ex.message === 'Failed to fetch' ? '서버에 연결하지 못했어요.' : ex.message); $('#authPw').value = ''; }
     authBusy = false; $('#authSubmit').disabled = false;
   });
   document.querySelectorAll('.acct').forEach(b => b.addEventListener('click', doLogout));
+
+  // ---------- 내 추천 기록 화면 (목록 → 자세히 → 지우기) ----------
+  // 기록은 Supabase에서 로그인 열쇠로 읽어 와요. 다른 사람의 기록은 데이터베이스가 내주지 않아요.
+  const SRC_LABEL = { chat: '오름 도우미', recommend: '취향 추천' };
+  const COND_NAME = { transport: '이동수단', time: '가능한 시간', party: '함께 가는 사람', companion: '함께 가는 사람', walk: '걷는 정도', view: '보고 싶은 풍경' };
+  const whenKr = iso => { const d = new Date(new Date(iso).getTime() + 9 * 3600e3); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+  // 데이터베이스는 항목 순서를 바꿔 저장하니, 화면에서는 늘 같은 순서로 보여 줘요
+  const COND_ORDER = ['transport', 'companion', 'walk', 'time', 'view', 'party'];
+  const condEntries = c => Object.entries(c || {}).filter(([, v]) => String(v || '').trim())
+    .sort((a, b) => (COND_ORDER.indexOf(a[0]) + 99 * (COND_ORDER.indexOf(a[0]) < 0)) - (COND_ORDER.indexOf(b[0]) + 99 * (COND_ORDER.indexOf(b[0]) < 0)));
+  const condLine = c => condEntries(c).map(([, v]) => String(v).trim()).join(' · ') || '조건 없음';
+  let histSeq = 0;
+  async function renderHistory() {
+    $('#histClock').textContent = SCENES[state.scene].clock;
+    const list = $('#histList'), msg = $('#histMsg'), seq = ++histSeq;
+    list.textContent = ''; msg.hidden = false; msg.textContent = '기록을 불러오는 중이에요…';
+    if (!historyOn()) { msg.textContent = '로그인하면 기록을 볼 수 있어요.'; return; }
+    try {
+      const rows = await histList(); if (seq !== histSeq) return;
+      if (!rows.length) { msg.textContent = '아직 기록이 없어요. 오름 도우미에게 코스를 부탁하거나 취향 추천을 받으면 여기에 쌓여요.'; return; }
+      msg.hidden = true;
+      rows.forEach(r => {
+        const li = el('li'), b = el('button', 'hist-item'), names = r.stops.map(s => s.name).join(' → '); b.type = 'button';
+        const top = el('div', 'hi-top'); top.append(el('span', 'hi-src src-' + r.source, SRC_LABEL[r.source] || '추천'), el('span', 'hi-when', whenKr(r.createdAt)));
+        b.append(top, el('div', 'hi-cond', condLine(r.conditions)), el('div', 'hi-stops', names));
+        b.setAttribute('aria-label', `${whenKr(r.createdAt)} ${SRC_LABEL[r.source] || '추천'}, ${names}. 자세히 보기`);
+        b.onclick = () => { state.recId = r.id; go('record'); };
+        li.appendChild(b); list.appendChild(li);
+      });
+    } catch (ex) { if (seq === histSeq) msg.textContent = ex.status === 401 ? '로그인이 필요해요.' : '기록을 불러오지 못했어요. 잠시 뒤에 다시 해 주세요.'; }
+  }
+  async function renderRecord() {
+    $('#recClock').textContent = SCENES[state.scene].clock;
+    const body = $('#recBody'), seq = ++histSeq;
+    body.textContent = ''; $('#recAct').hidden = true; $('#recConfirm').hidden = true; $('#recDel').hidden = false;
+    body.appendChild(el('p', 'hint', '불러오는 중이에요…'));
+    try {
+      const r = await histGet(state.recId); if (seq !== histSeq) return;
+      body.textContent = '';
+      body.append(el('p', 'rec-meta', `${whenKr(r.createdAt)} · ${SRC_LABEL[r.source] || '추천'}`), el('h3', 'rec-title', r.title));
+      const dl = el('dl', 'rec-cond');
+      condEntries(r.conditions).forEach(([k, v]) => dl.append(el('dt', null, COND_NAME[k] || k), el('dd', null, String(v))));
+      if (!dl.childNodes.length) dl.append(el('dt', null, '조건'), el('dd', null, '조건 없음'));
+      body.appendChild(dl);
+      body.appendChild(el('h4', 'rec-h', '추천된 오름'));
+      const ol = el('ol', 'rec-stops');
+      r.stops.forEach(s => {
+        const li = el('li', 'rec-stop'), ct = el('div', 'ct');
+        li.appendChild(el('span', 'no', String(s.order || ol.childNodes.length + 1)));
+        ct.appendChild(el('div', 'nm', s.name));
+        if (s.reason) ct.appendChild(el('p', 'cr', s.reason));
+        if (byId[s.oreumId]) { const g = el('button', 'btn quiet', '이 오름 자세히'); g.type = 'button'; g.onclick = () => go('detail', s.oreumId); ct.appendChild(g); }
+        li.appendChild(ct); ol.appendChild(li);
+      });
+      body.appendChild(ol);
+      $('#recAct').hidden = false;
+    } catch (ex) { if (seq === histSeq) { body.textContent = ''; body.appendChild(el('p', 'hint', ex.status === 404 ? '이 기록은 이미 지워졌거나 찾을 수 없어요.' : '기록을 불러오지 못했어요. 잠시 뒤에 다시 해 주세요.')); } }
+  }
+  document.querySelectorAll('.histLink').forEach(b => b.addEventListener('click', () => go('history')));
+  $('#histBack').addEventListener('click', back);
+  $('#recBack').addEventListener('click', back);
+  $('#recDel').addEventListener('click', () => { $('#recDel').hidden = true; $('#recConfirm').hidden = false; $('#recNo').focus(); });   // 지우기 전에 한 번 더 물어요
+  $('#recNo').addEventListener('click', () => { $('#recConfirm').hidden = true; $('#recDel').hidden = false; $('#recDel').focus(); });
+  $('#recYes').addEventListener('click', async () => {
+    const yes = $('#recYes'); yes.disabled = true;
+    try { await histDelete(state.recId); toast('기록을 지웠어요.'); back(); }
+    catch (ex) { toast(ex.status === 404 ? '이미 지워진 기록이에요.' : '지우지 못했어요. 잠시 뒤에 다시 해 주세요.'); if (ex.status === 404) back(); }
+    yes.disabled = false;
+  });
 
   // ---------- 1. 첫 실행 ----------
   function renderStart() { $('#startClock').textContent = SCENES[state.scene].clock; }
@@ -1128,12 +1324,23 @@
         <button class="btn secondary block" data-go="discover">발견에서 볼래요</button>`;
       return;
     }
-    if (state.ai) { renderAiCards(); return; }
-    $('#aiCourse').style.display = 'none';
-    $('#resList').innerHTML = top.map(({ o, s }, i) => {
+    const ruleWhy = (o, s) => {
       let why = s.parts.length ? s.parts.join(' · ') : '고른 답과 딱 맞는 곳이 없어서 가까운 순으로 골랐어요';
       if (s.parts.length && !s.viewHit) why += ' · 원하는 풍경과는 조금 달라요';
       const edge = edgeOf(o, top.map(t => t.o)); if (edge) why += ' · ' + edge;
+      return why;
+    };
+    // 로그인한 사람만: 같은 결과를 다시 그릴 때는 빼고, 새 추천이 나올 때마다 내 추천 기록에 저장해요
+    const recItems = state.ai ? state.ai.recs.map(({ o, reason }) => ({ o, reason })) : top.map(({ o, s }) => ({ o, reason: ruleWhy(o, s) }));
+    const sig = (state.ai ? 'ai:' : 'rule:') + ans + ':' + recItems.map(r => r.o.id).join(',');
+    if (historyOn() && sig !== lastRecSig) {
+      lastRecSig = sig;
+      recordHistory('recommend', '취향 추천 · ' + ans, { companion: COMP[state.companion].label, walk: PF_LABEL[p.walk] || '', time: TIME_LABEL[p.time] || '', view: PF_LABEL[p.view] || '' }, recItems);
+    }
+    if (state.ai) { renderAiCards(); return; }
+    $('#aiCourse').style.display = 'none';
+    $('#resList').innerHTML = top.map(({ o, s }, i) => {
+      const why = ruleWhy(o, s);
       return `<article class="card rcard">
         <button class="${phClass(o)}" style="${cardArt(o)}" data-open="${o.id}" aria-label="${esc(o.name)} 자세히"><span class="rank-pill">${i + 1}번째</span><span>${esc(o.region)} · ${esc(o.difficulty || '')}</span></button>${aiCap(o)}
         <div class="bd">

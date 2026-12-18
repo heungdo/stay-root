@@ -19,7 +19,7 @@ $dataFile = Join-Path $root 'data\oreums.json'
 New-Item -ItemType Directory -Force -Path $Queue | Out-Null
 Get-ChildItem -LiteralPath $Queue -File -ErrorAction SilentlyContinue | Remove-Item -Force
 
-$testConfig = "window.OLLE_AI = { mode: 'off', endpoint: '', model: '', timeoutMs: 15000 };`r`nwindow.OLLE_CHAT = { mode: 'http', endpoint: '/chat', timeoutMs: $(($WaitSec + 10) * 1000) };`r`nwindow.OLLE_AUTH = { mode: 'http', endpoint: '/api' };"
+$testConfig = "window.OLLE_AI = { mode: 'off', endpoint: '', model: '', timeoutMs: 15000 };`r`nwindow.OLLE_CHAT = { mode: 'http', endpoint: '/chat', timeoutMs: $(($WaitSec + 10) * 1000) };`r`nwindow.OLLE_AUTH = { mode: 'supabase', endpoint: '', supabaseUrl: 'https://qfhtphazdxjfcnppogfd.supabase.co', supabaseKey: 'sb_publishable_8lX4zpoYGDykzk1nE1-vgw_JoN_3hKY' };"   # 시험할 때는 Supabase 연결을 켜요 (공개용 키만 있어요). 예전 JSON 파일 방식은 mode: 'http', endpoint: '/api'
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://127.0.0.1:$Port/")
 $listener.Start()

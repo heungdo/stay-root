@@ -273,10 +273,10 @@
     <div class="logo"><img src="images/stay-root-logo.jpg" alt="">STAY ROOT</div>
     <div id="gatePick">
       <h2 id="gateTitle">어떻게 둘러볼까요?</h2>
-      <p class="lead">로그인하지 않아도 모든 기능을 쓸 수 있어요. 로그인하면 여행 맞춤 정보에서 찾아본 일정을 '내 기록'에 남겨 다시 볼 수 있어요.</p>
+      <p class="lead">로그인하지 않아도 모든 기능을 쓸 수 있어요. 로그인하면 노을지기와 여행 맞춤 정보로 추천받은 내용을 '내 추천 기록'에 남겨 다른 기기에서도 다시 볼 수 있어요.</p>
       <div class="gate-pick">
         <button type="button" id="gateGuest"><span class="ic" aria-hidden="true">🌿</span><b>로그인 없이 쓰기</b><span>지금처럼 바로 써요. 아무 기록도 남기지 않아요.</span></button>
-        <button type="button" id="gateUser"><span class="ic" aria-hidden="true">🔑</span><b>로그인하고 쓰기</b><span>가입하거나 로그인해요. 찾아본 일정이 내 기록에 남아요.</span></button>
+        <button type="button" id="gateUser"><span class="ic" aria-hidden="true">🔑</span><b>로그인하고 쓰기</b><span>가입하거나 로그인해요. 추천받은 내용이 내 추천 기록에 남아요.</span></button>
       </div>
     </div>
     <div id="gateAuth" hidden>
@@ -521,7 +521,7 @@
   const fab = document.getElementById('chatFab');
   const panel = document.getElementById('chatPanel');
   const frame = document.getElementById('chatFrame');
-  const CHAT_VERSION = '8';  // 챗봇을 고치면 숫자를 올려요 (브라우저가 예전 파일을 쓰지 않게)
+  const CHAT_VERSION = '9';  // 챗봇을 고치면 숫자를 올려요 (브라우저가 예전 파일을 쓰지 않게)
   let loadedTopic = null;
   function openChat(topic) {
     const want = topic || '';

@@ -68,16 +68,22 @@ jobs:
 
       - name: 이름 붙이기·서명 확인
         run: |
+          ls -la android/app/build/outputs/apk/release/
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           mkdir -p out
-          cp android/app/build/outputs/apk/release/app-release.apk "out/stay-root-1.0.${{ github.run_number }}-${SIGNED}.apk"
+          NAME="stay-root-1.0.${{ github.run_number }}-${SIGNED}.apk"
+          cp "$APK" "out/$NAME"
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          echo "apksigner: $APKSIGNER"
+          "$APKSIGNER" verify --print-certs "out/$NAME" > certs.txt   # 서명이 없거나 깨졌으면 여기서 실패해요
+          cat certs.txt
           {
             echo "## STAY ROOT 앱"
-            echo "- 파일: \`$(ls out)\` ($(du -h out/*.apk | cut -f1))"
-            echo "- 서명: ${SIGNED} $( [ "$SIGNED" = debug ] && echo '(연습용 — 정식 서명 키를 넣으면 release로 바뀌어요)')"
+            echo "- 파일: \`$NAME\` ($(du -h "out/$NAME" | cut -f1))"
+            if [ "$SIGNED" = debug ]; then echo "- 서명: 연습용(디버그) — 정식 서명 키를 Secrets에 넣으면 release로 바뀌어요"; else echo "- 서명: 정식(release)"; fi
             echo "- 홈페이지: https://stay-root.vercel.app/stay.html"
             echo '```'
-            "$APKSIGNER" verify --print-certs out/*.apk | grep -E 'Signer #1 certificate (DN|SHA-256)'
+            grep -E 'certificate (DN|SHA-256)' certs.txt || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 

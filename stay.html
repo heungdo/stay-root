@@ -234,6 +234,24 @@
   .mine-empty { color: var(--muted); font-size: 14px; background: #fff; border: 1px dashed var(--clay); border-radius: 14px; padding: 14px; margin-top: 18px; }
   .mine-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .btn.small { min-height: 38px; padding: 8px 14px; font-size: 14px; }
+  .chat-panel .bar { align-items: center; gap: 8px; }
+  .chat-panel .rec-note { margin-right: auto; padding-left: 8px; font-size: 12px; color: #F3D9B8; }
+  .mine-txt { flex: 1 1 260px; min-width: 0; }
+  .mine-txt b { display: block; margin: 2px 0; font-size: 15px; }
+  .mine-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .mine-src { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #F3E2D3; color: var(--sunset); }
+  .mine-src.planner { background: #E3EBDD; color: var(--moss); }
+  .mine-btns { display: flex; gap: 6px; }
+  .mine-detail { flex: 1 1 100%; border-top: 1px solid var(--linen); padding-top: 12px; margin-top: 4px; }
+  .mine-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0 0 10px; font-size: 14px; }
+  .mine-dl dt { color: var(--muted); font-weight: 600; }
+  .mine-dl dd { margin: 0; white-space: pre-line; }
+  @media (max-width: 520px) { .mine-dl { grid-template-columns: 1fr; } .mine-dl dd { margin-bottom: 6px; } }
+  .mine-detail h4 { margin: 12px 0 8px; font-size: 15px; }
+  .mine-items { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 14px; }
+  .mine-items b { margin-right: 6px; }
+  .mine-items .why { background: var(--linen); border-radius: 10px; padding: 6px 9px; margin-top: 4px; }
+  .mine-items .why em { font-style: normal; color: var(--moss); font-weight: 700; font-size: 12px; margin-right: 6px; }
   .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); max-width: calc(100vw - 32px); text-align: center; z-index: 90; background: var(--basalt); color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
   .toast.show { opacity: 1; }
 </style>
@@ -361,6 +379,18 @@
           <option>혼자</option><option>커플</option><option>가족(아이와)</option><option>부모님과</option><option>친구와</option>
         </select>
       </label>
+      <label>이동수단
+        <select id="pMove">
+          <option value="">선택 안 함</option>
+          <option>자동차</option><option>버스(대중교통)</option><option>걸어서</option><option>자전거</option>
+        </select>
+      </label>
+      <label>가능한 시간
+        <select id="pTime">
+          <option value="">상관없음</option>
+          <option>아침</option><option>낮</option><option>노을 무렵</option><option>저녁</option>
+        </select>
+      </label>
       <button class="btn dark" type="submit">맞춤 정보 보기</button>
     </form>
     <div class="err" id="pErr" role="alert"></div>
@@ -371,8 +401,8 @@
 <section class="mine" id="mine" aria-labelledby="mineTitle" hidden>
   <div class="wrap">
     <div class="kicker">My Records</div>
-    <h2 id="mineTitle">내 기록</h2>
-    <p class="lead">로그인하고 여행 맞춤 정보에서 찾아본 일정이에요. 최근 20개까지 남아요.</p>
+    <h2 id="mineTitle">내 추천 기록</h2>
+    <p class="lead">로그인하고 노을지기에게 묻거나 여행 맞춤 정보로 추천받은 기록이에요. 나에게만 보이고, 최근 100개까지 남아요.</p>
     <div id="mineBody"></div>
     <div class="mine-acts">
       <button class="btn line small" type="button" id="mineClear">기록 모두 지우기</button>
@@ -483,7 +513,7 @@
 
 <button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel"><span class="dot" aria-hidden="true"></span>노을지기에게 물어보기</button>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="AI 컨시어지 노을지기">
-  <div class="bar"><button class="close" id="chatClose" type="button">닫기 ✕</button></div>
+  <div class="bar"><span class="rec-note" id="chatRecNote" hidden>로그인 중 · 대화가 내 추천 기록에 저장돼요</span><button class="close" id="chatClose" type="button">닫기 ✕</button></div>
   <iframe id="chatFrame" title="AI 컨시어지 노을지기"></iframe>
 </div>
 
@@ -492,7 +522,7 @@
   const fab = document.getElementById('chatFab');
   const panel = document.getElementById('chatPanel');
   const frame = document.getElementById('chatFrame');
-  const CHAT_VERSION = '7';  // 챗봇을 고치면 숫자를 올려요 (브라우저가 예전 파일을 쓰지 않게)
+  const CHAT_VERSION = '8';  // 챗봇을 고치면 숫자를 올려요 (브라우저가 예전 파일을 쓰지 않게)
   let loadedTopic = null;
   function openChat(topic) {
     const want = topic || '';
@@ -514,6 +544,8 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) closeChat(); });
   document.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => openChat(b.dataset.chat)));
   window.openConcierge = openChat;   // 여행 맞춤 정보에서 'q=질문' 으로 열어요
+  // 로그인·로그아웃할 때 대화를 비워요 (앞사람의 대화가 다음 사람에게 보이지 않게)
+  window.resetConcierge = () => { if (panel.classList.contains('open')) closeChat(); frame.src = 'about:blank'; loadedTopic = null; };
 })();
 </script>
 
@@ -964,9 +996,12 @@
     if (end < start) { err.textContent = '떠나는 날이 도착하는 날보다 빨라요.'; return; }
     const nights = Math.round((end - start) / 864e5);
     if (nights > 14) { err.textContent = '여행 기간은 15일 안쪽으로 골라 주세요.'; return; }
-    const rid = $('pRegion').value, R = REGIONS[rid], withWho = $('pWith').value;
-    // 로그인하고 쓰는 중이면 이 일정을 '내 기록'에 남겨요 (로그인 없이 쓰면 아무것도 남기지 않아요)
-    window.dispatchEvent(new CustomEvent('stayroot:plan', { detail: { start: sv, end: ev, region: rid, with: withWho } }));
+    const rid = $('pRegion').value, R = REGIONS[rid], withWho = $('pWith').value, move = $('pMove').value, when = $('pTime').value;
+    const recItems = [];   // '내 추천 기록'에 남길 추천과 이유
+    // 이동수단에 따라 거리 이유를 한마디 덧붙여요
+    const moveNote = d => move === '걸어서' ? (d <= 1.2 ? '걸어서 갈 수 있어요' : '걸어서는 멀어 차나 버스가 필요해요')
+      : move === '자전거' ? (d <= 5 ? '자전거로 갈 만한 거리예요' : '자전거로는 멀어요')
+      : move === '버스(대중교통)' ? (d > 15 ? '버스로는 오가는 데 시간이 더 걸려요' : '버스 정류장과 배차를 먼저 확인해 주세요') : '';
 
     out.textContent = '';
     const loading = el('div', 'empty', '맞춤 정보를 고르는 중…'); out.appendChild(loading);
@@ -1019,6 +1054,8 @@
       reasons.push(f.dReg <= 3 ? R.name + ' 안에서 열려요' : f.dReg <= 15 ? R.name + ' 중심에서 ' + drive(f.dReg) : R.name + '에서는 멀어서 (' + drive(f.dReg) + ') 하루 일정으로 다녀오기 좋아요');
       if (rid !== 'hallim') reasons.push('숙소에서 ' + drive(f.dHome));
       if (withWho === '가족(아이와)' && /축제|꽃|해수욕/.test(f.title)) reasons.push('아이와 둘러보기 좋아요');
+      if (moveNote(f.dHome)) reasons.push(moveNote(f.dHome));
+      recItems.push({ name: f.title, kind: '행사', distance: '숙소에서 ' + drive(f.dHome), reason: reasons.join(', ') + '.' });
       const tags = [];
       if (f.dReg <= 15) tags.push({ cls: 'tag-s', text: R.name + ' 근처' });
       if (f.sample) tags.push({ cls: 'tag-n', text: f.kind === '계절' ? '계절 풍경 · 예년 시기' : '예년 시기' });
@@ -1039,6 +1076,9 @@
       if (fNear) reasons.push("'" + fNear.title + "' 행사장과 가까워 들르기 좋아요");
       if (r.sample && withWho && r.with.includes(withWho)) reasons.push(withWho + ' 오기 좋은 분위기');
       if (r.menu) reasons.push('대표 메뉴 ' + r.menu);
+      if (moveNote(r.d)) reasons.push(moveNote(r.d));
+      if (when === '아침' && /아침|해장|국수|빵|카페/.test((r.menu || '') + r.title)) reasons.push('아침에 들르기 좋아요');
+      recItems.push({ name: r.title + (r.sample ? ' (가상 가게)' : ''), kind: '맛집', distance: R.name + ' 중심에서 ' + (r.d < 1 ? Math.round(r.d * 1000) + 'm' : r.d.toFixed(1) + 'km'), reason: reasons.join(', ') + '.' });
       c2.appendChild(card({ icon: '🍽️', image: r.image, title: r.title, tags: r.sample ? [{ cls: 'tag-n', text: '가상 가게' }] : [],
         meta: r.addr.replace('제주특별자치도 ', ''), why: reasons.join(', ') + '.', link: r.sample ? null : kakao(r.title + ' ' + (r.addr.split(' ').slice(1, 3).join(' '))) }));
     });
@@ -1053,22 +1093,30 @@
       ? '출처: 한국관광공사 관광정보 (' + data.generatedAt.slice(0, 10) + ' 갱신). 행사 일정은 바뀔 수 있으니 가기 전에 확인해 주세요. 거리·시간은 직선거리로 어림한 값이에요.'
       : '지금은 예시 데이터예요: 축제는 예년 시기 기준이라 올해 날짜와 다를 수 있고, 맛집은 기획용 가상 가게예요. 관광공사 정보를 연결하면 실제 행사·음식점으로 바뀌어요. 거리·시간은 어림값이에요.'));
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // 로그인하고 쓰는 중이면 이 결과를 '내 추천 기록'에 남겨요 (로그인 없이 쓰면 아무것도 남기지 않아요)
+    window.dispatchEvent(new CustomEvent('stayroot:record', { detail: {
+      source: 'planner', category: '행사·맛집',
+      conditions: { transport: move || '선택 안 함', time: when || '상관없음', companion: withWho || '선택 안 함', start: sv, end: ev, region: R.name },
+      question: fmtShort(start) + '~' + fmtShort(end) + ' ' + R.name + ' 여행 맞춤 정보',
+      answer: sum.textContent.replace('노을지기에게 이 일정 물어보기', '').trim(),
+      items: recItems.slice(0, 10),
+      answerSource: data.live ? '한국관광공사' : '예시 데이터'
+    } }));
   });
 })();
 </script>
 <script>
-// ---------- 가입·로그인: '로그인 없이 쓰기' / '로그인하고 쓰기' ----------
+// ---------- 가입·로그인: '로그인 없이 쓰기' / '로그인하고 쓰기' + 내 추천 기록 ----------
 // - 가입자 정보와 기록은 테스트 서버(scripts/stay-test-server.ps1)의 JSON 파일에만 저장해요. 브라우저에는 저장하지 않아요.
 // - 브라우저(이 탭)에는 고른 방식과 로그인 열쇠(token)만 잠깐 두고, 탭을 닫으면 사라져요.
-// - 로그인 없이 쓰면 아무 기록도 서버로 보내지 않아요.
-// - GitHub Pages처럼 서버가 없는 곳에서는 로그인을 고를 수 없다고 알려 주고, 로그인 없이 쓰게 해요.
+// - 로그인 없이 쓰면 노을지기·여행 맞춤 정보의 결과를 서버로 보내지 않아요.
+// - 기록의 주인은 서버가 로그인 열쇠로 정해요. 그래서 다른 사람의 기록은 보이지 않아요.
 (function () {
   const $ = id => document.getElementById(id);
-  const REGION_NAME = { hallim: '한림·한경', aewol: '애월', jeju: '제주시 시내', jocheon: '조천·구좌', seongsan: '성산·우도', seogwipo: '서귀포 시내·중문', namwon: '남원·표선', daejeong: '대정·안덕' };
   const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
                set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} },
                del: k => { try { sessionStorage.removeItem(k); } catch (e) {} } };
-  let me = null, records = [], serverOk = null, signup = false, lastFocus = null;
+  let me = null, records = [], serverOk = null, signup = false, lastFocus = null, openId = null;
 
   async function api(method, path, body) {
     const h = { 'Content-Type': 'application/json' };
@@ -1087,24 +1135,19 @@
     return serverOk;
   }
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('show'), 2400); }
-  const fmt = d => { const [, m, dd] = d.split('-'); return Number(m) + '월 ' + Number(dd) + '일'; };
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+  const when = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/); return m ? Number(m[2]) + '월 ' + Number(m[3]) + '일 ' + m[4] + ':' + m[5] : ''; };
+  const day = d => { const m = String(d || '').match(/^\d{4}-(\d{2})-(\d{2})$/); return m ? Number(m[1]) + '/' + Number(m[2]) : d; };
+  const condLine = c => { c = c || {}; return [c.transport, c.time, c.companion].filter(x => x && x !== '선택 안 함' && x !== '상관없음').join(' · ') || '조건 없음'; };
 
   // ----- 처음 화면 -----
-  function openGate(step) {
-    lastFocus = document.activeElement;
-    $('gate').hidden = false; document.body.style.overflow = 'hidden';
-    showStep(step || 'pick');
-  }
+  function openGate(step) { lastFocus = document.activeElement; $('gate').hidden = false; document.body.style.overflow = 'hidden'; showStep(step || 'pick'); }
   function closeGate() { $('gate').hidden = true; document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  function showStep(step) {
-    $('gatePick').hidden = step !== 'pick'; $('gateAuth').hidden = step !== 'auth';
-    if (step === 'pick') $('gateGuest').focus();
-  }
+  function showStep(step) { $('gatePick').hidden = step !== 'pick'; $('gateAuth').hidden = step !== 'auth'; if (step === 'pick') $('gateGuest').focus(); }
   async function goAuth() {
     showStep('auth');
     const ok = await checkServer();
-    $('gateOff').hidden = ok; $('authForm').hidden = !ok;
-    document.querySelector('.gate-tabs').hidden = !ok;
+    $('gateOff').hidden = ok; $('authForm').hidden = !ok; document.querySelector('.gate-tabs').hidden = !ok;
     $('gateAuthTitle').textContent = ok ? (signup ? '가입' : '로그인') : '지금은 로그인할 수 없어요';
     if (ok) $('authId').focus(); else $('gateGuest2').focus();
   }
@@ -1119,11 +1162,9 @@
     $('authPw').autocomplete = signup ? 'new-password' : 'current-password';
     $('authErr').textContent = '';
   }
-  function useGuest() {
-    me = null; records = []; ss.del('sr_token'); ss.set('sr_mode', 'guest');
-    renderAcct(); renderMine(); closeGate();
-    toast('로그인 없이 써요. 아무 기록도 남기지 않아요.');
-  }
+  function resetChat() { if (window.resetConcierge) window.resetConcierge(); }
+  function setLoggedOut() { me = null; records = []; openId = null; ss.del('sr_token'); resetChat(); renderAll(); }
+  function useGuest() { setLoggedOut(); ss.set('sr_mode', 'guest'); renderAll(); closeGate(); toast('로그인 없이 써요. 아무 기록도 남기지 않아요.'); }
 
   $('gateGuest').addEventListener('click', useGuest);
   $('gateGuest2').addEventListener('click', useGuest);
@@ -1131,8 +1172,7 @@
   $('gateBack').addEventListener('click', () => showStep('pick'));
   $('tabLogin').addEventListener('click', () => { setTab(false); $('authId').focus(); });
   $('tabSignup').addEventListener('click', () => { setTab(true); $('authId').focus(); });
-  // 창 안에서만 Tab 키가 돌게 해요
-  $('gate').addEventListener('keydown', e => {
+  $('gate').addEventListener('keydown', e => {   // 창 안에서만 Tab 키가 돌게 해요
     if (e.key !== 'Tab') return;
     const f = [...$('gate').querySelectorAll('button, input')].filter(x => !x.closest('[hidden]') && !x.disabled && x.offsetParent !== null);
     if (!f.length) return;
@@ -1155,9 +1195,9 @@
     try {
       const j = await api('POST', signup ? 'signup' : 'login', { id, password: pw });
       ss.set('sr_token', j.token); ss.set('sr_mode', 'user');
-      me = j.id; $('authForm').reset();
-      await loadRecords(); renderAcct(); renderMine(); closeGate();
-      toast(signup ? me + ' 님, 가입했어요. 찾아본 일정이 내 기록에 남아요.' : me + ' 님, 반가워요.');
+      me = j.id; openId = null; $('authForm').reset(); resetChat();
+      await loadRecords(); renderAll(); closeGate();
+      toast(signup ? me + ' 님, 가입했어요. 추천받은 내용이 내 추천 기록에 남아요.' : me + ' 님, 반가워요.');
     } catch (ex) { err.textContent = ex.message + '.'; }
     finally { btn.disabled = false; }
   });
@@ -1165,70 +1205,116 @@
   // ----- 위쪽 메뉴의 계정 표시 -----
   function renderAcct() {
     const a = $('acct'); a.textContent = '';
-    const mk = (tag, text, fn) => { const x = document.createElement(tag); x.textContent = text; if (fn) x.addEventListener('click', fn); return x; };
+    const mk = (tag, text, fn) => { const x = el(tag, '', text); if (fn) x.addEventListener('click', fn); return x; };
     if (me) {
-      const w = document.createElement('span'); w.className = 'who'; const b = document.createElement('b'); b.textContent = me; w.append(b, ' 님');
-      const mine = mk('a', '내 기록'); mine.href = '#mine';
+      const w = el('span', 'who'); w.append(el('b', '', me), ' 님');
+      const mine = mk('a', '내 추천 기록'); mine.href = '#mine';
       a.append(w, mine, mk('button', '로그아웃', logout));
     } else if (ss.get('sr_mode') === 'guest') {
-      const w = document.createElement('span'); w.className = 'who'; w.textContent = '로그인 없이 쓰는 중';
-      a.append(w, mk('button', '로그인', () => { setTab(false); openGate(); goAuth(); }));
+      a.append(el('span', 'who', '로그인 없이 쓰는 중'), mk('button', '로그인', () => { setTab(false); openGate(); goAuth(); }));
     }
+    $('chatRecNote').hidden = !me;
   }
-  async function logout() {
-    try { await api('POST', 'logout'); } catch (e) {}
-    me = null; records = []; ss.del('sr_token'); ss.del('sr_mode');
-    renderAcct(); renderMine(); openGate('pick');
-  }
+  async function logout() { try { await api('POST', 'logout'); } catch (e) {} setLoggedOut(); ss.del('sr_mode'); openGate('pick'); }
 
-  // ----- 내 기록 -----
+  // ----- 내 추천 기록: 목록 → 하나 열어 자세히 → 지우기 -----
   async function loadRecords() { try { records = (await api('GET', 'records')).records || []; } catch (e) { records = []; } }
+  function renderAll() { renderAcct(); renderMine(); }
   function renderMine() {
-    const sec = $('mine'); sec.hidden = !me;
+    $('mine').hidden = !me;
     const body = $('mineBody'); body.textContent = '';
+    $('mineClear').disabled = !records.length;
     if (!me) return;
-    if (!records.length) { const p = document.createElement('div'); p.className = 'mine-empty'; p.textContent = '아직 기록이 없어요. 위쪽 여행 맞춤 정보에서 날짜와 지역을 골라 보세요.'; body.appendChild(p); return; }
-    const ul = document.createElement('ul'); ul.className = 'mine-list';
+    if (!records.length) { body.appendChild(el('div', 'mine-empty', '아직 기록이 없어요. 노을지기에게 추천을 받거나, 위쪽 여행 맞춤 정보에서 날짜와 지역을 골라 보세요.')); return; }
+    const ul = el('ul', 'mine-list');
     records.forEach(r => {
-      const li = document.createElement('li');
-      const t = document.createElement('div');
-      const b = document.createElement('b'); b.textContent = fmt(r.start) + ' ~ ' + fmt(r.end) + ' · ' + (REGION_NAME[r.region] || r.region) + (r.with ? ' · ' + r.with : '');
-      const w = document.createElement('div'); w.className = 'when'; w.textContent = String(r.savedAt || '').replace('T', ' ').slice(0, 16) + '에 찾아봄';
-      t.append(b, w);
-      const again = document.createElement('button'); again.className = 'btn line small'; again.type = 'button'; again.textContent = '다시 보기';
-      again.addEventListener('click', () => {
-        $('pStart').value = r.start; $('pEnd').value = r.end; $('pRegion').value = r.region; $('pWith').value = r.with || '';
-        $('planForm').requestSubmit(); document.getElementById('plan').scrollIntoView({ behavior: 'smooth' });
-      });
-      li.append(t, again); ul.appendChild(li);
+      const li = el('li'); li.dataset.id = r.id;
+      const t = el('div', 'mine-txt');
+      const top = el('div', 'mine-top');
+      top.append(el('span', 'mine-src ' + r.source, r.source === 'planner' ? '여행 맞춤 정보' : '노을지기'), el('span', 'when', when(r.createdAt)));
+      t.append(top, el('b', '', r.question), el('div', 'when', condLine(r.conditions) + (r.itemCount ? ' · 추천 ' + r.itemCount + '곳' : '')));
+      const acts = el('div', 'mine-btns');
+      const open = el('button', 'btn line small', openId === r.id ? '접기' : '자세히'); open.type = 'button';
+      open.setAttribute('aria-expanded', String(openId === r.id));
+      open.addEventListener('click', () => toggle(r.id));
+      const del = el('button', 'btn line small', '지우기'); del.type = 'button';
+      del.setAttribute('aria-label', when(r.createdAt) + ' 기록 지우기');
+      del.addEventListener('click', () => removeOne(r));
+      acts.append(open, del);
+      li.append(t, acts);
+      if (openId === r.id) { const d = el('div', 'mine-detail'); d.id = 'detail-' + r.id; li.appendChild(d); fillDetail(r.id, d); }
+      ul.appendChild(li);
     });
     body.appendChild(ul);
   }
-  window.addEventListener('stayroot:plan', async e => {
-    if (!me) return;                         // 로그인 없이 쓰면 아무것도 보내지 않아요
-    const d = e.detail, top = records[0];
-    if (top && top.start === d.start && top.end === d.end && top.region === d.region && (top.with || '') === d.with) return;   // 방금 것과 같으면 또 남기지 않아요
-    try { records = (await api('POST', 'records', d)).records || records; renderMine(); toast('내 기록에 남겼어요.'); }
-    catch (ex) { if (ex.status === 401) { me = null; ss.del('sr_token'); renderAcct(); renderMine(); toast('로그인이 끝났어요. 다시 로그인해 주세요.'); } }
-  });
+  function toggle(id) { openId = openId === id ? null : id; renderMine(); }
+  async function fillDetail(id, box) {
+    box.appendChild(el('div', 'when', '불러오는 중…'));
+    let r;
+    try { r = (await api('GET', 'records/' + encodeURIComponent(id))).record; }
+    catch (ex) { box.textContent = ex.status === 404 ? '이 기록을 찾을 수 없어요.' : ex.message; return; }
+    box.textContent = '';
+    const c = r.conditions || {};
+    const dl = el('dl', 'mine-dl');
+    const row = (k, v) => { if (!v) return; dl.append(el('dt', '', k), el('dd', '', v)); };
+    row('날짜와 시간', when(r.createdAt));
+    row('어디서', r.source === 'planner' ? '여행 맞춤 정보' : '노을지기');
+    row('이동수단', c.transport); row('가능한 시간', c.time); row('동행', c.companion);
+    if (c.want) row('원하는 것', c.want);
+    if (c.start) row('여행 날짜', day(c.start) + ' ~ ' + day(c.end) + (c.region ? ' · ' + c.region : ''));
+    row('내가 한 말', r.question);
+    row('답', r.answer);
+    row('답의 출처', r.answerSource);
+    box.appendChild(dl);
+    const items = r.items || [];
+    if (items.length) {
+      box.appendChild(el('h4', '', '추천과 이유'));
+      const ol = el('ol', 'mine-items');
+      items.forEach(it => {
+        const li = el('li');
+        li.append(el('b', '', it.name), el('span', 'when', [it.kind, it.distance].filter(Boolean).join(' · ')));
+        const why = el('div', 'why'); why.append(el('em', '', '추천 이유'), document.createTextNode(it.reason)); li.appendChild(why);
+        ol.appendChild(li);
+      });
+      box.appendChild(ol);
+    } else box.appendChild(el('div', 'when', '이 기록에는 추천 장소가 없어요 (질문과 답만 있어요).'));
+  }
+  async function removeOne(r) {
+    if (!confirm(when(r.createdAt) + ' 기록을 지울까요? 되돌릴 수 없어요.')) return;
+    try { await api('DELETE', 'records/' + encodeURIComponent(r.id)); records = records.filter(x => x.id !== r.id); if (openId === r.id) openId = null; renderMine(); toast('기록을 지웠어요.'); }
+    catch (ex) { toast(ex.message); }
+  }
   $('mineClear').addEventListener('click', async () => {
-    if (!confirm('내 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
-    try { records = (await api('DELETE', 'records')).records || []; renderMine(); toast('기록을 모두 지웠어요.'); } catch (ex) { toast(ex.message); }
+    if (!confirm('내 추천 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
+    try { await api('DELETE', 'records'); records = []; openId = null; renderMine(); toast('기록을 모두 지웠어요.'); } catch (ex) { toast(ex.message); }
   });
   $('mineDelete').addEventListener('click', async () => {
     if (!confirm(me + ' 계정과 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
-    try { await api('DELETE', 'account'); me = null; records = []; ss.del('sr_token'); ss.del('sr_mode'); renderAcct(); renderMine(); toast('가입 정보와 기록을 지웠어요.'); openGate('pick'); }
+    try { await api('DELETE', 'account'); setLoggedOut(); ss.del('sr_mode'); toast('가입 정보와 기록을 지웠어요.'); openGate('pick'); }
     catch (ex) { toast(ex.message); }
+  });
+
+  // ----- 기록 받기: 여행 맞춤 정보(같은 페이지)와 노을지기(같은 주소의 iframe) -----
+  async function saveRecord(rec) {
+    if (!me || !rec) return;                 // 로그인 없이 쓰면 아무것도 보내지 않아요
+    try { await api('POST', 'records', rec); await loadRecords(); renderMine(); toast('내 추천 기록에 남겼어요.'); }
+    catch (ex) { if (ex.status === 401) { setLoggedOut(); toast('로그인이 끝났어요. 다시 로그인해 주세요.'); } }
+  }
+  window.addEventListener('stayroot:record', e => saveRecord(e.detail));
+  window.addEventListener('message', e => {
+    const frame = $('chatFrame');
+    if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;   // 우리 노을지기 창에서 온 것만 받아요
+    if (e.data && e.data.type === 'stayroot:record') saveRecord(e.data.record);
   });
 
   // ----- 처음 열 때 -----
   (async () => {
     const mode = ss.get('sr_mode');
     if (mode === 'user' && ss.get('sr_token') && await checkServer()) {
-      try { me = (await api('GET', 'me')).id; await loadRecords(); renderAcct(); renderMine(); return; } catch (e) { ss.del('sr_token'); }
+      try { me = (await api('GET', 'me')).id; await loadRecords(); renderAll(); return; } catch (e) { ss.del('sr_token'); }
     }
-    if (mode === 'guest') { renderAcct(); return; }
-    ss.del('sr_mode'); openGate('pick');
+    if (mode === 'guest') { renderAll(); return; }
+    ss.del('sr_mode'); renderAll(); openGate('pick');
   })();
 })();
 </script>

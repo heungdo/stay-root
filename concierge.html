@@ -302,7 +302,7 @@
   stateEl.textContent = aiOn ? 'AI 연결됨' : 'AI 연결 안 함 · 기본 안내';
   if (aiOn) stateEl.classList.add('on');
 
-  const prefs = { companion: null };
+  const prefs = { companion: null, transport: null, time: null };
   const history = [];
   let busy = false;
 
@@ -407,11 +407,24 @@
     place: { q: '어떤 곳이 좋으세요?', opts: ['바다·노을', '걷기·오름', '비 와도 괜찮은 곳', '아이·부모님과 편한 곳', '아무거나 좋아요'] }
   };
   const COMPANIONS = ['혼자', '커플', '가족(아이와)', '부모님과', '친구와'];
+  const TRANSPORTS = ['자동차', '버스(대중교통)', '걸어서', '자전거'];
+  const TIMES = ['아침', '낮', '노을 무렵', '저녁', '상관없음'];
+  // 동행 → 이동수단 → 가능한 시간 → 원하는 것 (한 번 답한 건 다시 묻지 않아요)
   function startPick(category) {
     userSay(category === 'food' ? '네, 주변 맛집 알려 주세요.' : '네, 가 볼 만한 곳 추천해 주세요.');
+    nextPick(category, '좋아요! ');
+  }
+  function nextPick(category, lead) {
+    lead = lead || '';
     if (!prefs.companion) {
-      const w = botSay('좋아요! 먼저, 누구와 함께 오셨어요?');
-      addChips(w, COMPANIONS.map(c => ({ label: c, run: () => { prefs.companion = c; userSay(c); askWant(category); } })));
+      const w = botSay(lead + '먼저, 누구와 함께 오셨어요?');
+      addChips(w, COMPANIONS.map(c => ({ label: c, run: () => { prefs.companion = c; userSay(c); nextPick(category); } })));
+    } else if (!prefs.transport) {
+      const w = botSay(lead + '어떻게 움직이실 거예요?');
+      addChips(w, TRANSPORTS.map(c => ({ label: c, run: () => { prefs.transport = c; userSay(c); nextPick(category); } })));
+    } else if (!prefs.time) {
+      const w = botSay(lead + '언제 다녀오실 수 있어요?');
+      addChips(w, TIMES.map(c => ({ label: c, run: () => { prefs.time = c; userSay(c); nextPick(category); } })));
     } else askWant(category);
   }
   function askWant(category) {
@@ -421,7 +434,7 @@
   }
 
   async function recommend(category, want) {
-    const payload = { kind: 'recommend', category, preferences: { companion: prefs.companion, want }, message: (category === 'food' ? '맛집' : '가 볼 곳') + ' 추천: ' + want };
+    const payload = { kind: 'recommend', category, preferences: { companion: prefs.companion, transport: prefs.transport, time: prefs.time, want }, message: (category === 'food' ? '맛집' : '가 볼 곳') + ' 추천: ' + want };
     await runAI(payload, '추천을 고르는 중…', () => ruleRecommend(category, want));
   }
 
@@ -430,7 +443,7 @@
   async function ask(text) {
     userSay(text);
     const loadingText = RECO_WORDS.test(text) ? '추천을 고르는 중…' : '답을 준비하는 중…';
-    await runAI({ kind: 'ask', category: null, preferences: { companion: prefs.companion }, message: text }, loadingText, () => ruleAnswer(text));
+    await runAI({ kind: 'ask', category: null, preferences: { companion: prefs.companion, transport: prefs.transport, time: prefs.time }, message: text }, loadingText, () => ruleAnswer(text));
   }
 
   // ---------- AI 부르기 (실패하면 기본 안내로) ----------
@@ -456,11 +469,30 @@
     const wrap = botSay(result.answer);
     if (result.recommendations.length) renderCards(wrap, result.recommendations);
     if (result.source) wrap.appendChild(el('div', 'src', result.source));
+    sendRecord(payload, result);
     history.push({ role: 'assistant', text: result.answer + (result.recommendations.length ? ' [추천: ' + result.recommendations.map((r, i) => (i + 1) + '. ' + byId[r.id].name + ' (' + r.id + ')').join(', ') + ']' : '') });
     const follow = (result.followUps && result.followUps.length ? result.followUps : defaultFollowUps(payload)).slice(0, 3);
     addChips(wrap, follow.map(f => ({ label: f, run: () => followUp(f) })).concat([{ label: '처음 메뉴 보기', run: () => { const w = botSay('다른 것도 도와드릴게요.'); addChips(w, MENU); } }]));
     setBusy(false);
     input.focus();
+  }
+
+  // 홈페이지에 '이번 대화' 기록을 넘겨요. 홈페이지는 로그인했을 때만 서버에 저장하고, 로그인 없이 쓰면 버려요.
+  function sendRecord(payload, result) {
+    if (window.parent === window) return;
+    const recs = result.recommendations || [];
+    const cat = payload.category || (recs.length ? byId[recs[0].id].category : null);
+    const p = payload.preferences || {};
+    const record = {
+      source: 'concierge',
+      category: cat === 'food' ? '맛집' : cat === 'place' ? '가 볼 곳' : '질문',
+      conditions: { companion: p.companion || '선택 안 함', transport: p.transport || '선택 안 함', time: p.time || '상관없음', want: p.want || '' },
+      question: payload.kind === 'recommend' ? (cat === 'food' ? '맛집' : '가 볼 곳') + ' 추천해 주세요 (' + p.want + ')' : payload.message,
+      answer: result.answer,
+      items: recs.map(r => { const pl = byId[r.id]; return { name: pl.name, kind: pl.category === 'food' ? '맛집' : '관광지', distance: pl.distance || '', reason: r.reason }; }),
+      answerSource: aiOn && !/기본 안내/.test(result.source || '') ? 'AI' : '기본 안내'
+    };
+    try { window.parent.postMessage({ type: 'stayroot:record', record }, location.origin); } catch (e) {}
   }
 
   function followUp(q) {
@@ -523,6 +555,15 @@
     '바다·노을': ['바다', '노을'], '걷기·오름': ['걷기', '오름', '산책'], '비 와도 괜찮은 곳': ['비 와도'], '아이·부모님과 편한 곳': ['아이와', '부모님']
   };
   function companionKey(c) { return c ? c.replace(/\(.*\)|과$|와$/g, '').replace('부모님', '부모님') : null; }
+  // 고른 시간대와 장소의 '가기 좋은 때'(관광지) 또는 식사 시간(맛집)이 맞는지
+  function timeMatch(p) {
+    const t = prefs.time; if (!t || t === '상관없음') return '';
+    const KEY = { '아침': /아침|오전/, '낮': /오전|오후|한낮/, '노을 무렵': /해 질|해 지기|무렵/, '저녁': /해 질|무렵|저녁/ };
+    if (p.bestTime && KEY[t] && KEY[t].test(p.bestTime)) return '가기 좋은 때: ' + p.bestTime;
+    const MEAL = { '아침': '아침', '낮': '점심', '노을 무렵': '저녁', '저녁': '저녁' };
+    if (p.meal && p.meal.includes(MEAL[t])) return MEAL[t] + ' 식사 가능';
+    return '';
+  }
   function ruleRecommend(category, want) {
     const tags = WANT_TAGS[want] || [];
     const comp = companionKey(prefs.companion);
@@ -530,15 +571,22 @@
       const hit = tags.filter(t => p.tags.includes(t) || (p.meal || []).includes(t));
       const rainy = want === '비 와도 괜찮은 곳' && p.rainyOk;
       const compHit = comp && p.goodFor.includes(comp);
-      return { p, i, hit, rainy, compHit, score: hit.length * 2 + (rainy ? 3 : 0) + (compHit ? 1 : 0) };
+      const walkable = /걸어서|바로/.test(p.distance || '');
+      const carMin = Number(((p.distance || '').match(/차로 (?:약 )?(\d+)분/) || [])[1] || 99);
+      const moveHit = (prefs.transport === '걸어서' && walkable) || (prefs.transport === '자전거' && (walkable || carMin <= 7));
+      const timeHit = timeMatch(p);
+      return { p, i, hit, rainy, compHit, moveHit, timeHit, score: hit.length * 3 + (rainy ? 3 : 0) + (compHit ? 1 : 0) + (moveHit ? 2 : 0) + (timeHit ? 1 : 0) };
     }).sort((a, b) => b.score - a.score || a.i - b.i).slice(0, 3);
     const recs = scored.map(s => {
       const bits = [];
       if (s.hit.length) bits.push("원하신 '" + want + "'에 맞는 곳이에요 (" + s.hit.join('·') + ')');
       if (s.rainy) bits.push('비가 와도 즐길 수 있어요');
       if (s.compHit) bits.push(prefs.companion + ' 오시기 좋은 곳');
+      if (s.moveHit) bits.push(prefs.transport === '걸어서' ? '걸어서 갈 수 있어요' : '자전거로 가기 좋은 거리예요');
+      if (s.timeHit) bits.push("'" + prefs.time + "'에 가기 좋아요 (" + s.timeHit + ')');
+      if (prefs.transport === '버스(대중교통)' && !/걸어서|바로/.test(s.p.distance || '')) bits.push('버스는 정류장과 배차 간격을 먼저 확인해 주세요');
       if (!bits.length) bits.push('원하신 것과 딱 맞진 않지만 숙소에서 가까워요');
-      return { id: s.p.id, reason: bits.join(', ') + '. 숙소에서 ' + s.p.distance + '.' };
+      return { id: s.p.id, reason: bits.join(', ') + '. ' + (/^숙소/.test(s.p.distance) ? '' : '숙소에서 ') + s.p.distance + '.' };
     });
     return { answer: (category === 'food' ? '숙소 주변 맛집' : '숙소 주변에서 가 볼 만한 곳') + ' 세 곳을 골랐어요.', recommendations: recs, followUps: [] };
   }

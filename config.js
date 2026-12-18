@@ -1,4 +1,4 @@
-// AI 연결 설정 — AI에 관한 설정은 이 파일 한 곳에만 둡니다.
+﻿// AI 연결 설정 — AI에 관한 설정은 이 파일 한 곳에만 둡니다.
 // 지금은 '연결 안 함'(mode: 'off')이라서, 결과 화면은 규칙 점수(docs/추천규칙.md)로만 추천합니다.
 //
 // mode
@@ -16,8 +16,15 @@ window.OLLE_AI = {
 };
 
 // 오름 도우미(챗봇) 연결 설정 — 'off'이면 "오름 도우미" 버튼이 안 보입니다.
-//   'http' : endpoint 로 { question, history } 를 보내고 { answer } 를 받습니다. (규칙: prompts/chat-prompt.md)
+//   'http' : endpoint 로 { question, history } 를 보내고 { answer } 를 받습니다. (규칙: prompts/system-prompt.md)
 // 이 파일도 웹에 공개되니 키는 쓰지 마세요.
+// 가입·로그인 연결 설정 — 'off'이면 가입·로그인 없이 바로 시작합니다. (가입자 정보는 서버의 JSON 파일에만 저장돼요)
+//   'http' : endpoint 뒤쪽 서버의 /signup, /login, /logout, /record 를 씁니다. 시험용 서버: scripts/chat-test-server.ps1
+window.OLLE_AUTH = {
+  mode: 'off',
+  endpoint: ''         // 예: '/api'
+};
+
 window.OLLE_CHAT = {
   mode: 'off',
   endpoint: '',        // 예: '/chat' 또는 'https://내-중계-서버.example.com/chat'

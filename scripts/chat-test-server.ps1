@@ -19,13 +19,119 @@ $dataFile = Join-Path $root 'data\oreums.json'
 New-Item -ItemType Directory -Force -Path $Queue | Out-Null
 Get-ChildItem -LiteralPath $Queue -File -ErrorAction SilentlyContinue | Remove-Item -Force
 
-$testConfig = "window.OLLE_AI = { mode: 'off', endpoint: '', model: '', timeoutMs: 15000 };`r`nwindow.OLLE_CHAT = { mode: 'http', endpoint: '/chat', timeoutMs: $(($WaitSec + 10) * 1000) };"
+$testConfig = "window.OLLE_AI = { mode: 'off', endpoint: '', model: '', timeoutMs: 15000 };`r`nwindow.OLLE_CHAT = { mode: 'http', endpoint: '/chat', timeoutMs: $(($WaitSec + 10) * 1000) };`r`nwindow.OLLE_AUTH = { mode: 'http', endpoint: '/api' };"
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://127.0.0.1:$Port/")
 $listener.Start()
 Write-Output "READY http://127.0.0.1:$Port/  queue=$Queue"
 
 $pending = New-Object System.Collections.ArrayList   # 답을 기다리는 질문들
+
+# ---------- 가입·로그인 (시험용) ----------
+# - 가입자 정보는 이 서버의 JSON 파일(private\users.json)에만 저장합니다. 브라우저에는 아무것도 저장하지 않아요.
+# - 비밀번호는 저장하지 않고, 소금(salt)을 섞어 PBKDF2-SHA256으로 12만 번 돌린 해시만 저장합니다. 해시에서 비밀번호를 되돌릴 수 없어요.
+# - private\ 폴더는 .gitignore 에 있어서 GitHub에 올라가지 않습니다.
+# - 로그인하면 임시 열쇠(token)를 주고, 서버 메모리에만 둡니다. 서버를 끄면 모두 로그아웃돼요.
+# - 127.0.0.1(내 컴퓨터)에서만 열리는 시험용이에요. 실제로 공개할 때는 https 와 전용 서버가 필요합니다.
+$usersFile = Join-Path $root 'private\users.json'
+$HASH_ITER = 120000
+$users = New-Object System.Collections.ArrayList
+if (Test-Path -LiteralPath $usersFile) {
+  $loaded = [IO.File]::ReadAllText($usersFile, $utf8) | ConvertFrom-Json
+  foreach ($u in @($loaded.users)) { if ($u) { [void]$users.Add($u) } }
+}
+$sessions = @{}      # token -> @{ id; exp }
+$fails = @{}         # id -> @{ n; until }  (비밀번호를 5번 틀리면 1분 쉬어요)
+$dummySalt = New-Object byte[] 16
+
+function Save-Users {
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $usersFile) | Out-Null
+  $tmp = "$usersFile.tmp"
+  [IO.File]::WriteAllText($tmp, (@{ users = @($users) } | ConvertTo-Json -Depth 8), $utf8)
+  Move-Item -LiteralPath $tmp -Destination $usersFile -Force
+}
+function New-Salt { $b = New-Object byte[] 16; $r = New-Object System.Security.Cryptography.RNGCryptoServiceProvider; $r.GetBytes($b); $r.Dispose(); , $b }
+function Get-PwHash([string]$pw, [byte[]]$salt, [int]$iter) {
+  $k = New-Object System.Security.Cryptography.Rfc2898DeriveBytes($pw, $salt, $iter, [System.Security.Cryptography.HashAlgorithmName]::SHA256)
+  try { [Convert]::ToBase64String($k.GetBytes(32)) } finally { $k.Dispose() }
+}
+function Test-Same([string]$a, [string]$b) {   # 걸린 시간으로 답을 짐작하지 못하게, 끝까지 비교해요
+  if ($a.Length -ne $b.Length) { return $false }
+  $d = 0; for ($i = 0; $i -lt $a.Length; $i++) { $d = $d -bor ([int][char]$a[$i] -bxor [int][char]$b[$i]) }
+  return ($d -eq 0)
+}
+function New-Token { $b = New-Object byte[] 32; $r = New-Object System.Security.Cryptography.RNGCryptoServiceProvider; $r.GetBytes($b); $r.Dispose(); -join ($b | ForEach-Object { $_.ToString('x2') }) }
+function Send-Json($ctx, [int]$code, $obj) { Send-Text $ctx $code 'application/json' ($obj | ConvertTo-Json -Compress -Depth 8) }
+function Read-Json($ctx, [int]$max) {
+  if ($ctx.Request.ContentLength64 -gt $max) { return $null }
+  try { return ((New-Object System.IO.StreamReader($ctx.Request.InputStream, $utf8)).ReadToEnd() | ConvertFrom-Json) } catch { return $null }
+}
+function Get-Session($ctx) {
+  $h = [string]$ctx.Request.Headers['Authorization']
+  if ($h -match '^Bearer ([0-9a-f]{64})$') { $s = $sessions[$Matches[1]]; if ($s -and (Get-Date) -lt $s.exp) { return @{ token = $Matches[1]; id = $s.id } } }
+  return $null
+}
+function Start-Session([string]$id) { $t = New-Token; $sessions[$t] = @{ id = $id; exp = (Get-Date).AddHours(8) }; return $t }
+function Clean-Word($v) { $t = [string]$v; if ($t -match '^[a-z0-9_-]{1,12}$') { return $t } else { return $null } }
+function Clean-Record($r) {   # 받은 기록에서 앱이 쓰는 칸만 골라 담아요 (그 밖의 글은 버려요)
+  if (-not $r) { return $null }
+  $comp = [string]$r.companion
+  if ($comp -notin 'couple', 'friends', 'kids', 'parents', 'solo') { return $null }
+  $days = [string]$r.days; if ($days -notin '2박 3일', '3박 4일', '더 길게') { $days = '3박 4일' }
+  $plan = @(); foreach ($p in @($r.plan | Select-Object -First 4)) { if (([string]$p.id) -match '^[a-z0-9-]{1,40}$' -and ([string]$p.slot) -in '아침', '낮', '노을', '밤') { $plan += [pscustomobject]@{ id = [string]$p.id; slot = [string]$p.slot } } }
+  $vis = @(); foreach ($v in @($r.visited | Select-Object -First 40)) { if (([string]$v) -match '^[a-z0-9-]{1,40}$') { $vis += [string]$v } }
+  return [pscustomobject]@{ companion = $comp; days = $days; prefs = [pscustomobject]@{ walk = (Clean-Word $r.prefs.walk); time = (Clean-Word $r.prefs.time); view = (Clean-Word $r.prefs.view) }; plan = $plan; visited = $vis; updatedAt = (Get-Date).ToString('s') }
+}
+function Handle-Api($ctx, [string]$path) {
+  $method = $ctx.Request.HttpMethod
+  if ($method -eq 'POST' -and ($path -eq '/api/signup' -or $path -eq '/api/login')) {
+    $in = Read-Json $ctx 2000
+    if (-not $in) { Send-Json $ctx 400 @{ error = '요청 형식이 맞지 않아요' }; return }
+    $id = ([string]$in.id).Trim().ToLowerInvariant(); $pw = [string]$in.password
+    if ($path -eq '/api/signup') {
+      if ($id -notmatch '^[a-z0-9_]{3,20}$') { Send-Json $ctx 400 @{ error = '아이디는 영문 소문자·숫자·밑줄(_) 3~20자로 적어 주세요' }; return }
+      if ($pw.Length -lt 8 -or $pw.Length -gt 64) { Send-Json $ctx 400 @{ error = '비밀번호는 8~64자로 적어 주세요' }; return }
+      if ($users | Where-Object { $_.id -eq $id }) { Send-Json $ctx 409 @{ error = '이미 쓰고 있는 아이디예요' }; return }
+      $salt = New-Salt
+      [void]$users.Add([pscustomobject]@{ id = $id; alg = 'PBKDF2-SHA256'; iter = $HASH_ITER; salt = [Convert]::ToBase64String($salt); hash = (Get-PwHash $pw $salt $HASH_ITER); createdAt = (Get-Date).ToString('s'); record = $null })
+      Save-Users
+      Write-Output "$(Now) 가입: $id"
+      Send-Json $ctx 200 @{ ok = $true; id = $id; token = (Start-Session $id); record = $null }
+      return
+    }
+    # 로그인: 아이디가 없어도 있는 것처럼 같은 일을 해서(시간·말투 모두), 아이디가 있는지 알아내지 못하게 해요
+    $f = $fails[$id]
+    if ($f -and $f.n -ge 5 -and (Get-Date) -lt $f.until) { Send-Json $ctx 429 @{ error = '여러 번 틀렸어요. 1분 뒤에 다시 해 주세요' }; return }
+    $u = $users | Where-Object { $_.id -eq $id } | Select-Object -First 1
+    if ($u) { $salt = [Convert]::FromBase64String([string]$u.salt); $iter = [int]$u.iter } else { $salt = $dummySalt; $iter = $HASH_ITER }
+    $calc = Get-PwHash $pw $salt $iter
+    if ($u -and (Test-Same $calc ([string]$u.hash))) {
+      $fails.Remove($id)
+      Write-Output "$(Now) 로그인: $id"
+      Send-Json $ctx 200 @{ ok = $true; id = $id; token = (Start-Session $id); record = $u.record }
+    } else {
+      $n = 1; if ($f) { $n = $f.n + 1 }
+      $fails[$id] = @{ n = $n; until = (Get-Date).AddSeconds(60) }
+      $shown = if ($id -match '^[a-z0-9_]{3,20}$') { $id } else { '(형식이 맞지 않는 아이디)' }   # 비밀번호를 아이디 칸에 잘못 적어도 기록에 남지 않게
+      Write-Output "$(Now) 로그인 실패: $shown ($n)"
+      Send-Json $ctx 401 @{ error = '아이디 또는 비밀번호가 맞지 않아요' }
+    }
+    return
+  }
+  $s = Get-Session $ctx
+  if (-not $s) { Send-Json $ctx 401 @{ error = '로그인이 필요해요' }; return }
+  if ($method -eq 'POST' -and $path -eq '/api/logout') { $sessions.Remove($s.token); Send-Json $ctx 200 @{ ok = $true }; return }
+  if ($method -eq 'PUT' -and $path -eq '/api/record') {
+    $in = Read-Json $ctx 20000
+    $rec = Clean-Record $in
+    if (-not $rec) { Send-Json $ctx 400 @{ error = '저장할 기록이 맞지 않아요' }; return }
+    $u = $users | Where-Object { $_.id -eq $s.id } | Select-Object -First 1
+    if ($u) { $u.record = $rec; Save-Users }
+    Send-Json $ctx 200 @{ ok = $true }
+    return
+  }
+  Send-Json $ctx 404 @{ error = 'not found' }
+}
 
 function Send-Bytes($ctx, [int]$code, [string]$type, [byte[]]$bytes) {
   try {
@@ -42,6 +148,7 @@ function Now { Get-Date -Format HH:mm:ss }
 
 function Handle-Request($ctx) {
   $path = $ctx.Request.Url.AbsolutePath
+  if ($path.StartsWith('/api/')) { Handle-Api $ctx $path; return }
   if ($ctx.Request.HttpMethod -eq 'POST' -and $path -eq '/chat') {
     if ($ctx.Request.ContentLength64 -gt 20000) { Send-Text $ctx 413 'application/json' '{"error":"질문이 너무 길어요"}'; return }
     $body = (New-Object System.IO.StreamReader($ctx.Request.InputStream, $utf8)).ReadToEnd()

@@ -11,4 +11,9 @@ renders/
 *.pem
 secrets/
 config.local.js
+
+# 시험 서버에 쌓이는 가입자·기록 파일 (아이디, 비밀번호 해시, 저장한 일정). 절대 올리지 않음
+private/
+users.json
+**/users.json
 *.local.js

@@ -251,6 +251,7 @@
   .res-sum b { color: #fff; font-size: 20px; }
   @media (max-width: 760px) { .res-form { grid-template-columns: 1fr 1fr; } .res-form > label:first-child { grid-column: 1 / -1; } }
   .myres { background: var(--linen); }
+  #rooms { background: #fff; }
   .res-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
   .res-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid var(--plaster); border-radius: 14px; padding: 14px 16px; }
   .res-list li.off { opacity: .6; }
@@ -330,7 +331,7 @@
     <div class="tb-menu" id="tbMenu">
       <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menuList"><span class="lbl">둘러보기</span><span class="plus" aria-hidden="true">+</span><span class="sr-only">메뉴 열기</span></button>
       <div class="links" id="menuList">
-        <a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#myres">예약 확인</a><a href="#night">해 진 뒤</a><a href="#map">주변 지도</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
+        <a href="#concept">컨셉</a><a href="#rooms">객실</a><a href="#spaces">공간</a><a href="#night">해 진 뒤</a><a href="#map">주변 지도</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a><a href="#myres">예약 확인</a>
       </div>
     </div>
   </div>
@@ -368,10 +369,10 @@
     <div class="logo"><img src="images/stay-root-logo.jpg" alt="">STAY ROOT</div>
     <div id="gatePick">
       <h2 id="gateTitle">어떻게 둘러볼까요?</h2>
-      <p class="lead">로그인하지 않아도 둘러보고 노을지기에게 물어볼 수 있어요. 로그인하면 객실을 예약하고 예약을 확인할 수 있고, 추천받은 내용도 '내 추천 기록'에 남아요.</p>
+      <p class="lead">로그인하지 않아도 둘러보고 노을지기에게 물어볼 수 있어요. 로그인하면 객실을 예약하고 내 예약을 확인할 수 있어요.</p>
       <div class="gate-pick">
         <button type="button" id="gateGuest"><span class="ic" aria-hidden="true">🌿</span><b>로그인 없이 쓰기</b><span>지금처럼 바로 써요. 아무 기록도 남기지 않아요.</span></button>
-        <button type="button" id="gateUser"><span class="ic" aria-hidden="true">🔑</span><b>로그인하고 쓰기</b><span>가입하거나 로그인해요. 예약과 추천 기록이 내 계정에 남아요.</span></button>
+        <button type="button" id="gateUser"><span class="ic" aria-hidden="true">🔑</span><b>로그인하고 쓰기</b><span>가입하거나 로그인해요. 예약하고 내 예약을 확인할 수 있어요.</span></button>
       </div>
     </div>
     <div id="gateAuth" hidden>
@@ -439,19 +440,6 @@
   </div>
 </header>
 
-<section class="mine" id="mine" aria-labelledby="mineTitle" hidden>
-  <div class="wrap">
-    <div class="kicker">My Records</div>
-    <h2 id="mineTitle">내 추천 기록</h2>
-    <p class="lead">로그인하고 노을지기에게 추천받은 기록이에요. 나에게만 보이고, 최근 100개까지 남아요.</p>
-    <div id="mineBody"></div>
-    <div class="mine-acts">
-      <button class="btn line small" type="button" id="mineClear">기록 모두 지우기</button>
-      <button class="btn line small" type="button" id="mineDelete">가입 정보 지우기(탈퇴)</button>
-    </div>
-  </div>
-</section>
-
 <section id="concept">
   <div class="wrap">
     <div class="kicker">Concept</div>
@@ -461,19 +449,6 @@
       <div><b>01 · EARTH</b><h3>땅에서 온 재료</h3><p>현무암, 고재 오크, 규조토 흙벽을 가공을 줄여 그대로 씁니다.</p></div>
       <div><b>02 · TIME</b><h3>시간이 쌓인 질감</h3><p>새것보다 오래된 것. 갈라진 나무와 거친 돌이 시간이 지날수록 깊어집니다.</p></div>
       <div><b>03 · STILLNESS</b><h3>낮고 고요한 머묾</h3><p>낮은 가구, 간접 조명, 정원으로 열린 창. TV 없이 물소리만 남겼습니다.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="spaces" id="spaces">
-  <div class="wrap">
-    <div class="kicker">Spaces</div>
-    <h2>네 개의 장면</h2>
-    <div class="grid4">
-      <div class="space"><img src="images/stay-yard-dusk.jpg" alt="해 질 무렵 불이 켜진 독채 두 채와 현무암 돌담, 소나무, 이끼 정원 사이 디딤돌 길" loading="lazy" width="960" height="720"><div><h3>돌담 정원</h3><p>현무암 돌담이 소음을 막고, 이끼와 디딤돌이 걸음을 늦춥니다. 해가 지면 발밑 등이 길을 밝혀요.</p></div></div>
-      <div class="space"><img src="images/stay-living.jpg" alt="정원을 향해 활짝 열린 큰 창 앞의 통원목 좌탁과 찻잔, 방석이 놓인 좌식 거실" loading="lazy" width="960" height="720"><div><h3>좌식 거실</h3><p>흙벽과 통원목 좌탁, 정원으로 활짝 열리는 큰 창. 차를 우려 마시는 자리.</p></div></div>
-      <div class="space"><img src="images/stay-bedroom.jpg" alt="고재 원목 평상 침대와 리넨 침구, 소나무와 돌담 정원이 보이는 큰 창" loading="lazy" width="960" height="720"><div><h3>낮은 침실</h3><p>고재 오크 평상 위 무표백 리넨. 창 너머로 소나무와 돌담이 보이는, 가장 조용한 공간입니다.</p></div></div>
-      <div class="space"><img src="images/stay-bath.jpg" alt="현무암으로 둘러 쌓은 욕탕에 물이 흐르고, 큰 유리문 너머로 고사리와 이끼 정원이 보이는 욕실" loading="lazy" width="960" height="720"><div><h3>현무암 노천탕</h3><p>현무암으로 쌓은 욕탕과 정원으로 열리는 큰 유리문. 비 오는 날에도 빗소리와 함께 쓸 수 있어요.</p></div></div>
     </div>
   </div>
 </section>
@@ -502,12 +477,16 @@
   </div>
 </section>
 
-<section class="myres" id="myres" aria-labelledby="myresTitle">
+<section class="spaces" id="spaces">
   <div class="wrap">
-    <div class="kicker">My Reservation</div>
-    <h2 id="myresTitle">예약 확인</h2>
-    <p class="lead">내가 한 예약만 보여요. 체크인 전날까지는 여기서 취소할 수 있어요. 새 예약은 맨 위 예약 바에서 해요.</p>
-    <div id="myresBody"></div>
+    <div class="kicker">Spaces</div>
+    <h2>네 개의 장면</h2>
+    <div class="grid4">
+      <div class="space"><img src="images/stay-yard-dusk.jpg" alt="해 질 무렵 불이 켜진 독채 두 채와 현무암 돌담, 소나무, 이끼 정원 사이 디딤돌 길" loading="lazy" width="960" height="720"><div><h3>돌담 정원</h3><p>현무암 돌담이 소음을 막고, 이끼와 디딤돌이 걸음을 늦춥니다. 해가 지면 발밑 등이 길을 밝혀요.</p></div></div>
+      <div class="space"><img src="images/stay-living.jpg" alt="정원을 향해 활짝 열린 큰 창 앞의 통원목 좌탁과 찻잔, 방석이 놓인 좌식 거실" loading="lazy" width="960" height="720"><div><h3>좌식 거실</h3><p>흙벽과 통원목 좌탁, 정원으로 활짝 열리는 큰 창. 차를 우려 마시는 자리.</p></div></div>
+      <div class="space"><img src="images/stay-bedroom.jpg" alt="고재 원목 평상 침대와 리넨 침구, 소나무와 돌담 정원이 보이는 큰 창" loading="lazy" width="960" height="720"><div><h3>낮은 침실</h3><p>고재 오크 평상 위 무표백 리넨. 창 너머로 소나무와 돌담이 보이는, 가장 조용한 공간입니다.</p></div></div>
+      <div class="space"><img src="images/stay-bath.jpg" alt="현무암으로 둘러 쌓은 욕탕에 물이 흐르고, 큰 유리문 너머로 고사리와 이끼 정원이 보이는 욕실" loading="lazy" width="960" height="720"><div><h3>현무암 노천탕</h3><p>현무암으로 쌓은 욕탕과 정원으로 열리는 큰 유리문. 비 오는 날에도 빗소리와 함께 쓸 수 있어요.</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -576,6 +555,15 @@
   </div>
 </section>
 
+<section class="myres" id="myres" aria-labelledby="myresTitle">
+  <div class="wrap">
+    <div class="kicker">My Reservation</div>
+    <h2 id="myresTitle">예약 확인</h2>
+    <p class="lead">내가 한 예약만 보여요. 체크인 전날까지는 여기서 취소할 수 있어요. 새 예약은 맨 위 예약 바에서 해요.</p>
+    <div id="myresBody"></div>
+  </div>
+</section>
+
 <footer>
   <p><b>STAY ROOT · 노을이 머무는 집</b> — 제주 콘텐츠 AI 부트캠프 3기 과제용 가상 숙소입니다.</p>
   <p>맛집은 가상 가게이고, 가 볼 곳은 실제 장소지만 거리·운영 시간·요금은 대략값이에요. 실제 방문 전에는 공식 안내를 확인해 주세요.</p>
@@ -583,7 +571,7 @@
 
 <button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel"><span class="dot" aria-hidden="true"></span>노을지기에게 물어보기</button>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="AI 컨시어지 노을지기">
-  <div class="bar"><span class="rec-note" id="chatRecNote" hidden>로그인 중 · 대화가 내 추천 기록에 저장돼요</span><button class="close" id="chatClose" type="button">닫기 ✕</button></div>
+  <div class="bar"><button class="close" id="chatClose" type="button">닫기 ✕</button></div>
   <iframe id="chatFrame" title="AI 컨시어지 노을지기"></iframe>
 </div>
 
@@ -947,7 +935,7 @@
 
 <script src="supabase-config.js"></script>
 <script>
-// ---------- 가입·로그인: '로그인 없이 쓰기' / '로그인하고 쓰기' + 내 추천 기록 ----------
+// ---------- 가입·로그인: '로그인 없이 쓰기' / '로그인하고 쓰기' + 예약하기·예약 확인 ----------
 // - 가입자 정보와 기록은 Supabase 데이터베이스에만 저장해요. 브라우저에는 저장하지 않아요.
 // - 브라우저(이 탭)에는 고른 방식과 로그인 열쇠(token)만 잠깐 두고, 탭을 닫으면 사라져요. 다시 열면 로그인하면 같은 기록이 보여요.
 // - 로그인 없이 쓰면 노을지기의 결과를 서버로 보내지 않아요.
@@ -1103,9 +1091,9 @@
       const j = await api('POST', signup ? 'signup' : 'login', { id, password: pw });
       ss.set('sr_mode', 'user');
       me = j.id; openId = null; $('authForm').reset(); resetChat();
-      await loadRecords(); renderAll(); closeGate();
+      await loadAccount(); renderAll(); closeGate();
       if (pendingRes) { pendingRes = false; if (resCheck(true).ok) setTimeout(openResModal, 250); }
-      toast(signup ? me + ' 님, 가입했어요. 추천받은 내용이 내 추천 기록에 남아요.' : me + ' 님, 반가워요.');
+      toast(signup ? me + ' 님, 가입했어요. 이제 예약할 수 있어요.' : me + ' 님, 반가워요.');
     } catch (ex) { err.textContent = ex.message + '.'; }
     finally { btn.disabled = false; }
   });
@@ -1117,106 +1105,24 @@
     if (me) {
       const w = el('span', 'who'); w.append(el('b', '', me), ' 님');
       const res = mk('a', '예약확인'); res.href = '#myres';
-      const mine = mk('a', '추천기록'); mine.href = '#mine';
-      a.append(w, res, mine, mk('button', '로그아웃', logout));
+      a.append(w, res, mk('button', '로그아웃', logout));
     } else {
       // 로그인 전: 로그인 · 회원가입(가입 창을 바로 열어요) · 예약확인
       const res = mk('a', '예약확인'); res.href = '#myres';
       a.append(mk('button', '로그인', () => { setTab(false); openGate(); goAuth(); }), mk('button', '회원가입', () => { setTab(true); openGate(); goAuth(); }), res);
     }
-    $('chatRecNote').hidden = !me;
   }
   async function logout() { try { await api('POST', 'logout'); } catch (e) {} setLoggedOut(); ss.del('sr_mode'); openGate('pick'); }
 
-  // ----- 내 추천 기록: 목록 → 하나 열어 자세히 → 지우기 -----
-  async function loadRecords() { try { records = (await api('GET', 'records')).records || []; } catch (e) { records = []; } await loadRes(); }
-  function renderAll() { renderAcct(); renderMine(); renderRes(); }
-  function renderMine() {
-    $('mine').hidden = !me;
-    const body = $('mineBody'); body.textContent = '';
-    $('mineClear').disabled = !records.length;
-    if (!me) return;
-    if (!records.length) { body.appendChild(el('div', 'mine-empty', '아직 기록이 없어요. 노을지기에게 맛집이나 가 볼 곳을 추천받아 보세요.')); return; }
-    const ul = el('ul', 'mine-list');
-    records.forEach(r => {
-      const li = el('li'); li.dataset.id = r.id;
-      const t = el('div', 'mine-txt');
-      const top = el('div', 'mine-top');
-      top.append(el('span', 'mine-src ' + r.source, r.source === 'planner' ? '여행 맞춤 정보' : '노을지기'), el('span', 'when', when(r.createdAt)));
-      t.append(top, el('b', '', r.question), el('div', 'when', condLine(r.conditions) + (r.itemCount ? ' · 추천 ' + r.itemCount + '곳' : '')));
-      const acts = el('div', 'mine-btns');
-      const open = el('button', 'btn line small', openId === r.id ? '접기' : '자세히'); open.type = 'button';
-      open.setAttribute('aria-expanded', String(openId === r.id));
-      open.addEventListener('click', () => toggle(r.id));
-      const del = el('button', 'btn line small', '지우기'); del.type = 'button';
-      del.setAttribute('aria-label', when(r.createdAt) + ' 기록 지우기');
-      del.addEventListener('click', () => removeOne(r));
-      acts.append(open, del);
-      li.append(t, acts);
-      if (openId === r.id) { const d = el('div', 'mine-detail'); d.id = 'detail-' + r.id; li.appendChild(d); fillDetail(r.id, d); }
-      ul.appendChild(li);
-    });
-    body.appendChild(ul);
-  }
-  function toggle(id) { openId = openId === id ? null : id; renderMine(); }
-  async function fillDetail(id, box) {
-    box.appendChild(el('div', 'when', '불러오는 중…'));
-    let r;
-    try { r = (await api('GET', 'records/' + encodeURIComponent(id))).record; }
-    catch (ex) { box.textContent = ex.status === 404 ? '이 기록을 찾을 수 없어요.' : ex.message; return; }
-    box.textContent = '';
-    const c = r.conditions || {};
-    const dl = el('dl', 'mine-dl');
-    const row = (k, v) => { if (!v) return; dl.append(el('dt', '', k), el('dd', '', v)); };
-    row('날짜와 시간', when(r.createdAt));
-    row('어디서', r.source === 'planner' ? '여행 맞춤 정보' : '노을지기');
-    row('이동수단', c.transport); row('가능한 시간', c.time); row('동행', c.companion);
-    if (c.want) row('원하는 것', c.want);
-    if (c.start) row('여행 날짜', day(c.start) + ' ~ ' + day(c.end) + (c.region ? ' · ' + c.region : ''));
-    row('내가 한 말', r.question);
-    row('답', r.answer);
-    row('답의 출처', r.answerSource);
-    box.appendChild(dl);
-    const items = r.items || [];
-    if (items.length) {
-      box.appendChild(el('h4', '', '추천과 이유'));
-      const ol = el('ol', 'mine-items');
-      items.forEach(it => {
-        const li = el('li');
-        li.append(el('b', '', it.name), el('span', 'when', [it.kind, it.distance].filter(Boolean).join(' · ')));
-        const why = el('div', 'why'); why.append(el('em', '', '추천 이유'), document.createTextNode(it.reason)); li.appendChild(why);
-        ol.appendChild(li);
-      });
-      box.appendChild(ol);
-    } else box.appendChild(el('div', 'when', '이 기록에는 추천 장소가 없어요 (질문과 답만 있어요).'));
-  }
-  async function removeOne(r) {
-    if (!confirm(when(r.createdAt) + ' 기록을 지울까요? 되돌릴 수 없어요.')) return;
-    try { await api('DELETE', 'records/' + encodeURIComponent(r.id)); records = records.filter(x => x.id !== r.id); if (openId === r.id) openId = null; renderMine(); toast('기록을 지웠어요.'); }
+  // ----- 내 계정: 예약 불러오기 · 그리기 · 탈퇴 -----
+  // (예전 '내 추천 기록'은 없앴어요. 노을지기 대화는 이제 서버에 저장하지 않아요.)
+  async function loadAccount() { await loadRes(); }
+  function renderAll() { renderAcct(); renderRes(); }
+  async function deleteAccount() {
+    if (!confirm(me + ' 계정을 지울까요? 예약도 함께 지워지고, 되돌릴 수 없어요.')) return;
+    try { await api('DELETE', 'account'); setLoggedOut(); ss.del('sr_mode'); toast('가입 정보와 예약을 지웠어요.'); openGate('pick'); }
     catch (ex) { toast(ex.message); }
   }
-  $('mineClear').addEventListener('click', async () => {
-    if (!confirm('내 추천 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
-    try { await api('DELETE', 'records'); records = []; openId = null; renderMine(); toast('기록을 모두 지웠어요.'); } catch (ex) { toast(ex.message); }
-  });
-  $('mineDelete').addEventListener('click', async () => {
-    if (!confirm(me + ' 계정과 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
-    try { await api('DELETE', 'account'); setLoggedOut(); ss.del('sr_mode'); toast('가입 정보와 기록을 지웠어요.'); openGate('pick'); }
-    catch (ex) { toast(ex.message); }
-  });
-
-  // ----- 기록 받기: 노을지기(같은 주소의 iframe). 예전 여행 맞춤 정보 기록도 목록에는 그대로 보여요 -----
-  async function saveRecord(rec) {
-    if (!me || !rec) return;                 // 로그인 없이 쓰면 아무것도 보내지 않아요
-    try { await api('POST', 'records', rec); await loadRecords(); renderMine(); toast('내 추천 기록에 남겼어요.'); }
-    catch (ex) { if (ex.status === 401) { setLoggedOut(); toast('로그인이 끝났어요. 다시 로그인해 주세요.'); } }
-  }
-  window.addEventListener('stayroot:record', e => saveRecord(e.detail));
-  window.addEventListener('message', e => {
-    const frame = $('chatFrame');
-    if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;   // 우리 노을지기 창에서 온 것만 받아요
-    if (e.data && e.data.type === 'stayroot:record') saveRecord(e.data.record);
-  });
 
   // ----- 둘러보기 메뉴 (맨 위 왼쪽) -----
   const menu = $('tbMenu'), menuBtn = $('menuBtn');
@@ -1347,7 +1253,7 @@
       const jn = el('button', 'btn small', '회원가입'); jn.type = 'button'; jn.addEventListener('click', () => { setTab(true); openGate(); goAuth(); });
       const row = el('div', 'mine-acts'); row.append(lg, jn); box.appendChild(row); body.appendChild(box); return;
     }
-    if (!myRes.length) { body.appendChild(el('div', 'mine-empty', '아직 예약이 없어요. 맨 위 예약 바에서 객실과 날짜를 골라 예약해 보세요.')); return; }
+    if (!myRes.length) { body.appendChild(el('div', 'mine-empty', '아직 예약이 없어요. 맨 위 예약 바에서 객실과 날짜를 골라 예약해 보세요.')); addLeave(body); return; }
     const t = kstToday();
     const up = myRes.filter(r => r.status === '예약 확정' && r.check_out > t).sort((x, y) => x.check_in < y.check_in ? -1 : 1);
     const rest = myRes.filter(r => !up.includes(r));
@@ -1368,6 +1274,11 @@
       ul.appendChild(li);
     });
     body.appendChild(ul);
+    addLeave(body);
+  }
+  function addLeave(body) {   // 맨 아래: 가입 정보 지우기(탈퇴)
+    const row = el('div', 'mine-acts'), b = el('button', 'btn line small', '가입 정보 지우기(탈퇴)');
+    b.type = 'button'; b.addEventListener('click', deleteAccount); row.appendChild(b); body.appendChild(row);
   }
   async function cancelRes(r) {
     if (!confirm(r.code + ' (' + r.room + ' ' + dLabel(r.check_in) + ') 예약을 취소할까요? 취소하면 되돌릴 수 없어요.')) return;
@@ -1382,7 +1293,7 @@
   (async () => {
     const mode = ss.get('sr_mode');
     if (mode === 'user' && ss.get('sr_token') && await checkServer()) {
-      try { me = (await api('GET', 'me')).id; await loadRecords(); renderAll(); return; } catch (e) { ['sr_token', 'sr_refresh', 'sr_uid'].forEach(ss.del); }
+      try { me = (await api('GET', 'me')).id; await loadAccount(); renderAll(); return; } catch (e) { ['sr_token', 'sr_refresh', 'sr_uid'].forEach(ss.del); }
     }
     if (mode === 'guest') { renderAll(); return; }
     ss.del('sr_mode'); renderAll(); openGate('pick');

@@ -149,40 +149,6 @@
   .iw a { color: var(--oak); }
   .home-pin { padding: 6px 12px; border-radius: 99px; background: var(--basalt); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 4px 14px rgba(42,38,34,.35); white-space: nowrap; }
 
-  /* 여행 맞춤 정보 */
-  .plan-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(18px, 4vw, 44px); align-items: center; }
-  .plan-photo { margin: 0; position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 14px 34px rgba(42,38,34,.18); }
-  .plan-photo img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 45%; }
-  .plan-photo figcaption { position: absolute; left: 12px; bottom: 12px; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--basalt); background: rgba(255,255,255,.86); }
-  @media (max-width: 760px) { .plan-intro { grid-template-columns: 1fr; } .plan-photo { order: -1; } }
-  .plan .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; background: #fff; border: 1px solid var(--plaster); border-radius: 18px; padding: 18px; margin-top: 22px; }
-  .plan label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
-  .plan input, .plan select { font: inherit; font-size: 15px; color: var(--basalt); padding: 10px 12px; border: 1px solid var(--clay); border-radius: 12px; background: var(--paper); min-height: 46px; }
-  .plan input:focus, .plan select:focus { outline: 2px solid var(--oak); outline-offset: 1px; }
-  .plan .form .btn { width: 100%; justify-content: center; }
-  .plan .err { color: var(--sunset); font-size: 14px; margin-top: 8px; min-height: 20px; }
-  .plan-out { margin-top: 18px; }
-  .plan-sum { background: var(--basalt); color: var(--linen); border-radius: 18px; padding: 18px 20px; }
-  .plan-sum b { color: #fff; font-size: 18px; display: block; margin-bottom: 4px; }
-  .plan-sum .ask-row { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-  @media (max-width: 820px) { .plan-cols { grid-template-columns: 1fr; } }
-  .plan-cols h3 { font-size: 19px; margin: 0 0 10px; display: flex; align-items: baseline; gap: 8px; }
-  .plan-cols h3 small { font-size: 13px; color: var(--muted); font-weight: 400; }
-  .pcard { display: flex; gap: 12px; background: #fff; border: 1px solid var(--plaster); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
-  .pcard img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; flex: 0 0 auto; background: var(--linen); }
-  .pcard .ph { width: 84px; height: 84px; border-radius: 12px; flex: 0 0 auto; background: var(--linen); display: flex; align-items: center; justify-content: center; font-size: 30px; }
-  .pcard .body { min-width: 0; flex: 1; }
-  .pcard .t { font-weight: 700; font-size: 16px; }
-  .pcard .m { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
-  .pcard .why { font-size: 14px; background: var(--linen); border-radius: 10px; padding: 6px 9px; }
-  .pcard .why b { color: var(--moss); font-size: 12px; margin-right: 4px; }
-  .pcard .lk { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
-  .pcard .lk a { font-size: 12px; text-decoration: none; padding: 4px 9px; border-radius: 99px; background: #FEE500; color: #191919; font-weight: 600; }
-  .tag-s { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: #F3E3D6; color: var(--sunset); font-weight: 600; margin-left: 4px; }
-  .tag-n { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--linen); color: var(--muted); margin-left: 4px; }
-  .plan .empty { color: var(--muted); font-size: 14px; background: #fff; border: 1px dashed var(--clay); border-radius: 14px; padding: 14px; }
-  .plan .src { font-size: 12px; color: var(--muted); margin-top: 10px; }
 
   .ask { text-align: center; }
   .ask .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
@@ -276,7 +242,7 @@
 <nav>
   <a class="logo" href="#top"><img src="images/stay-root-logo.jpg" alt="">STAY ROOT</a>
   <div class="links">
-    <a href="#plan">여행 맞춤 정보</a><a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#map">주변 지도</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
+    <a href="#concept">컨셉</a><a href="#spaces">공간</a><a href="#rooms">객실</a><a href="#map">주변 지도</a><a href="#info">이용 안내</a><a href="#ask">컨시어지</a>
   </div>
   <div class="acct" id="acct" aria-live="polite"></div>
 </nav>
@@ -287,7 +253,7 @@
     <div class="logo"><img src="images/stay-root-logo.jpg" alt="">STAY ROOT</div>
     <div id="gatePick">
       <h2 id="gateTitle">어떻게 둘러볼까요?</h2>
-      <p class="lead">로그인하지 않아도 모든 기능을 쓸 수 있어요. 로그인하면 노을지기와 여행 맞춤 정보로 추천받은 내용을 '내 추천 기록'에 남겨 다른 기기에서도 다시 볼 수 있어요.</p>
+      <p class="lead">로그인하지 않아도 모든 기능을 쓸 수 있어요. 로그인하면 노을지기에게 추천받은 내용을 '내 추천 기록'에 남겨 다른 기기에서도 다시 볼 수 있어요.</p>
       <div class="gate-pick">
         <button type="button" id="gateGuest"><span class="ic" aria-hidden="true">🌿</span><b>로그인 없이 쓰기</b><span>지금처럼 바로 써요. 아무 기록도 남기지 않아요.</span></button>
         <button type="button" id="gateUser"><span class="ic" aria-hidden="true">🔑</span><b>로그인하고 쓰기</b><span>가입하거나 로그인해요. 추천받은 내용이 내 추천 기록에 남아요.</span></button>
@@ -358,64 +324,11 @@
   </div>
 </header>
 
-<section class="plan" id="plan" aria-labelledby="planTitle">
-  <div class="wrap">
-    <div class="plan-intro">
-      <div>
-        <div class="kicker">Trip Planner</div>
-        <h2 id="planTitle">여행 날짜와 지역을 알려 주세요</h2>
-        <p class="lead">그 기간에 열리는 제주 행사·축제와 그 지역 맛집을 골라 드려요. 고른 이유도 함께 적어 드려요.</p>
-      </div>
-      <figure class="plan-photo">
-        <img src="images/biyangdo.jpg" alt="협재 해변의 하얀 모래와 에메랄드빛 바다 너머로 보이는 비양도" loading="lazy" width="1080" height="960">
-        <figcaption>협재 바다 건너 비양도 · 숙소에서 가까운 섬</figcaption>
-      </figure>
-    </div>
-    <form class="form" id="planForm" novalidate>
-      <label>도착하는 날<input type="date" id="pStart" required></label>
-      <label>떠나는 날<input type="date" id="pEnd" required></label>
-      <label>여행할 지역
-        <select id="pRegion">
-          <option value="hallim">한림·한경 (숙소 주변)</option>
-          <option value="aewol">애월</option>
-          <option value="jeju">제주시 시내</option>
-          <option value="jocheon">조천·구좌</option>
-          <option value="seongsan">성산·우도</option>
-          <option value="seogwipo">서귀포 시내·중문</option>
-          <option value="namwon">남원·표선</option>
-          <option value="daejeong">대정·안덕</option>
-        </select>
-      </label>
-      <label>누구와
-        <select id="pWith">
-          <option value="">선택 안 함</option>
-          <option>혼자</option><option>커플</option><option>가족(아이와)</option><option>부모님과</option><option>친구와</option>
-        </select>
-      </label>
-      <label>이동수단
-        <select id="pMove">
-          <option value="">선택 안 함</option>
-          <option>자동차</option><option>버스(대중교통)</option><option>걸어서</option><option>자전거</option>
-        </select>
-      </label>
-      <label>가능한 시간
-        <select id="pTime">
-          <option value="">상관없음</option>
-          <option>아침</option><option>낮</option><option>노을 무렵</option><option>저녁</option>
-        </select>
-      </label>
-      <button class="btn dark" type="submit">맞춤 정보 보기</button>
-    </form>
-    <div class="err" id="pErr" role="alert"></div>
-    <div class="plan-out" id="planOut" aria-live="polite"></div>
-  </div>
-</section>
-
 <section class="mine" id="mine" aria-labelledby="mineTitle" hidden>
   <div class="wrap">
     <div class="kicker">My Records</div>
     <h2 id="mineTitle">내 추천 기록</h2>
-    <p class="lead">로그인하고 노을지기에게 묻거나 여행 맞춤 정보로 추천받은 기록이에요. 나에게만 보이고, 최근 100개까지 남아요.</p>
+    <p class="lead">로그인하고 노을지기에게 추천받은 기록이에요. 나에게만 보이고, 최근 100개까지 남아요.</p>
     <div id="mineBody"></div>
     <div class="mine-acts">
       <button class="btn line small" type="button" id="mineClear">기록 모두 지우기</button>
@@ -576,7 +489,7 @@
   document.getElementById('chatClose').addEventListener('click', closeChat);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) closeChat(); });
   document.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => openChat(b.dataset.chat)));
-  window.openConcierge = openChat;   // 여행 맞춤 정보에서 'q=질문' 으로 열어요
+  window.openConcierge = openChat;   // 다른 화면에서 'q=질문' 으로 노을지기를 열 때 써요
   // 로그인·로그아웃할 때 대화를 비워요 (앞사람의 대화가 다음 사람에게 보이지 않게)
   window.resetConcierge = () => { if (panel.classList.contains('open')) closeChat(); frame.src = 'about:blank'; loadedTopic = null; };
 })();
@@ -908,242 +821,12 @@
 })();
 </script>
 
-<script>
-// ---------- 여행 맞춤 정보: 날짜·지역 → 그 기간 행사 + 그 지역 맛집 ----------
-// 1순위: tour.json — GitHub Actions가 한국관광공사 관광정보(TourAPI)로 매일 만들어 두는 파일 (키는 서버 쪽 비밀 값)
-// 2순위: tour.json이 없으면 아래 예시 데이터 (제주 대표 축제의 예년 시기, 숙소 주변 가상 맛집)
-(function () {
-  'use strict';
-  const REGIONS = {
-    hallim:   { name: '한림·한경', lat: 33.3962, lng: 126.2438 },
-    aewol:    { name: '애월', lat: 33.4636, lng: 126.3310 },
-    jeju:     { name: '제주시 시내', lat: 33.4996, lng: 126.5312 },
-    jocheon:  { name: '조천·구좌', lat: 33.5330, lng: 126.7300 },
-    seongsan: { name: '성산·우도', lat: 33.4600, lng: 126.9300 },
-    seogwipo: { name: '서귀포 시내·중문', lat: 33.2540, lng: 126.5100 },
-    namwon:   { name: '남원·표선', lat: 33.3000, lng: 126.7600 },
-    daejeong: { name: '대정·안덕', lat: 33.2400, lng: 126.2900 }
-  };
-  const HOME = REGIONS.hallim;
-  // 예시: 제주 대표 축제·계절 풍경의 '예년' 시기 (올해 날짜는 꼭 공식 안내로 확인)
-  const SAMPLE_FEST = [
-    { title: '성산일출축제', from: '12-30', to: '01-01', addr: '서귀포시 성산읍 성산일출봉 일대', lat: 33.4580, lng: 126.9405, kind: '축제' },
-    { title: '한림공원 겨울꽃 축제 (수선화·매화)', from: '01-15', to: '03-10', addr: '제주시 한림읍 한림공원', lat: 33.3892, lng: 126.2390, kind: '축제' },
-    { title: '휴애리 매화축제', from: '02-01', to: '03-10', addr: '서귀포시 남원읍 휴애리', lat: 33.3087, lng: 126.6155, kind: '축제' },
-    { title: '제주왕벚꽃축제', from: '03-25', to: '04-02', addr: '제주시 전농로 일대', lat: 33.5097, lng: 126.5265, kind: '축제' },
-    { title: '서귀포 유채꽃축제', from: '03-28', to: '04-06', addr: '서귀포시 표선면 가시리 녹산로', lat: 33.3720, lng: 126.7560, kind: '축제' },
-    { title: '가파도 청보리축제', from: '04-05', to: '05-05', addr: '서귀포시 대정읍 가파도', lat: 33.1700, lng: 126.2720, kind: '축제' },
-    { title: '휴애리 수국축제', from: '06-01', to: '07-15', addr: '서귀포시 남원읍 휴애리', lat: 33.3087, lng: 126.6155, kind: '축제' },
-    { title: '협재·금능 해수욕장 개장', from: '07-01', to: '08-31', addr: '제주시 한림읍 협재리', lat: 33.3940, lng: 126.2397, kind: '계절' },
-    { title: '이호테우축제', from: '07-20', to: '07-27', addr: '제주시 이호테우해변', lat: 33.4977, lng: 126.4532, kind: '축제' },
-    { title: '탐라문화제', from: '10-03', to: '10-07', addr: '제주시 탑동 일대', lat: 33.5162, lng: 126.5220, kind: '축제' },
-    { title: '제주해녀축제', from: '10-10', to: '10-12', addr: '제주시 구좌읍 해녀박물관', lat: 33.5233, lng: 126.8619, kind: '축제' },
-    { title: '새별오름 억새 물결', from: '10-10', to: '11-20', addr: '제주시 애월읍 새별오름', lat: 33.3660, lng: 126.3580, kind: '계절' },
-    { title: '서귀포칠십리축제', from: '10-17', to: '10-19', addr: '서귀포시 시내 일대', lat: 33.2470, lng: 126.5630, kind: '축제' },
-    { title: '최남단 방어축제', from: '11-14', to: '11-17', addr: '서귀포시 대정읍 모슬포항', lat: 33.2155, lng: 126.2507, kind: '축제' },
-    { title: '제주감귤박람회', from: '11-20', to: '12-05', addr: '서귀포시 일대', lat: 33.2647, lng: 126.5850, kind: '축제' }
-  ];
-  // 예시: 숙소 주변 가상 맛집 (챗봇 노을지기와 같은 가게)
-  const SAMPLE_FOOD = [
-    { title: '협재 아침상', addr: '협재 · 숙소에서 걸어서 10분', lat: 33.3945, lng: 126.2420, menu: '전복죽, 성게미역국', with: ['혼자', '커플', '가족(아이와)', '부모님과'] },
-    { title: '돌담 고기국수', addr: '한림 · 차로 3분', lat: 33.4000, lng: 126.2500, menu: '고기국수, 비빔국수', with: ['혼자', '가족(아이와)', '부모님과', '친구와'] },
-    { title: '금능 바당횟집', addr: '금능 · 차로 5분', lat: 33.3900, lng: 126.2330, menu: '물회, 모둠회', with: ['커플', '가족(아이와)', '부모님과', '친구와'] },
-    { title: '한림 숯불 흑돼지', addr: '한림 · 차로 7분', lat: 33.4080, lng: 126.2620, menu: '흑돼지 근고기', with: ['친구와', '가족(아이와)', '커플'] },
-    { title: '한림항 갈치조림', addr: '한림항 · 차로 10분', lat: 33.4140, lng: 126.2600, menu: '갈치조림, 고등어구이', with: ['가족(아이와)', '부모님과', '친구와', '커플'] },
-    { title: '수평 카페', addr: '협재 · 걸어서 12분', lat: 33.3950, lng: 126.2390, menu: '핸드드립, 귤 타르트', with: ['혼자', '커플', '친구와'] }
-  ];
-
-  const $ = id => document.getElementById(id);
-  const out = $('planOut'), err = $('pErr');
-  const pad = n => String(n).padStart(2, '0');
-  const ymd = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
-  const parseYmd = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));
-  const DAY = ['일', '월', '화', '수', '목', '금', '토'];
-  const fmt = d => (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + DAY[d.getDay()] + ')';
-  const fmtShort = d => (d.getMonth() + 1) + '/' + d.getDate();
-  function km(a, b) {
-    const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
-    const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2;
-    return 2 * R * Math.asin(Math.sqrt(x));
-  }
-  // 직선거리로 어림한 이동 시간 (제주 도로 평균 시속 약 50km, 굽은 길 1.25배)
-  const drive = k => {
-    if (k < 1.2) return '걸어서 약 ' + Math.max(5, Math.round(k * 15 / 5) * 5) + '분';
-    const m = Math.max(5, Math.round((k * 1.25 / 50 * 60) / 5) * 5);
-    return '차로 약 ' + (m >= 60 ? Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : '') : m + '분');
-  };
-  const kakao = q => 'https://map.kakao.com/link/search/' + encodeURIComponent(q);
-
-  // 기본 날짜: 사흘 뒤부터 2박 3일
-  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
-  const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  const s0 = new Date(t0); s0.setDate(s0.getDate() + 3);
-  const e0 = new Date(s0); e0.setDate(e0.getDate() + 2);
-  $('pStart').value = iso(s0); $('pEnd').value = iso(e0); $('pStart').min = iso(t0); $('pEnd').min = iso(t0);
-  $('pStart').addEventListener('change', () => { $('pEnd').min = $('pStart').value; if ($('pEnd').value < $('pStart').value) $('pEnd').value = $('pStart').value; });
-
-  // ---------- 데이터 ----------
-  let dataP = null;
-  function loadData() {
-    if (!dataP) dataP = fetch('tour.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw 0; return r.json(); })
-      .then(j => { if (j.source !== 'tourapi' || !Array.isArray(j.festivals) || Date.now() - new Date(j.generatedAt).getTime() > 4 * 864e5) throw 0; return { live: true, ...j }; })
-      .catch(() => ({ live: false }));
-    return dataP;
-  }
-  // 예시 축제를 여행 연도에 맞춰 실제 날짜로 펼치기 (해를 넘기는 축제 포함)
-  function sampleFestivals(start, end) {
-    const list = [];
-    for (let y = start.getFullYear() - 1; y <= end.getFullYear(); y++) {
-      SAMPLE_FEST.forEach(f => {
-        const [fm, fd] = f.from.split('-').map(Number), [tm, td] = f.to.split('-').map(Number);
-        const s = new Date(y, fm - 1, fd), e = new Date(tm < fm ? y + 1 : y, tm - 1, td);
-        list.push({ title: f.title, start: ymd(s), end: ymd(e), addr: '제주특별자치도 ' + f.addr, lat: f.lat, lng: f.lng, image: '', kind: f.kind, sample: true });
-      });
-    }
-    return list;
-  }
-
-  // ---------- 화면 ----------
-  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function card(o) {
-    const c = el('div', 'pcard');
-    if (o.image) { const im = el('img'); im.src = o.image; im.alt = ''; im.loading = 'lazy'; im.onerror = () => im.replaceWith(el('div', 'ph', o.icon)); c.appendChild(im); }
-    else c.appendChild(el('div', 'ph', o.icon));
-    const b = el('div', 'body');
-    const t = el('div', 't', o.title);
-    (o.tags || []).forEach(tg => t.appendChild(el('span', tg.cls, tg.text)));
-    b.append(t, el('div', 'm', o.meta));
-    const why = el('div', 'why'); why.append(el('b', '', '추천 이유'), document.createTextNode(o.why)); b.appendChild(why);
-    if (o.link) { const lk = el('div', 'lk'); const a = el('a', '', '카카오맵에서 보기'); a.href = o.link; a.target = '_blank'; a.rel = 'noopener'; lk.appendChild(a); b.appendChild(lk); }
-    c.appendChild(b);
-    return c;
-  }
-
-  $('planForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    err.textContent = '';
-    const sv = $('pStart').value, ev = $('pEnd').value;
-    if (!sv || !ev) { err.textContent = '도착하는 날과 떠나는 날을 모두 골라 주세요.'; return; }
-    const start = new Date(sv + 'T00:00:00'), end = new Date(ev + 'T00:00:00');
-    if (end < start) { err.textContent = '떠나는 날이 도착하는 날보다 빨라요.'; return; }
-    const nights = Math.round((end - start) / 864e5);
-    if (nights > 14) { err.textContent = '여행 기간은 15일 안쪽으로 골라 주세요.'; return; }
-    const rid = $('pRegion').value, R = REGIONS[rid], withWho = $('pWith').value, move = $('pMove').value, when = $('pTime').value;
-    const recItems = [];   // '내 추천 기록'에 남길 추천과 이유
-    // 이동수단에 따라 거리 이유를 한마디 덧붙여요
-    const moveNote = d => move === '걸어서' ? (d <= 1.2 ? '걸어서 갈 수 있어요' : '걸어서는 멀어 차나 버스가 필요해요')
-      : move === '자전거' ? (d <= 5 ? '자전거로 갈 만한 거리예요' : '자전거로는 멀어요')
-      : move === '버스(대중교통)' ? (d > 15 ? '버스로는 오가는 데 시간이 더 걸려요' : '버스 정류장과 배차를 먼저 확인해 주세요') : '';
-
-    out.textContent = '';
-    const loading = el('div', 'empty', '맞춤 정보를 고르는 중…'); out.appendChild(loading);
-    const data = await loadData();
-    loading.remove();
-
-    const sY = ymd(start), eY = ymd(end);
-    // 행사: 여행 기간과 겹치는 것만
-    const fests = (data.live ? data.festivals.map(f => ({ ...f, kind: '행사' })) : sampleFestivals(start, end))
-      .filter(f => f.start <= eY && f.end >= sY && f.lat && f.lng)
-      .map(f => {
-        const fs = parseYmd(f.start), fe = parseYmd(f.end);
-        const os = fs > start ? fs : start, oe = fe < end ? fe : end;
-        const overlap = Math.round((oe - os) / 864e5) + 1;
-        return { ...f, fs, fe, overlap, dReg: km(R, f), dHome: km(HOME, f) };
-      })
-      .sort((a, b) => (a.dReg <= 15 ? 0 : 1) - (b.dReg <= 15 ? 0 : 1) || b.overlap - a.overlap || a.dReg - b.dReg);
-    const seenF = new Set();
-    const festsU = fests.filter(f => { const k = f.title; if (seenF.has(k)) return false; seenF.add(k); return true; });
-
-    // 맛집: 고른 지역 안, 지역 중심에서 가까운 순 (행사장 근처면 이유에 적어요)
-    let foods;
-    if (data.live) foods = data.restaurants.filter(r => r.region === rid).map(r => ({ ...r, d: km(R, r) })).sort((a, b) => a.d - b.d).slice(0, 6);
-    else if (rid === 'hallim') foods = SAMPLE_FOOD.map(r => ({ ...r, d: km(R, r), sample: true }))
-      .sort((a, b) => (withWho && b.with.includes(withWho) ? 1 : 0) - (withWho && a.with.includes(withWho) ? 1 : 0) || a.d - b.d).slice(0, 4);
-    else foods = [];
-
-    // 요약
-    const sum = el('div', 'plan-sum');
-    sum.appendChild(el('b', '', fmt(start) + ' ~ ' + fmt(end) + ' · ' + (nights ? nights + '박 ' + (nights + 1) + '일' : '당일') + ' · ' + R.name + (withWho ? ' · ' + withWho : '')));
-    const near = festsU.filter(f => f.dReg <= 15).length;
-    sum.appendChild(document.createTextNode('이 기간 제주에서 열리는 ' + (data.live ? '행사' : '대표 축제·계절 풍경') + ' ' + festsU.length + '개(' + R.name + ' 근처 ' + near + '개)와 ' + (foods.length ? R.name + ' 맛집 ' + foods.length + '곳을 골랐어요.' : R.name + ' 맛집을 찾아볼 카카오맵 링크를 준비했어요.')));
-    const row = el('div', 'ask-row');
-    const askBtn = el('button', 'btn light', '노을지기에게 이 일정 물어보기'); askBtn.type = 'button';
-    const q = fmtShort(start) + '~' + fmtShort(end) + ' ' + R.name + ' 쪽으로 ' + (withWho ? withWho + ' ' : '') + '여행해요.' + (festsU[0] ? " '" + festsU[0].title + "'도 가 보려는데," : '') + ' 숙소 이용이랑 일정 팁을 알려 주세요.';
-    askBtn.addEventListener('click', () => window.openConcierge && window.openConcierge('q=' + encodeURIComponent(q)));
-    row.appendChild(askBtn);
-    sum.appendChild(row);
-    out.appendChild(sum);
-
-    const cols = el('div', 'plan-cols');
-    // 행사 열
-    const c1 = el('div');
-    const h1 = el('h3', '', '그 기간에 열리는 행사'); h1.appendChild(el('small', '', festsU.length + '개'));
-    c1.appendChild(h1);
-    if (!festsU.length) c1.appendChild(el('div', 'empty', '이 기간에 찾은 행사가 없어요. 대신 노을 체크인과 숙소 주변 산책을 권해요.'));
-    festsU.slice(0, 6).forEach(f => {
-      const whole = f.overlap === nights + 1;
-      const reasons = [whole ? '여행 내내 열려요' : '여행 중 ' + f.overlap + '일 겹쳐요 (' + fmtShort(f.fs > start ? f.fs : start) + '~' + fmtShort(f.fe < end ? f.fe : end) + ')'];
-      reasons.push(f.dReg <= 3 ? R.name + ' 안에서 열려요' : f.dReg <= 15 ? R.name + ' 중심에서 ' + drive(f.dReg) : R.name + '에서는 멀어서 (' + drive(f.dReg) + ') 하루 일정으로 다녀오기 좋아요');
-      if (rid !== 'hallim') reasons.push('숙소에서 ' + drive(f.dHome));
-      if (withWho === '가족(아이와)' && /축제|꽃|해수욕/.test(f.title)) reasons.push('아이와 둘러보기 좋아요');
-      if (moveNote(f.dHome)) reasons.push(moveNote(f.dHome));
-      recItems.push({ name: f.title, kind: '행사', distance: '숙소에서 ' + drive(f.dHome), reason: reasons.join(', ') + '.' });
-      const tags = [];
-      if (f.dReg <= 15) tags.push({ cls: 'tag-s', text: R.name + ' 근처' });
-      if (f.sample) tags.push({ cls: 'tag-n', text: f.kind === '계절' ? '계절 풍경 · 예년 시기' : '예년 시기' });
-      c1.appendChild(card({ icon: f.kind === '계절' ? '🌾' : '🎉', image: f.image, title: f.title, tags,
-        meta: fmtShort(f.fs) + ' ~ ' + fmtShort(f.fe) + ' · ' + f.addr.replace('제주특별자치도 ', ''),
-        why: reasons.join(', ') + '.', link: kakao(f.title) }));
-    });
-    if (festsU.length > 6) c1.appendChild(el('div', 'src', '그 밖에 ' + (festsU.length - 6) + '개가 더 있어요.'));
-    // 맛집 열
-    const c2 = el('div');
-    const h2 = el('h3', '', R.name + ' 맛집'); h2.appendChild(el('small', '', foods.length ? foods.length + '곳' : ''));
-    c2.appendChild(h2);
-    const nearF = festsU.filter(f => f.dReg <= 15);
-    foods.forEach(r => {
-      const reasons = [];
-      reasons.push(R.name + ' 중심에서 ' + (r.d < 1 ? Math.round(r.d * 1000) + 'm' : r.d.toFixed(1) + 'km'));
-      const fNear = nearF.find(f => km(f, r) <= 2.5);
-      if (fNear) reasons.push("'" + fNear.title + "' 행사장과 가까워 들르기 좋아요");
-      if (r.sample && withWho && r.with.includes(withWho)) reasons.push(withWho + ' 오기 좋은 분위기');
-      if (r.menu) reasons.push('대표 메뉴 ' + r.menu);
-      if (moveNote(r.d)) reasons.push(moveNote(r.d));
-      if (when === '아침' && /아침|해장|국수|빵|카페/.test((r.menu || '') + r.title)) reasons.push('아침에 들르기 좋아요');
-      recItems.push({ name: r.title + (r.sample ? ' (가상 가게)' : ''), kind: '맛집', distance: R.name + ' 중심에서 ' + (r.d < 1 ? Math.round(r.d * 1000) + 'm' : r.d.toFixed(1) + 'km'), reason: reasons.join(', ') + '.' });
-      c2.appendChild(card({ icon: '🍽️', image: r.image, title: r.title, tags: r.sample ? [{ cls: 'tag-n', text: '가상 가게' }] : [],
-        meta: r.addr.replace('제주특별자치도 ', ''), why: reasons.join(', ') + '.', link: r.sample ? null : kakao(r.title + ' ' + (r.addr.split(' ').slice(1, 3).join(' '))) }));
-    });
-    if (!data.live) {
-      const more = card({ icon: '🔎', title: "카카오맵에서 '" + R.name.split('·')[0].replace(' 시내', '') + " 맛집' 찾기", meta: '실제 가게와 후기는 카카오맵에서 확인해요',
-        why: '관광공사 정보를 연결하면 이 자리에 ' + R.name + '의 실제 음식점이 나와요.', link: kakao(R.name.split('·')[0].replace(' 시내', '') + ' 맛집') });
-      c2.appendChild(more);
-    }
-    cols.append(c1, c2);
-    out.appendChild(cols);
-    out.appendChild(el('div', 'src', data.live
-      ? '출처: 한국관광공사 관광정보 (' + data.generatedAt.slice(0, 10) + ' 갱신). 행사 일정은 바뀔 수 있으니 가기 전에 확인해 주세요. 거리·시간은 직선거리로 어림한 값이에요.'
-      : '지금은 예시 데이터예요: 축제는 예년 시기 기준이라 올해 날짜와 다를 수 있고, 맛집은 기획용 가상 가게예요. 관광공사 정보를 연결하면 실제 행사·음식점으로 바뀌어요. 거리·시간은 어림값이에요.'));
-    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    // 로그인하고 쓰는 중이면 이 결과를 '내 추천 기록'에 남겨요 (로그인 없이 쓰면 아무것도 남기지 않아요)
-    window.dispatchEvent(new CustomEvent('stayroot:record', { detail: {
-      source: 'planner', category: '행사·맛집',
-      conditions: { transport: move || '선택 안 함', time: when || '상관없음', companion: withWho || '선택 안 함', start: sv, end: ev, region: R.name },
-      question: fmtShort(start) + '~' + fmtShort(end) + ' ' + R.name + ' 여행 맞춤 정보',
-      answer: sum.textContent.replace('노을지기에게 이 일정 물어보기', '').trim(),
-      items: recItems.slice(0, 10),
-      answerSource: data.live ? '한국관광공사' : '예시 데이터'
-    } }));
-  });
-})();
-</script>
 <script src="supabase-config.js"></script>
 <script>
 // ---------- 가입·로그인: '로그인 없이 쓰기' / '로그인하고 쓰기' + 내 추천 기록 ----------
 // - 가입자 정보와 기록은 Supabase 데이터베이스에만 저장해요. 브라우저에는 저장하지 않아요.
 // - 브라우저(이 탭)에는 고른 방식과 로그인 열쇠(token)만 잠깐 두고, 탭을 닫으면 사라져요. 다시 열면 로그인하면 같은 기록이 보여요.
-// - 로그인 없이 쓰면 노을지기·여행 맞춤 정보의 결과를 서버로 보내지 않아요.
+// - 로그인 없이 쓰면 노을지기의 결과를 서버로 보내지 않아요.
 // - 기록의 주인은 데이터베이스가 로그인 열쇠로 정해요(RLS). 그래서 다른 사람의 기록은 보이지도, 지워지지도 않아요.
 (function () {
   const $ = id => document.getElementById(id);
@@ -1325,7 +1008,7 @@
     const body = $('mineBody'); body.textContent = '';
     $('mineClear').disabled = !records.length;
     if (!me) return;
-    if (!records.length) { body.appendChild(el('div', 'mine-empty', '아직 기록이 없어요. 노을지기에게 추천을 받거나, 위쪽 여행 맞춤 정보에서 날짜와 지역을 골라 보세요.')); return; }
+    if (!records.length) { body.appendChild(el('div', 'mine-empty', '아직 기록이 없어요. 노을지기에게 맛집이나 가 볼 곳을 추천받아 보세요.')); return; }
     const ul = el('ul', 'mine-list');
     records.forEach(r => {
       const li = el('li'); li.dataset.id = r.id;
@@ -1394,7 +1077,7 @@
     catch (ex) { toast(ex.message); }
   });
 
-  // ----- 기록 받기: 여행 맞춤 정보(같은 페이지)와 노을지기(같은 주소의 iframe) -----
+  // ----- 기록 받기: 노을지기(같은 주소의 iframe). 예전 여행 맞춤 정보 기록도 목록에는 그대로 보여요 -----
   async function saveRecord(rec) {
     if (!me || !rec) return;                 // 로그인 없이 쓰면 아무것도 보내지 않아요
     try { await api('POST', 'records', rec); await loadRecords(); renderMine(); toast('내 추천 기록에 남겼어요.'); }

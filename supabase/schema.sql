@@ -43,3 +43,9 @@ create index if not exists stay_records_user_time_idx on public.stay_records (us
 alter table public.stay_users    enable row level security;
 alter table public.stay_sessions enable row level security;
 alter table public.stay_records  enable row level security;
+
+-- 표 권한: 서버 비밀 키(service_role)에게만 읽기·쓰기를 줘요. 브라우저용 키(anon, authenticated)에게는 주지 않아요.
+-- (프로젝트를 만들 때 'Grant API access to new tables automatically'를 끈 경우에도 동작하게 하려는 줄이에요)
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.stay_users, public.stay_sessions, public.stay_records to service_role;
+revoke all on public.stay_users, public.stay_sessions, public.stay_records from anon, authenticated;

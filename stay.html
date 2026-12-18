@@ -149,6 +149,21 @@
   .hour.is-night .bar { background: rgba(255,255,255,.15); }
   .hour .bar b { display: block; height: 100%; background: #4F8CC4; border-radius: 4px; }
   @keyframes wxBob { 50% { transform: translateY(-3px); } }
+  /* 날씨별 바다 사진: 지금 날씨(또는 미리보기)에 맞는 사진만 서서히 나타나요 */
+  .wx-photo { position: relative; margin: 16px 0 0; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 7; background: #9FB4C4; box-shadow: 0 14px 34px rgba(20,30,50,.22); }
+  .wx-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; opacity: 0; transition: opacity 1s ease, filter 1s ease; }
+  .weather[data-sky="sun"] .wx-photo img[data-sky="sun"],
+  .weather[data-sky="cloud"] .wx-photo img[data-sky="cloud"],
+  .weather[data-sky="rain"] .wx-photo img[data-sky="rain"],
+  .weather[data-sky="snow"] .wx-photo img[data-sky="snow"] { opacity: 1; }
+  .weather[data-night="1"] .wx-photo img { filter: brightness(.42) saturate(.65) hue-rotate(12deg); }
+  .wx-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+  .weather[data-night="1"] .wx-photo::after { background: linear-gradient(180deg, rgba(15,23,48,.35) 0%, rgba(15,23,48,.15) 50%, rgba(0,0,0,.55) 100%); }
+  .wx-photo figcaption { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.45); }
+  .wx-photo figcaption b { font-size: clamp(16px, 2.2vw, 20px); }
+  .wx-photo figcaption span { font-size: 12px; opacity: .88; }
+  @media (max-width: 640px) { .wx-photo { aspect-ratio: 4 / 3; } }
+  @media (prefers-reduced-motion: reduce) { .wx-photo img { transition: none; } }
   .wx-summary { margin-top: 10px; font-size: 15px; }
   .wx-error { opacity: .8; font-size: 14px; padding: 12px 0; }
   .hero p { font-size: clamp(15px, 2vw, 18px); color: var(--linen); margin: 0 0 22px; }
@@ -343,6 +358,13 @@
         <button type="button" data-preview="night" aria-pressed="false">밤</button>
       </div>
     </div>
+    <figure class="wx-photo" id="wxPhoto">
+      <img data-sky="sun" src="images/weather-sun.jpg" alt="맑은 날 협재 바다 너머 비양도" width="573" height="429">
+      <img data-sky="cloud" src="images/weather-cloud.jpg" alt="구름 낀 날 협재 바다 너머 비양도" width="573" height="429" loading="lazy">
+      <img data-sky="rain" src="images/weather-rain.jpg" alt="비 오는 날 협재 바다 너머 비양도" width="573" height="429" loading="lazy">
+      <img data-sky="snow" src="images/weather-snow.jpg" alt="눈 내린 날 협재 바다 너머 비양도" width="573" height="429" loading="lazy">
+      <figcaption><b id="wxPhotoLabel">지금 숙소 앞 바다</b><span>날씨별 예시 이미지 · 날씨가 바뀌면 함께 바뀌어요</span></figcaption>
+    </figure>
     <div class="wx-summary" id="wxSummary"></div>
     <div class="hours" id="wxHours" tabindex="0" aria-label="앞으로 24시간 날씨"></div>
     <div class="note" id="wxFoot"></div>
@@ -648,6 +670,8 @@
     sec.dataset.night = night ? '1' : '0';
     const m = night ? (sky === 'sun' ? MOOD.night : sky === 'cloud' ? MOOD.nightCloud : MOOD[sky]) : MOOD[sky];
     $('wxMood').textContent = m[0] + ' ' + m[1];
+    const label = { sun: '맑은', cloud: '흐린', rain: '비 오는', snow: '눈 오는' }[sky];
+    $('wxPhotoLabel').textContent = (preview === 'live' ? '지금' : '미리 보기:') + ' ' + (night ? label + ' 밤' : label + ' 날') + '의 숙소 앞 바다';
     const fx = $('wxFx');
     const want = sky === 'rain' || sky === 'snow' ? sky : null;
     if (want === fxMode) return;

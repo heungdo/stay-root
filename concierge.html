@@ -585,10 +585,20 @@
       if (s.moveHit) bits.push(prefs.transport === '걸어서' ? '걸어서 갈 수 있어요' : '자전거로 가기 좋은 거리예요');
       if (s.timeHit) bits.push("'" + prefs.time + "'에 가기 좋아요 (" + s.timeHit + ')');
       if (prefs.transport === '버스(대중교통)' && !/걸어서|바로/.test(s.p.distance || '')) bits.push('버스는 정류장과 배차 간격을 먼저 확인해 주세요');
+      // 원하는 것을 골랐는데 맞지 않는 곳이면, 맞지 않는다는 걸 먼저 분명히 말해요
+      if (tags.length && !s.hit.length && !s.rainy) bits.unshift("'" + want + "'은 아니지만 대신 들러 볼 만한 곳이에요");
       if (!bits.length) bits.push('원하신 것과 딱 맞진 않지만 숙소에서 가까워요');
       return { id: s.p.id, reason: bits.join(', ') + '. ' + (/^숙소/.test(s.p.distance) ? '' : '숙소에서 ') + s.p.distance + '.' };
     });
-    return { answer: (category === 'food' ? '숙소 주변 맛집' : '숙소 주변에서 가 볼 만한 곳') + ' 세 곳을 골랐어요.', recommendations: recs, followUps: [] };
+    const what = category === 'food' ? '맛집' : '가 볼 만한 곳';
+    const NUM = ['', '한', '두', '세'];
+    const matched = scored.filter(s => s.hit.length || s.rainy).length;
+    const answer = !tags.length || matched === scored.length
+      ? '숙소 주변 ' + what + ' ' + NUM[scored.length] + ' 곳을 골랐어요.'
+      : matched === 0
+        ? "숙소 주변에는 '" + want + "'에 딱 맞는 곳이 없어서, 대신 가까운 " + what + ' ' + NUM[scored.length] + ' 곳을 골랐어요.'
+        : "'" + want + "'에 맞는 곳은 " + NUM[matched] + ' 곳이라, 대신 들러 볼 만한 곳 ' + NUM[scored.length - matched] + ' 곳을 함께 골랐어요.';
+    return { answer, recommendations: recs, followUps: [] };
   }
   function ruleAnswer(text) {
     const t = text.toLowerCase();

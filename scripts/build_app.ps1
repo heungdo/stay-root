@@ -38,8 +38,9 @@ if (-not $template.Contains($tag)) { throw '템플릿의 oreum-data 스크립트
 # 데이터 자리 표시는 이 한 줄만 바꿉니다 (코드 안에 같은 글자가 있어도 깨지지 않게)
 $out = $template.Replace($tag, $tag.Replace('/*OREUMS_JSON*/', $safe))
 
-# AI에게 보낼 고정 지시(prompts/system-prompt.md)를 넣습니다. "---" 줄 아래만 보냅니다.
-$promptPath = Join-Path $root 'prompts\system-prompt.md'
+# AI에게 보낼 고정 지시(prompts/recommend-prompt.md, 추천 3곳 고르기용)를 넣습니다. "---" 줄 아래만 보냅니다.
+# (prompts/system-prompt.md 는 "오름 도우미" 대화창용이라 앱에 넣지 않고, 서버 쪽 AI가 읽습니다.)
+$promptPath = Join-Path $root 'prompts\recommend-prompt.md'
 $promptTag = '<script id="ai-system-prompt" type="text/plain">/*AI_PROMPT*/</script>'
 if (-not $out.Contains($promptTag)) { throw '템플릿의 ai-system-prompt 스크립트 줄을 찾지 못했습니다.' }
 $promptText = ''

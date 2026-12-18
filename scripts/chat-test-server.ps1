@@ -6,7 +6,7 @@
 # - 이 서버가 내보내는 것: index.html, 시험용 config.js(챗봇만 mode: http), data/oreums.json, images/ 그림.
 #   저장소의 config.js 는 바뀌지 않아요.
 # - 진짜 AI 키는 쓰지 않습니다. 답은 queue 폴더에 놓인 답 파일에서 가져옵니다.
-# - 챗봇 규칙은 prompts/chat-prompt.md 에 있어요. 요청 파일의 dataFile 이 챗봇이 읽을 oreums.json 입니다.
+# - 챗봇 규칙은 prompts/system-prompt.md 에 있어요. 요청 파일의 dataFile 이 챗봇이 읽을 oreums.json 입니다.
 # - 답을 기다리는 동안에도 다른 요청(그림 등)을 받을 수 있게, 대기 중인 질문을 따로 관리합니다.
 # 사용법: powershell -ExecutionPolicy Bypass -File scripts/chat-test-server.ps1 -Queue "C:\...\chat-queue" [-Port 8792]
 param([string]$Queue, [int]$Port = 8792, [int]$WaitSec = 120)
@@ -49,7 +49,7 @@ function Handle-Request($ctx) {
     $q = ([string]$in.question).Trim()
     if (-not $q -or $q.Length -gt 300) { Send-Text $ctx 400 'application/json' '{"error":"질문을 확인해 주세요"}'; return }
     $hist = @()
-    foreach ($h in @($in.history | Select-Object -Last 6)) {
+    foreach ($h in @($in.history | Select-Object -Last 10)) {
       $t = [string]$h.text
       if ($t) { $hist += [pscustomobject]@{ role = $(if ($h.role -eq 'user') { 'user' } else { 'bot' }); text = $t.Substring(0, [Math]::Min(400, $t.Length)) } }
     }

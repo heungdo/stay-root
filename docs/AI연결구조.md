@@ -8,7 +8,7 @@
  ┌──────────────────────────── 사람이 고치는 파일 ────────────────────────────┐
  │                                                                            │
  │  config.js                 AI 연결 설정 (켜고 끄기·주소·제한 시간)  ← 설정은 여기 한 곳 │
- │  prompts/system-prompt.md  AI에게 매번 똑같이 보내는 고정 지시                 │
+ │  prompts/recommend-prompt.md  AI에게 매번 똑같이 보내는 고정 지시                 │
  │  data/oreums.json          오름 24곳 데이터 (AI가 고를 수 있는 범위의 전부)      │
  │  docs/추천규칙.md          규칙 추천의 점수표 (AI가 안 될 때 쓰는 대체 추천)      │
  │                                                                            │
@@ -17,12 +17,12 @@
                  ▼                                             ▼
         index.html (앱 하나)                                config.js (index.html 옆에 둠)
          ├─ 오름 데이터   ← oreums.json
-         ├─ 고정 지시     ← system-prompt.md ("---" 아래 글만)
+         ├─ 고정 지시     ← recommend-prompt.md ("---" 아래 글만)
          └─ 화면·규칙추천·AI 부르는 코드 ← scripts/app_template.html
 ```
 
 - `config.js`는 합치지 않고 `index.html` 옆에 둡니다. 설정만 바꿀 때 앱을 다시 만들 필요가 없습니다.
-- `system-prompt.md`를 고치면 `scripts/build_app.ps1`을 다시 실행해야 앱에 반영됩니다.
+- `recommend-prompt.md`를 고치면 `scripts/build_app.ps1`을 다시 실행해야 앱에 반영됩니다.
 
 ## 2. 요청과 답이 오가는 순서
 
@@ -54,7 +54,7 @@
 {
   "schemaVersion": 1,
   "model": "config.js의 model (비어 있으면 생략)",
-  "systemPrompt": "prompts/system-prompt.md 의 고정 지시",
+  "systemPrompt": "prompts/recommend-prompt.md 의 고정 지시",
   "preferences": {
     "companion": "solo | couple | kids | parents | friends",
     "walk": "short | mid | long",
@@ -110,6 +110,6 @@
 
 - **API 키는 `config.js`에 넣지 않습니다.** 이 파일은 웹에 그대로 공개됩니다. 키는 중계 서버에만 둡니다.
 - 웹(GitHub Pages)에 올릴 때는 `config.js`도 `index.html`과 같은 폴더에 함께 올려야 합니다. 없으면 자동으로 "연결 안 함"이 됩니다.
-- AI가 `oreums` 밖의 오름을 말해도 앱이 걸러 냅니다. 그래도 `system-prompt.md`에 "목록 안에서만"이라고 적어 둔 것은 지켜야 합니다.
+- AI가 `oreums` 밖의 오름을 말해도 앱이 걸러 냅니다. 그래도 `recommend-prompt.md`에 "목록 안에서만"이라고 적어 둔 것은 지켜야 합니다.
 - 오름 데이터의 `verify`(확인 필요) 항목은 AI에게도 보냅니다. AI가 단정하지 않도록 프롬프트에 적어 두었습니다.
 - 점수 규칙(`docs/추천규칙.md`)은 AI를 켜도 계속 씁니다. 대체 추천이자 비교 기준입니다.
